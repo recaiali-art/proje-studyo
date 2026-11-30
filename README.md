@@ -1,2 +1,22 @@
-# proje-studyo
-Local-first project management and visual thinking studio powered by Drawnix
+# Proje Stüdyosu
+
+Local-first project management and visual thinking studio powered by Drawnix.
+
+Türkçe, yerel öncelikli kişisel proje yönetimi ve görsel düşünme uygulaması hedefleniyor. **Bu depo şu anda başlangıç belgeleridir; çalıştırılabilir uygulama veya tamamlanmış F0 değildir.**
+
+## Başlangıç
+
+1. [Ortak çalışma kuralları](AGENTS.md)
+2. [Güncel proje kaydı](PROJE_KAYDI.md)
+3. [Belge haritası](docs/README.md)
+4. [Kaynak erişimi ve lisans denetimi](docs/kaynak-denetimi.md)
+
+Drawnix V1.0 başlangıç paketinin belgeleri ve 75 maddelik özgün kabul planı [docs/baslangic](docs/baslangic/00_OKU_BENI.md) altında korunur. Bunlar taslaktır; öneriler onaylanmış ürün kararları değildir. Güncel test sonuçları [F0 kaydında](docs/f0-dogrulama.md) ayrı tutulur.
+
+## Public depo sınırı
+
+Gerçek proje verileri, yedekler, kişisel dosya yolları, ham sohbetler ve erişim anahtarları yayımlanmaz. Geliştirme ayrı dal ve PR üzerinden yürür; ana dala doğrudan yazılmaz ve otomatik birleştirme yapılmaz. Ayrıntılar: [güvenlik](SECURITY.md), [katkı süreci](CONTRIBUTING.md).
+
+## Lisans durumu
+
+Doğrulanan Drawnix referansı MIT lisanslıdır. Bu depodaki özgün geliştirmeler için lisans henüz seçilmedi; tüm projeyi MIT olarak etiketlemeyin. Üçüncü taraf incelemesi tamamlanmadan ürün dağıtımı yapılmaz. [Lisans ve kaynak bildirimi](THIRD_PARTY_NOTICES.md).
