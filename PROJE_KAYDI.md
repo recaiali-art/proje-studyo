@@ -1,21 +1,18 @@
 # Proje kaydı
 
-Güncelleme: 2026-11-30. Kalıcı durum kaynağı bu depodur; ham sohbetler değildir.
+Güncelleme: 2026-12-01. Kalıcı durum kaynağı bu depodur.
 
 ## Mevcut durum
 
 - Public depo: https://github.com/recaiali-art/proje-studyo
-- Başlangıç ana dalı: main, commit `39b4edf437f81453cc1b35c1f239540043949c73`.
-- Bu değişiklik: başlangıç belgeleri, ortak çalışma kuralları, proje hafızası ve kaynak denetimi. Ana dala birleştirme kapsam dışı.
-- V1.0 paketine erişildi; 19/19 manifest hash'i ve 233/233 kaynak dosyası doğrulandı.
-- Drawnix referansının MIT lisansı doğrulandı; bağımlılık lisansları ve ürün lisansı henüz tamamlanmadı.
-- Çalıştırılabilir ürün, kurulmuş bağımlılık veya etkin CI yok. F0 tamamlanmadı.
+- Başlangıç PR #1 kullanıcı tarafından birleştirildi; doğrulanan temel commit: `950334f514b714038a09015c1a7f61879ec8b707`.
+- Kullanıcı sonraki PR'ları uygun kontrollerden sonra birleştirme yetkisi verdi; tekrar onay istenmez. Ayrı dal ve PR süreci sürer.
+- Referans kurulum, web derlemesi, lint, format ve 29 birim testi geçti. Node 26.13.1 kullanıldı; kaynak Node 20 tekrar üretimi bekliyor.
+- Tarayıcıda çizim kaydedildi ve yenilemede korundu. Dış ağ engellendi; Umami isteği tespit edildi. Tam offline yeniden açılış başarısız.
+- Dört eksik lisans kaydı için MIT kanıtları bulundu; tüm ürün lisans incelemesi tamamlanmadı.
+- Güvenlik taraması toplam 71, prod kapsamı 6 bulgu bildirdi. [F0 raporu](docs/f0-dogrulama.md).
+- Uygulama kaynakları repoya aktarılmadı; deney kopyası yerelde ayrı tutuluyor. F0 kabul edilmedi, F1 başlamadı.
 
-## Sıradaki işler
+## Sıradaki iş
 
-1. [Kaynak denetimindeki](docs/kaynak-denetimi.md) dört belirsiz lisansı ve üretim bağımlılık kapsamını çöz.
-2. Ayrı F0 dalında sabit kaynak sürümüyle temiz kurulum, derleme, lint/test, minimal adapter, ağ ve tek HTML deneylerini yap.
-3. [F0 sonuçlarını](docs/f0-dogrulama.md) güncelle; mimari/dağıtım kararlarını kullanıcı değerlendirmesine sun.
-4. F0 kabulünden sonra F1'e geç.
-
-İCON'dan yalnız proje hafızası organizasyonu uyarlandı; kişisel yolları, uygulama kodu, komutları ve yayına çıkış varsayımları taşınmadı.
+Güvenlik bulgularını ayrı deney kopyasında gidermek, kilit farkını incelemek ve derleme/testleri tekrar doğrulamak. Ardından analitiksiz adapter ve offline/tek HTML deneyleri. Kullanıcıdan şu anda ek bilgi gerekmiyor.
