@@ -47,3 +47,16 @@ Eksikler:
 - Özgün ürün lisansı ve F0 kabulü.
 
 İCON referansı: [AGENTS](https://github.com/recaiali-art/icon/blob/main/AGENTS.md), [proje kaydı](https://github.com/recaiali-art/icon/blob/main/PROJE_KAYDI.md), [hafıza yöntemi](https://github.com/recaiali-art/icon/blob/main/.claude/skills/proje-hafizasi/SKILL.md). Okunan AGENTS blob'u `c3029e10839a6309398e3480212915c7e382bd4a`; PROJE_KAYDI blob'u `1c813d130697608967a804514464100ca9897cd9`. Yalnız organizasyon modeli uyarlandı; kişisel yollar ve proje özelindeki teknik kurallar alınmadı.
+
+## 2026-12-01 takip incelemesi
+
+İlk dört lisans boşluğu için MIT kanıtı bulundu:
+
+- markdown-to-drawnix 0.0.8: npm gitHead `51a27ac6ed4d71353f4ff370185e6bd482458366`, [sabit kaynak LICENSE](https://github.com/plait-board/markdown-to-drawnix/blob/51a27ac6ed4d71353f4ff370185e6bd482458366/LICENSE).
+- mermaid-to-drawnix 0.0.8: npm gitHead `44864a045c7e336cbca146fedb76edce7b61997d`, [sabit kaynak LICENSE](https://github.com/plait-board/mermaid-to-drawnix/blob/44864a045c7e336cbca146fedb76edce7b61997d/LICENSE).
+- khroma 2.1.0: indirilen paketin `license` dosyasında MIT metni.
+- union 0.5.0: indirilen paketin README.md satır 313–320 içinde MIT metni; lock'ta geliştirme bağımlılığı.
+
+İki dönüştürücünün npm integrity değeri kilit dosyasıyla eşleşti. Npm paketleri LICENSE içermediği için sabit kaynak lisansı npm gitHead üzerinden eşlendi; yeniden dağıtımda bu bildirimler eklenmeli. Khroma ve union kanıtı kurulan tam sürümdendir. Lock metadata alanlarını değiştirmedik; tüm üçüncü tarafların dağıtım uygunluğu henüz kapanmadı.
+
+Kurulum, build ve testler artık çalıştırıldı; güncel sonuçlar [F0 raporunda](f0-dogrulama.md). Önceki eksik listesi tarihsel ilk incelemeyi anlatır.

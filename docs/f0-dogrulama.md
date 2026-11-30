@@ -1,16 +1,62 @@
 # F0 doğrulama kaydı
 
-Tarih: 2026-11-30. Bu tablo güncel sonuçtur; [75 satırlık V1.0 matrisi](baslangic/10_Kabul_Testleri_Matrisi.csv) özgün yürütülmemiş plan olarak korunur.
+Güncelleme: 2026-12-01. Referans: Drawnix `b138ff867943ddff6c4c79560e10ab6ee3b5600e`. **F0 kabul edilmedi.**
 
-| Kimlik | Durum | Kanıt / sınır |
+## Kurulum, derleme ve test
+
+Windows, Node 26.13.1, npm 11.20.0. Kaynağın .nvmrc değeri 20.20.2; bu çalışma Node 20 tekrar üretimi değildir. ZIP SHA-256 yeniden eşleşti. Deney kopyası repo dışında tutuldu; kaynak dosyaları değiştirilmedi.
+
+| İşlem | Sonuç |
+|---|---|
+| npm ci --ignore-scripts --no-audit --no-fund | Başarılı; 1187 paket; lifecycle betikleri çalıştırılmadı |
+| npm run build:web | Başarılı; web ve bağlı üç görev; büyük çıktı parçaları uyarısı |
+| npm run lint | Başarılı; çıkış 0 |
+| npm run format:check | Başarılı; 177 dosya; çıkış 0 |
+| npm run test | Başarılı; dört proje, 12 dosya, 29 test |
+
+Nx ortamı: NX_DAEMON=false, NX_NO_CLOUD=true, NX_ISOLATE_PLUGINS=false. Üç projede birer test, Drawnix'te 26 test geçti. Betikleri açık ikinci temiz kurulum yapılmadı. Bunlar 75 maddelik ürün kabul planının tamamlandığı anlamına gelmez.
+
+## Tarayıcı ve ağ kontrolü
+
+Geçici boş Edge profilinde derlenmiş çıktı loopback adresinde sunuldu; dış istekler engellendi. Pano açıldı, kalemle bir eleman çizildi, IndexedDB kaydı oluştu ve yenilemede eleman verisi birebir korundu. JavaScript çalışma zamanı hatası görülmedi.
+
+Kaynak apps/web/index.html içindeki https://cloud.umami.is/script.js isteği gözlendi ve engellendi. Yeni ürün kabuğuna taşınmamalı. Sınırlı çizim senaryosu tüm özelliklerin ağ davranışını kanıtlamaz.
+
+Tarayıcı bağlantısı tamamen kesildiğinde loopback sunucusu da erişilemez oldu ve yeniden yükleme başarısız oldu. Yerel sunucu erişilebilirken dış ağ olmadan temel pano çalışıyor; tam offline yeniden açılış henüz yok. Derleme birden fazla JS/CSS ve dinamik parçadan oluşuyor; tek HTML deneyi yapılmadı.
+
+## Güvenlik kontrolü
+
+npm audit --json: çıkış 1; 71 etkilenen bağımlılık kaydı: 5 kritik, 23 yüksek, 41 orta, 2 düşük. Sayılar benzersiz açık veya sömürülebilir ürün hatası sayısı değildir.
+
+npm audit --omit=dev --json: çıkış 1; 6 kayıt: 0 kritik, 1 yüksek, 4 orta, 1 düşük.
+
+| Paket | Derece | Sonraki işlem |
 |---|---|---|
-| F0-T01 | BAŞARILI | Paketin 19 manifest girdisi SHA-256 ile eşleşti; iç arşivde 233 dosya sabit GitHub commit'iyle Git blob hash düzeyinde eşleşti |
-| F0-T02 | BAŞARILI (statik envanter) | MIT metni eşleşti; 1352 lock kaydı ve lisans alanı eksik dört paket kaydedildi. Dağıtım lisans onayı değildir |
-| F0-T03 | ÇALIŞTIRILMADI | Temiz kurulum ve build bu belge PR'ında yok |
-| F0-T04 | ÇALIŞTIRILMADI | Uygulama lint ve testleri çalıştırılmadı |
-| F0-T05 | ÇALIŞTIRILMADI | Adapter prototipi oluşturulmadı |
-| F0-T06 | ÇALIŞTIRILMADI | Ağ / tek HTML / offline deneyi yapılmadı |
+| js-cookie | Yüksek | Yamalı sürüme taşı ve zinciri yeniden test et |
+| @plait-board/mermaid-to-drawnix | Orta | Dönüştürücü ve Mermaid uyumluluğunu incele |
+| dompurify | Orta | Sanitizasyon ve içe aktarma regresyonu |
+| mermaid | Orta | Uyumlu yamalı sürümü değerlendir |
+| uuid | Orta | Zincirdeki kullanımı ve yamayı incele |
+| katex | Düşük | Denklem işleme kapsamı ve yamayı incele |
 
-Kanıt ayrıntısı: [kaynak denetimi](kaynak-denetimi.md). F0 kabulü verilmedi; F1'e geçilmez. Bağımlılık güvenlik taraması, gerçek cihaz testi ve üretim SBOM ayrıca bekliyor.
+Kritik geliştirme kayıtları: @xhmikosr/decompress, oxfmt, piscina, proxy-addr, tinypool. Bunlar da giderilmeli. Toplu npm audit fix --force uygulanmadı. Üretim kapsamı, gerçekten bundle'a giren modüllerin analizi değildir; SBOM ve kullanım analizi bekliyor.
 
-Sonraki yürütmede her test için ortam sürümü, kaynak SHA, komut, çıkış kodu, anonimleştirilmiş kanıt yolu ve açık sorun kaydedilir.
+Makinece okunabilir özet ve danışma bağlantıları: [kanıt kaydı](kanit/f0-baseline.json).
+
+## Kabul durumu
+
+| Kimlik | Durum | Sınır |
+|---|---|---|
+| F0-T01 | BAŞARILI | Önceki 19/19 manifest ve 233/233 kaynak kanıtı; ZIP hash'i tekrar eşleşti |
+| F0-T02 | KISMEN TAMAM | Dört lisans boşluğu için MIT kanıtı bulundu; tüm lisans/SBOM incelemesi bekliyor |
+| F0-T03 | BAŞARILI / ortam sınırlı | Node 26 ve scripts kapalı kurulum/build; Node 20 tekrar üretimi bekliyor |
+| F0-T04 | BAŞARILI | Lint, format, 29 birim testi; tüm e2e tarayıcı matrisi çalıştırılmadı |
+| F0-T05 | ÇALIŞTIRILMADI | Kaynak pano denendi; bağımsız adapter prototipi yok |
+| F0-T06 | KISMEN TAMAM | Dış ağ engelli pano çalıştı; tam offline yeniden açılış başarısız; tek HTML bekliyor |
+
+## Düzeltme sırası
+
+1. Referans arşivini koruyarak ayrı deney kopyasında güvenlik açıklarını gider; kilit farkını ve tekrar testleri kaydet.
+2. Sabit Node sürümüyle temiz tekrar üretim, üretim bundle/SBOM ve lisans bildirimlerini tamamla.
+3. Analitiksiz küçük ürün kabuğu ve adapter ile pano kaydı/proje izolasyonunu doğrula.
+4. Offline yeniden açılış ve tek HTML fizibilitesini test et; F0 kabulünü sonuçlandır. F1–F12 başlamadı.

@@ -1,8 +1,12 @@
 # Kararlar ve açık öneriler
 
+## K-003 — Kontrol sonrası PR birleştirme yetkisi — 2026-11-30
+
+Durum: kullanıcı onaylı. Kullanıcı bu proje için birleştirme yetkisi verdi ve başlangıç PR #1'i kendisi birleştirdi. Değişikliğe uygun kontroller başarılı olduğunda yeniden onay istenmez. K-001'in birleştirmeme sınırı bu kararla değişti; ayrı dal ve PR süreci korunur. Yayınlama ve F0 ürün kabulü otomatik olarak verilmiş sayılmaz.
+
 ## K-001 — Public depoda dal ve PR — 2026-11-30
 
-Durum: kullanıcı talebi. Başlangıç belgeleri ayrı geliştirme dalında hazırlanır ve PR açılır; main'e birleştirilmez. Gerekçe: gözden geçirilebilir, kontrollü başlangıç.
+Durum: tarihsel kullanıcı talebi; birleştirme sınırı K-003 ile değişti. Başlangıç belgeleri ayrı geliştirme dalında hazırlanır ve PR açılır. Gerekçe: gözden geçirilebilir, kontrollü başlangıç.
 
 ## K-002 — Araçtan bağımsız proje hafızası — 2026-11-30
 

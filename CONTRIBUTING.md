@@ -7,6 +7,6 @@ PR öncesinde:
 - Uygun kontrolleri çalıştır; sonuçları ve yapılmayan testleri açıkça yaz.
 - PROJE_KAYDI.md, CHANGELOG.md ve etkilenen karar/yol haritasını güncelle.
 - PR'da amaç, değişiklik, kanıt, açık sorun ve geri dönüş yolunu belirt.
-- Onay verilmeden PR'ı birleştirme veya yayınlama.
+- Kullanıcının verdiği proje genelindeki birleştirme yetkisiyle, değişikliğe uygun kontroller başarılıysa PR birleştirilebilir. Yayınlama ayrıca yetki gerektirir.
 
 Commit yazar bilgileri de public olabilir; kişisel adres yayımlamak istemeyen katkıcı GitHub gizlilik ayarındaki noreply adresini kullanır. Mevcut geçmiş otomatik olarak değiştirilmez.

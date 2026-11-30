@@ -15,7 +15,7 @@ Drawnix V1.0 başlangıç paketinin belgeleri ve 75 maddelik özgün kabul plan�
 
 ## Public depo sınırı
 
-Gerçek proje verileri, yedekler, kişisel dosya yolları, ham sohbetler ve erişim anahtarları yayımlanmaz. Geliştirme ayrı dal ve PR üzerinden yürür; ana dala doğrudan yazılmaz ve otomatik birleştirme yapılmaz. Ayrıntılar: [güvenlik](SECURITY.md), [katkı süreci](CONTRIBUTING.md).
+Gerçek proje verileri, yedekler, kişisel dosya yolları, ham sohbetler ve erişim anahtarları yayımlanmaz. Geliştirme ayrı dal ve PR üzerinden yürür; ana dala doğrudan yazılmaz. Kullanıcının verdiği yetkiyle uygun kontrollerden sonra PR birleştirilebilir; ürün yayını ayrı kapsamdır. Ayrıntılar: [güvenlik](SECURITY.md), [katkı süreci](CONTRIBUTING.md).
 
 ## Lisans durumu
 

@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## Yayımlanmamış — 2026-12-01
+
+- F0 kurulum, derleme, 29 test ve tarayıcıda çizim/kayıt sonuçları belgelendi.
+- Dört eksik lisans kaydı için MIT kanıtları ve güvenlik açıkları kaydedildi.
+- Kullanıcının PR birleştirme yetkisi ortak kurallara işlendi; yayın ve F0 kabulü ayrı tutuldu.
+
 ## Yayımlanmamış — 2026-11-30
 
 - Public depo için ortak çalışma kuralları ve araçlar arası proje hafızası eklendi.
