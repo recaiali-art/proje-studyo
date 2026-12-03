@@ -18,7 +18,8 @@ Güncelleme: 2026-12-03. Kalıcı durum kaynağı bu depodur.
 - F1 başladı: görsel stil kararı [K-008](docs/kararlar.md) "D · Referanstan" (kullanıcının paylaştığı dashboard görselinden uyarlandı). Belirteçler [tasarım/stil](docs/tasarim/stil.md); kabuğa giydirildi (ikonlu sol menü, iki kalınlıklı başlık, rozetler, gölgeli tahta kartı, yerel Outfit fontu). İnternetsiz açılış testi yeniden geçti. F0 kabulü kullanıcı cihazındaki tekrarı bekliyor.
 - Kolay açılış, kullanıcı seçimi (2026-12-03, İCON yöntemi): GitHub Pages yayını (elle başlatılır, lisans incelemesi bitene kadar otomatik değil) + çift tık `proje-studyo-baslat.bat`. Pages'in depo ayarlarında açılması (Source: GitHub Actions) kullanıcı işi.
 - F1: Drawnix arayüzü Türkçe, [yama 0002](docs/yamalar/README.md) ile (Drawnix'in kendi çeviri sistemine `tr` dili; adapter `initialLanguage: 'tr'`). Hazırlama betiği yamaları sırayla uygular ve Windows'ta CRLF sorununu önler. İnternetsiz test Türkçe arayüzü de doğrular.
+- F1: Drawnix araç çubukları belirteçlere bağlandı ve dar ekran/tablet düzeni düzeltildi; yalnız uygulama CSS'i ([drawnix-tema.css](app/src/tahta/drawnix-tema.css)), yeni yama yok. Kabuğun `.menu` sınıfı Drawnix menüsüne sızdığı için `.ana-menu` oldu. Masaüstü, dar pencere, iPad dikey/yatay ve telefon ekran görüntüleriyle bulutta denendi; internetsiz test geçti. Gerçek tablette deneme kullanıcıda.
 
 ## Sıradaki iş
 
-F0 kabulü için: tüm üretim lisans/SBOM incelemesi ve kullanıcının Windows bilgisayarında kabuğu kurup internetsiz açılışı kendisinin denemesi. F1'de sırada: Drawnix araç çubuklarının belirteçlere bağlanması; dar ekranda Drawnix araç çubuğu çakışması.
+F0 kabulü için: tüm üretim lisans/SBOM incelemesi ve kullanıcının Windows bilgisayarında kabuğu kurup internetsiz açılışı kendisinin denemesi. F1'de sırada: araç çubuğu düzeninin kullanıcının tabletinde denenmesi; `uygulama` CI kontrolünün zorunlu yapılması.

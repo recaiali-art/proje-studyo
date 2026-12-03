@@ -43,4 +43,15 @@ Yumuşak renk çiftleri (zemin / metin): pembe `#FFE3E9 / #C4163F`, sarı `#FFF3
 ## Açık
 
 - Koyu tema yok; ileride ayrı karar.
-- Drawnix'in kendi araç çubukları henüz bu belirteçlere bağlanmadı (Türkçe yamasıyla birlikte ele alınacak).
+- Tuvaldeki çizim renkleri (seçim çerçevesi, zihin haritası temaları) Drawnix/Plait'in kendi renkleridir; belirteçlere bağlanmadı.
+
+## Drawnix araç çubukları
+
+Kaynak: [app/src/tahta/drawnix-tema.css](../../app/src/tahta/drawnix-tema.css). Drawnix kaynağına dokunulmaz ([K-004](../kararlar.md)); adapter'ın `.ps-tahta` sarmalayıcısı altında Drawnix'in kendi CSS değişkenleri belirteçlere bağlanır.
+
+- Çubuklar çerçevesiz, `--golge-yukselmis` gölgeli, `--yaricap-orta` köşeli; yazı Outfit.
+- Seçili araç `--secili` sarı dolgu + sarı gölge; üzerine gelme ve açık menü düğmesi `--yumusak-pembe` / `--vurgu-metin`.
+- Dokunmatik ekranda (`pointer: coarse`) araç düğmeleri 44 px.
+- Düzen ekrana değil tahta kartının genişliğine göre değişir (container query). Her cihazda sol üstte menü + geri al/yinele, sağ üstte yakınlaştırma. Kart 780 px'ten darsa araçlar ikinci satıra iner, sığmazsa ortalanmış iki satıra kırılır; alt kenar boş kalır. Drawnix'in telefon/tablet düzeni (altta geniş çubuk, gizli yakınlaştırma) böylece kullanılmaz.
+- Kartın genişliği 480 px'ten azsa tema seçici gizlenir.
+- Kabuğun sol menü sınıfı `.ana-menu` oldu; eski `.menu` adı Drawnix'in açılır menüsüne de uyuyordu.

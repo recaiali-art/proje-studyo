@@ -27,8 +27,8 @@ button {
   overflow: hidden;
 }
 
-/* Sol menü */
-.menu {
+/* Sol menü (.ana-menu: Drawnix'in kendi .menu sınıfıyla çakışmasın) */
+.ana-menu {
   flex: 0 0 100px;
   box-sizing: border-box;
   padding: 24px 12px;
@@ -180,7 +180,7 @@ button {
     flex-direction: column-reverse;
     border-radius: 0;
   }
-  .menu {
+  .ana-menu {
     flex: 0 0 auto;
     flex-direction: row;
     justify-content: space-around;

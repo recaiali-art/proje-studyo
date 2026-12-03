@@ -1,6 +1,8 @@
 // Drawnix adapter'ı (K-004). Uygulamanın geri kalanı Drawnix'i yalnız bu
 // dosya üzerinden tanır; Drawnix sürümü değişirse uyum burada sağlanır.
 import { Drawnix } from '@drawnix/drawnix';
+// K-008 görünümü ve dar ekran düzeni; Drawnix kaynağına dokunmadan.
+import './drawnix-tema.css';
 
 export type TahtaVerisi = {
   children: unknown[];
@@ -24,5 +26,9 @@ export function DrawnixTahta({ deger, onDegis }: Ozellikler) {
     tutorial: false,
     onChange: (yeni: unknown) => onDegis(yeni as TahtaVerisi),
   };
-  return <Drawnix {...ozellikler} />;
+  return (
+    <div className="ps-tahta">
+      <Drawnix {...ozellikler} />
+    </div>
+  );
 }

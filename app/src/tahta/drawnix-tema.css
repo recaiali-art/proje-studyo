@@ -1,0 +1,142 @@
+/* Drawnix araç çubuklarının K-008 görünümü ve dar ekran düzeni.
+   Drawnix kaynağına dokunmaz (K-004); yalnız adapter'ın sarmalayıcısı (.ps-tahta)
+   altında Drawnix'in kendi CSS değişkenlerini ve konumlarını ezer.
+   Renk ve ölçüler belirtecler.css'ten gelir. Ayrıntı: docs/tasarim/stil.md */
+
+.ps-tahta {
+  height: 100%;
+  /* Düzen ekran genişliğine değil, tahta kartının genişliğine göre değişir. */
+  container: tahta / size;
+}
+
+/* 1. Renk, yazı ve yüzey belirteçleri */
+.ps-tahta .drawnix {
+  font-family: var(--yazi);
+  --ui-font: var(--yazi);
+
+  --color-primary: var(--vurgu);
+  --color-primary-darker: var(--vurgu-metin);
+  --color-primary-darkest: var(--vurgu-metin);
+  --color-primary-light: var(--yumusak-pembe);
+  --color-primary-light-darker: var(--yumusak-pembe);
+  --color-primary-hover: var(--vurgu);
+  --color-brand-hover: var(--vurgu);
+  --color-brand-active: var(--vurgu);
+  --color-surface-primary-container: var(--yumusak-pembe);
+  --color-on-primary-container: var(--vurgu-metin);
+  --link-color: var(--vurgu-metin);
+
+  --color-surface-high: var(--yuzey-calisma);
+  --color-surface-mid: var(--yuzey-calisma);
+  --color-surface-low: var(--zemin-dis);
+  --color-surface-lowest: var(--yuzey);
+  --color-on-surface: var(--metin-ikincil);
+  --text-primary-color: var(--metin);
+  --icon-fill-color: var(--metin-ikincil);
+  --keybinding-color: var(--metin-ikincil);
+  --focus-highlight-color: var(--secili);
+
+  --island-bg-color: var(--yuzey);
+  --island-border-color: transparent;
+  --shadow-island: var(--golge-yukselmis);
+  --border-radius-md: var(--yaricap-kucuk);
+  --border-radius-lg: var(--yaricap-kucuk);
+
+  /* Bir araç çubuğunun yüksekliği: düğme + iç boşluk (2 × 4 px). */
+  --ps-cubuk: calc(var(--lg-button-size) + 8px);
+  --ps-kenar: 16px;
+}
+
+/* Dokunmatik ekranda dokunma hedefi en az 44 px (stil.md, Erişilebilirlik). */
+@media (pointer: coarse) {
+  .ps-tahta .drawnix {
+    --lg-button-size: 44px;
+    --lg-icon-size: 1.25rem;
+    --default-button-size: 44px;
+  }
+}
+
+/* Çubuklar: çerçevesiz, yumuşak gölgeli kart */
+.ps-tahta .drawnix .island {
+  border: 0;
+  border-radius: var(--yaricap-orta);
+}
+
+/* Seçili araç: sarı dolgu + sarı gölge (rozet.sari ile aynı dil) */
+.ps-tahta .drawnix .tool-icon_type_radio:checked + .tool-icon__icon,
+.ps-tahta .drawnix .tool-icon_type_checkbox:checked + .tool-icon__icon,
+.ps-tahta .drawnix .tool-icon_type_button.tool-icon--selected {
+  background: var(--secili);
+  color: var(--metin);
+  box-shadow: 0 6px 14px var(--secili-golge);
+  --keybinding-color: var(--yumusak-sari-metin);
+}
+.ps-tahta .drawnix .tool-icon_type_radio:checked + .tool-icon__icon svg,
+.ps-tahta .drawnix .tool-icon_type_checkbox:checked + .tool-icon__icon svg,
+.ps-tahta .drawnix .tool-icon_type_button.tool-icon--selected svg {
+  color: var(--metin);
+}
+.ps-tahta .drawnix .tool-icon_type_button:focus-visible {
+  box-shadow: 0 0 0 3px var(--secili);
+}
+
+/* 2. Konumlar. Drawnix telefon ve tablette (tarayıcı kimliğine göre) menü ve
+   geri al/yinele çubuğunu alta geniş bir şerit olarak koyar ve yakınlaştırma
+   çubuğunu gizler. Burada her cihazda aynı düzen kullanılır:
+   sol üstte menü + geri al/yinele, sağ üstte yakınlaştırma, ortada araçlar. */
+.ps-tahta .drawnix .app-toolbar {
+  top: var(--ps-kenar);
+  left: var(--ps-kenar);
+  bottom: auto;
+  width: auto;
+  transform: none;
+}
+/* Açılır menüler (menü, yakınlaştırma, şekil seçici) tuval kabının içine
+   açılır ve DOM'da çubuklardan önce gelir; dar düzende alttaki araç
+   çubuğunun altında kalmasınlar. */
+.ps-tahta .drawnix [data-floating-ui-portal] > [style] {
+  z-index: 3;
+}
+.ps-tahta .drawnix .draw-toolbar {
+  top: var(--ps-kenar);
+}
+.ps-tahta .drawnix .zoom-toolbar {
+  display: block;
+  top: var(--ps-kenar);
+  right: var(--ps-kenar);
+}
+.ps-tahta .drawnix .theme-toolbar {
+  bottom: var(--ps-kenar);
+  right: var(--ps-kenar);
+}
+
+/* Dar tahta (tablet dikey, telefon, dar pencere): araçlar ikinci satıra iner;
+   sığmazsa ortalanmış iki satıra kırılır. Alt kenar boş kalır, böylece
+   uygulamanın alttaki menüsüyle üst üste iki çubuk oluşmaz. */
+@container tahta (max-width: 780px) {
+  .ps-tahta .drawnix .draw-toolbar {
+    top: calc(var(--ps-kenar) + var(--ps-cubuk) + 10px);
+    /* left:50% + translate yarım genişlikte kırılmaya yol açar; iki kenara
+       bağlayıp kendi genişliğinde ortalanır. */
+    left: var(--ps-kenar);
+    right: var(--ps-kenar);
+    transform: none;
+    width: fit-content;
+    margin-inline: auto;
+  }
+  .ps-tahta .drawnix .draw-toolbar > .stack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ps-tahta .drawnix .pencil-mode-toolbar {
+    top: calc(var(--ps-kenar) + 2 * var(--ps-cubuk) + 20px);
+  }
+}
+
+/* Çok dar tahtada tema seçici tuvali daraltmasın. */
+@container tahta (max-width: 480px) {
+  .ps-tahta .drawnix .theme-toolbar {
+    display: none;
+  }
+}

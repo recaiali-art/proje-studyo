@@ -4,7 +4,7 @@ Proje Stüdyosu'nun ilk çalışan kabuğu: tek tahta, IndexedDB'de kayıt, kuru
 
 ## Yapı
 
-- `src/tahta/DrawnixTahta.tsx`: Drawnix adapter'ı ([K-004](../docs/kararlar.md)). Uygulama Drawnix'e yalnız buradan dokunur.
+- `src/tahta/DrawnixTahta.tsx`: Drawnix adapter'ı ([K-004](../docs/kararlar.md)). Uygulama Drawnix'e yalnız buradan dokunur. Araç çubuklarının görünümü ve dar ekran düzeni yanındaki `drawnix-tema.css` dosyasında.
 - `src/depo.ts`: ek paketsiz IndexedDB katmanı ve kalıcı depolama isteği ([K-005](../docs/kararlar.md)).
 - `vite.config.ts`: Drawnix kaynağını `../vendor/drawnix` içinden derler; derleme sonunda tüm dosyaları önbelleğe alan `sw.js` üretir ([K-006](../docs/kararlar.md)).
 - Analitik, uzak font veya CDN yok ([K-007](../docs/kararlar.md)).
@@ -34,7 +34,7 @@ Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir.
 
 ## Bilinen sınırlar
 
-- Drawnix araç çubukları henüz belirteçlere bağlı değil; dar ekranda (masaüstü tarayıcıyla 390 px) ana araç çubuğu ile yakınlaştırma çubuğu çakışıyor.
+- Drawnix araç çubukları belirteçlere bağlı ve dar ekranda iki satıra iner (`src/tahta/drawnix-tema.css`); yalnız otomatik ekran görüntüsüyle denendi, gerçek tablette doğrulanmadı.
 - Menüde yalnız Tahta etkin; diğerleri ilgili aşamaya kadar devre dışı.
 - Tek tahta (`f0-deneme`). Projeler, kararlar ve devir özeti F2 ve sonrasında.
 - Paket büyük (yaklaşık 4,5 MB, çoğu Mermaid); bölme ve performans bütçesi F1+ işi.
