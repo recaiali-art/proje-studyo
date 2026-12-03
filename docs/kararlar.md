@@ -1,6 +1,10 @@
 # Kararlar ve açık öneriler
 
-Aşağıdaki K-004–K-007 kararları kullanıcı tarafından 2026-12-03'te seçenek kartlarıyla onaylandı (onay kanıtı: oturum içi kullanıcı seçimi; ham sohbet yayımlanmaz). V1.0'daki ADR-001, 002, 003, 005 ve 006 önerilerinin yerine geçer.
+Aşağıdaki K-004–K-008 kararları kullanıcı tarafından 2026-12-03'te seçenek kartlarıyla onaylandı (onay kanıtı: oturum içi kullanıcı seçimi; ham sohbet yayımlanmaz). V1.0'daki ADR-001, 002, 003, 005 ve 006 önerilerinin yerine geçer.
+
+## K-008 — Görsel stil: D · Referanstan — 2026-12-03
+
+Durum: kullanıcı onaylı (F1). Bağlam: tuvalde dört yön çizildi (A Sakin Masa, B Gece Atölyesi, C Kareli Defter, D kullanıcının paylaştığı dashboard görselinden uyarlanan). Karar: D seçildi. Gri dış zemin üzerinde beyaz yuvarlak pencere; ikon + yazılı dar sol menü, seçili öğe vurgu dolgulu ve gölgeli; sarı seçili filtre düğmeleri; çerçevesiz yumuşak gölgeli kartlar; iki kalınlıklı başlıklar; Outfit yazı tipi yerel paketten. Ayrıntı ve belirteçler: [tasarım/stil](tasarim/stil.md). Etkiler: referans görselin tasarımı birebir kopyalanmaz; vurgu rengi erişilebilirlik için taslaktaki `#F2385A` yerine `#E0244A`.
 
 ## K-004 — Drawnix adapter ve sabit referans — 2026-12-03
 

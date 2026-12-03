@@ -1,0 +1,63 @@
+// Çizgi ikonlar; renk currentColor'dan gelir, ekran okuyucudan gizlidir.
+import type { ReactNode } from 'react';
+
+function Ikon({ children, boyut = 24 }: { children: ReactNode; boyut?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={boyut}
+      height={boyut}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {children}
+    </svg>
+  );
+}
+
+export const Logo = () => (
+  <Ikon boyut={22}>
+    <rect x="3" y="3" width="7" height="7" rx="2" />
+    <rect x="14" y="3" width="7" height="7" rx="2" />
+    <rect x="3" y="14" width="7" height="7" rx="2" />
+    <path d="M14 17.5h7M17.5 14v7" />
+  </Ikon>
+);
+export const Projeler = () => (
+  <Ikon>
+    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  </Ikon>
+);
+export const Tahta = () => (
+  <Ikon>
+    <rect x="3" y="4" width="18" height="14" rx="2" />
+    <path d="M7 14l3-4 3 3 4-5" />
+  </Ikon>
+);
+export const Kararlar = () => (
+  <Ikon>
+    <path d="M9 11l2 2 4-4" />
+    <rect x="4" y="4" width="16" height="16" rx="3" />
+  </Ikon>
+);
+export const Promptlar = () => (
+  <Ikon>
+    <path d="M4 5h16v11H9l-5 4z" />
+    <path d="M8 9h8M8 12h5" />
+  </Ikon>
+);
+export const Ayarlar = () => (
+  <Ikon>
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" />
+  </Ikon>
+);
+export const Yedek = () => (
+  <Ikon>
+    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+  </Ikon>
+);
