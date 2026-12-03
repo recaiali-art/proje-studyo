@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- Kolay açılış (İCON yöntemi): elle başlatılan GitHub Pages yayın işi (`.github/workflows/yayin.yml`) ve Windows'ta çift tıkla açan `proje-studyo-baslat.bat`.
+
 - F1 yama 0002: Drawnix arayüzü Türkçe (araç adları, menüler, diyaloglar, yeni zihin haritası metni). Hazırlama betiği yamaları listeden sırayla uygular; yamalar LF olarak sabitlendi (Windows uyumu). İnternetsiz teste `drawnix_turkce` adımı eklendi.
 
 - F1 stil kararı K-008 (D · Referanstan) ve belirteçler (`docs/tasarim/stil.md`, `app/src/belirtecler.css`). Kabuk yeni düzende: ikonlu sol menü (telefonda alta geçer), iki kalınlıklı başlık, durum rozetleri, gölgeli tahta kartı; Outfit yazı tipi yerel paketten (`@fontsource/outfit`, OFL-1.1).
