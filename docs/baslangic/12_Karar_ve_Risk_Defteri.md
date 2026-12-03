@@ -1,6 +1,8 @@
 # Karar ve risk defteri
 
 > V1.0 paketinden alınan tarihsel taslak. Onay veya güncel test sonucu değildir. Güncel durum: [proje kaydı](../../PROJE_KAYDI.md); doğrulama: [kaynak denetimi](../kaynak-denetimi.md). ZIP ve bağımlılık CSV envanteri bu belge aktarımına dahil değildir; paket içeriğine ilişkin ifadeler orijinal paketi anlatır.
+> 2026-12-03 notu: ADR-001, 002, 003, 005 ve 006 [kararlar.md](../kararlar.md) içinde K-004–K-007 olarak onaylandı; ADR-003'te tek HTML hedefi bırakıldı. Aşağıdaki tablo tarihsel öneridir.
+
 | ID | Önerilen karar | Durum |
 |---|---|---|
 | ADR-001 | B: adapter ile Drawnix | Onay bekliyor |

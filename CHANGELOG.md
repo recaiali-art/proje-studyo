@@ -2,6 +2,9 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- Mimari kararlar kaydedildi (K-004–K-007): Drawnix adapter + sabit referans, IndexedDB, kurulabilir PWA, otomatik ağ yok. Tek HTML hedefi bırakıldı.
+- main için ruleset koruması açıldı ve doğrulandı.
+
 - İlk CI eklendi: `belge-kontrolu` iş akışı her PR'da göreli bağlantı, JSON, CSV ve bariz sır/kişisel yol kontrolü yapar (scripts/belge_kontrol.py, ek paket yok, yalnız okuma yetkisi, sabitlenmiş action).
 - main için dal koruması planlandı: PR zorunlu, `belge-kontrolu` geçmeden birleştirme yok, zorla push ve dal silme kapalı.
 

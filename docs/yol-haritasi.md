@@ -2,7 +2,7 @@
 
 Belge başlangıcı: PR #1 ile birleştirildi. F0: kurulum, derleme, lint/format, 29 test ve kaynak pano kaydı doğrulandı; kabul edilmedi. F1–F12: başlamadı.
 
-F0'da kalanlar: güvenlik düzeltmeleri, tüm üretim lisans/SBOM incelemesi, sabit Node ile tekrar üretim, adapter, tam offline yeniden açılış ve tek HTML deneyi. [Kanıt ve durum](f0-dogrulama.md).
+F0'da kalanlar: güvenlik düzeltmeleri, tüm üretim lisans/SBOM incelemesi, sabit Node ile tekrar üretim, adapter ve PWA ile internetsiz yeniden açılış. Tek HTML deneyi K-006 ile kapsamdan çıktı. [Kanıt ve durum](f0-dogrulama.md).
 
 F1 tasarım/Türkçe; F2 çekirdek; F3 projeler; F4 tahta; F5 notlar; F6 materyaller; F7 prompt/yöntem; F8 GitHub referansları; F9 karar/geçmiş; F10 şablon/devir; F11 yedek; F12 kararlılık. Ayrıntılar [V1.0 yol haritasında](baslangic/09_Yol_Haritasi.md).
 
