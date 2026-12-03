@@ -19,4 +19,4 @@ Gerçek proje verileri, yedekler, kişisel dosya yolları, ham sohbetler ve eri�
 
 ## Lisans durumu
 
-Doğrulanan Drawnix referansı MIT lisanslıdır. Bu depodaki özgün geliştirmeler için lisans henüz seçilmedi; tüm projeyi MIT olarak etiketlemeyin. Üçüncü taraf incelemesi tamamlanmadan ürün dağıtımı yapılmaz. [Lisans ve kaynak bildirimi](THIRD_PARTY_NOTICES.md).
+Bu depodaki özgün kod [MIT](LICENSE) lisanslıdır ([K-013](docs/kararlar.md)). Drawnix (MIT) ve diğer üçüncü taraf bileşenler kendi lisanslarıyla kalır. Üçüncü taraf incelemesi tamamlanmadan ürün dağıtımı yapılmaz. [Lisans ve kaynak bildirimi](THIRD_PARTY_NOTICES.md).
