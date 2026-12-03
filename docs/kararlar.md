@@ -1,6 +1,10 @@
 # Kararlar ve açık öneriler
 
-Aşağıdaki K-004–K-013 kararları kullanıcı tarafından 2026-12-03'te seçenek kartlarıyla onaylandı (onay kanıtı: oturum içi kullanıcı seçimi; ham sohbet yayımlanmaz). V1.0'daki ADR-001, 002, 003, 005 ve 006 önerilerinin yerine geçer.
+Aşağıdaki K-004–K-014 kararları kullanıcı tarafından 2026-12-03'te seçenek kartlarıyla onaylandı (onay kanıtı: oturum içi kullanıcı seçimi; ham sohbet yayımlanmaz). V1.0'daki ADR-001, 002, 003, 005 ve 006 önerilerinin yerine geçer.
+
+## K-014 — Kalıcı ad: Pafta — 2026-12-03
+
+Durum: kullanıcı onaylı (seçenek kartı; ADR-004'ün yerine geçer). Karar: ürünün kalıcı adı "Pafta" (mimari çizim yaprağı). Etkiler: uygulama başlığı, PWA manifest adı ve belgelerdeki ürün adı ayrı bir PR ile güncellenir. Depo adı (`proje-studyo`) ve Pages adresi şimdilik değişmez; değişirse kurulu PWA'nın adresi ve verisi etkilenebileceği için ayrı karar gerekir. Marka tescili aranmadı; kişisel kullanım için gerekmiyor.
 
 ## K-009 — Desteklenen cihaz ve tarayıcılar — 2026-12-03
 
@@ -56,6 +60,6 @@ Durum: kullanıcı talebi. İCON organizasyonu ve Drawnix V1.0 paketi temel alı
 
 ## Açık öneriler
 
-V1.0'daki ADR-001–006 [özgün karar defterinde](baslangic/12_Karar_ve_Risk_Defteri.md) tarihsel olarak korunur; 001, 002, 003, 005 ve 006 yukarıdaki K-004–K-007 ile karara bağlandı. Cihazlar, dosya limitleri, performans bütçesi, SVG/PDF ve özgün kod lisansı K-009–K-013 ile karara bağlandı. Açık kalan: ADR-004 marka/kalıcı ad. Repo adı ve public görünürlük artık bilinen durumdur; tarihsel defterdeki bu iki belirsizlik güncelliğini yitirmiştir.
+V1.0'daki ADR-001–006 [özgün karar defterinde](baslangic/12_Karar_ve_Risk_Defteri.md) tarihsel olarak korunur; 001, 002, 003, 005 ve 006 yukarıdaki K-004–K-007 ile karara bağlandı. Cihazlar, dosya limitleri, performans bütçesi, SVG/PDF ve özgün kod lisansı K-009–K-013, kalıcı ad (ADR-004) K-014 ile karara bağlandı. Açık karar kalmadı. Repo adı ve public görünürlük artık bilinen durumdur; tarihsel defterdeki bu iki belirsizlik güncelliğini yitirmiştir.
 
 Yeni karar şablonu: ID / tarih / durum / bağlam / karar / gerekçe / etkiler / onay kanıtı. Geri alınan karar silinmez; yerine geçen karar bağlanır.
