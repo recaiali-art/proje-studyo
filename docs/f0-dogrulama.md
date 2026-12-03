@@ -43,20 +43,28 @@ Kritik geliştirme kayıtları: @xhmikosr/decompress, oxfmt, piscina, proxy-addr
 
 Makinece okunabilir özet ve danışma bağlantıları: [kanıt kaydı](kanit/f0-baseline.json).
 
+## 2026-12-03 güvenlik düzeltmesi ve Node 20 tekrar üretimi
+
+Bulut deney ortamında Node 20.20.2 (.nvmrc) ve npm 10.9.9 ile sabit commit temiz kuruldu; upstream `develop` da aynı commit'te, yani yükseltilecek yeni sürüm yok. Yamasız referansta 29 test ve web derlemesi geçti; üretim audit'i aynı 6 kaydı verdi.
+
+[Yama 0001](yamalar/README.md) npm `overrides` ile js-cookie 3.0.8, mermaid 10.9.8, katex ^0.18.11 ve uuid ^11.1.1 kullanır. Sonuç: `npm audit --omit=dev` 0 bulgu; 29 test, web derlemesi, lint ve format başarılı. Mermaid 12 denendi ve dönüştürücüyü bozduğu için reddedildi. Tarayıcıda (dış ağ engelli) Mermaid → Drawnix dönüştürme Türkçe karakterlerle çalıştı; Umami isteği yine engellendi.
+
+Kalan: tüm bağımlılık audit'i 69 kayıt; 6 kritik kaydın hepsi geliştirme araçlarında (@xhmikosr/decompress, cross-spawn, oxfmt, piscina, proxy-addr, tinypool) ve ürün paketine girmez. Ürün kabuğunun kendi kilit dosyasında yeniden değerlendirilecek. Kanıt: [f0-guvenlik-2026-12-03.json](kanit/f0-guvenlik-2026-12-03.json).
+
 ## Kabul durumu
 
 | Kimlik | Durum | Sınır |
 |---|---|---|
 | F0-T01 | BAŞARILI | Önceki 19/19 manifest ve 233/233 kaynak kanıtı; ZIP hash'i tekrar eşleşti |
 | F0-T02 | KISMEN TAMAM | Dört lisans boşluğu için MIT kanıtı bulundu; tüm lisans/SBOM incelemesi bekliyor |
-| F0-T03 | BAŞARILI / ortam sınırlı | Node 26 ve scripts kapalı kurulum/build; Node 20 tekrar üretimi bekliyor |
+| F0-T03 | BAŞARILI | Node 26 (Windows) ve 2026-12-03 Node 20.20.2 (Linux) ile scripts kapalı kurulum/build/test |
 | F0-T04 | BAŞARILI | Lint, format, 29 birim testi; tüm e2e tarayıcı matrisi çalıştırılmadı |
 | F0-T05 | ÇALIŞTIRILMADI | Kaynak pano denendi; bağımsız adapter prototipi yok |
 | F0-T06 | KISMEN TAMAM | Dış ağ engelli pano çalıştı; tam offline yeniden açılış başarısız; tek HTML bekliyor |
 
 ## Düzeltme sırası
 
-1. Referans arşivini koruyarak ayrı deney kopyasında güvenlik açıklarını gider; kilit farkını ve tekrar testleri kaydet.
+1. ~~Güvenlik açıklarını gider~~ — 2026-12-03 yama 0001 ile üretim kapsamı 0; geliştirme araçlarındaki kayıtlar ürün kabuğunda ele alınacak.
 2. Sabit Node sürümüyle temiz tekrar üretim, üretim bundle/SBOM ve lisans bildirimlerini tamamla.
 3. Analitiksiz küçük ürün kabuğu ve adapter ile pano kaydı/proje izolasyonunu doğrula.
 4. Offline yeniden açılış ve tek HTML fizibilitesini test et; F0 kabulünü sonuçlandır. F1–F12 başlamadı.

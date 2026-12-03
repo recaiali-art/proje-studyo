@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- F0 güvenlik düzeltmesi: yama 0001 (npm overrides) ile üretim audit bulguları 6 → 0; Node 20.20.2 tekrar üretimi, 29 test, derleme ve tarayıcıda Mermaid dönüştürme doğrulandı.
+
 - Mimari kararlar kaydedildi (K-004–K-007): Drawnix adapter + sabit referans, IndexedDB, kurulabilir PWA, otomatik ağ yok. Tek HTML hedefi bırakıldı.
 - main için ruleset koruması açıldı ve doğrulandı.
 
