@@ -76,7 +76,7 @@ export function App() {
   return (
     <div className="dis">
       <div className="pencere">
-        <nav className="menu" aria-label="Ana menü">
+        <nav className="ana-menu" aria-label="Ana menü">
           <div className="logo" aria-hidden="true">
             <I.Logo />
           </div>

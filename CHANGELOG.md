@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- F1: Drawnix araç çubukları K-008 belirteçlerine bağlandı (sarı seçili araç, çerçevesiz gölgeli çubuklar, Outfit, dokunmatikte 44 px). Dar ekran/tablet düzeni: yakınlaştırma çubuğu artık görünür, altta geniş çubuk yok, araçlar ikinci satıra iner. Kabuğun `.menu` sınıfı `.ana-menu` oldu (Drawnix menüsüne sızıyordu). Drawnix yaması gerekmedi; yalnız CSS.
+
 - Kolay açılış (İCON yöntemi): elle başlatılan GitHub Pages yayın işi (`.github/workflows/yayin.yml`) ve Windows'ta çift tıkla açan `proje-studyo-baslat.bat`.
 
 - F1 yama 0002: Drawnix arayüzü Türkçe (araç adları, menüler, diyaloglar, yeni zihin haritası metni). Hazırlama betiği yamaları listeden sırayla uygular; yamalar LF olarak sabitlendi (Windows uyumu). İnternetsiz teste `drawnix_turkce` adımı eklendi.
