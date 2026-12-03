@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-03",
+  "sourceCommit": "b138ff867943ddff6c4c79560e10ab6ee3b5600e",
+  "upstreamDevelopHead": "b138ff867943ddff6c4c79560e10ab6ee3b5600e",
+  "environment": {
+    "os": "Linux (bulut deney ortamı)",
+    "node": "20.20.2",
+    "npm": "10.9.9",
+    "nx": {
+      "NX_DAEMON": "false",
+      "NX_NO_CLOUD": "true",
+      "NX_ISOLATE_PLUGINS": "false"
+    }
+  },
+  "lockfile": {
+    "npmmirrorResolvedRewritten": 47,
+    "patchedLockSha256": "c9e1340b9cde555215a9fe5a44de10a3aa2484a1011f5c2644ef21f2a039dc2d"
+  },
+  "baselineNode20": {
+    "npmCiIgnoreScripts": "başarılı, 1197 paket",
+    "test": "4 proje, 29 test başarılı",
+    "buildWeb": "başarılı",
+    "auditProd": {
+      "low": 1,
+      "moderate": 4,
+      "high": 1,
+      "critical": 0,
+      "total": 6
+    },
+    "auditAll": {
+      "low": 2,
+      "moderate": 42,
+      "high": 25,
+      "critical": 6,
+      "total": 75
+    }
+  },
+  "patch": "docs/yamalar/0001-guvenlik-overrides.patch",
+  "overrides": {
+    "js-cookie": "3.0.8",
+    "katex": "^0.18.11",
+    "mermaid": "10.9.8",
+    "uuid": "^11.1.1"
+  },
+  "rejected": [
+    {
+      "override": "mermaid ^12.4.1",
+      "reason": "mermaid-to-drawnix 0.0.8 önizlemede 'e.parse is not a function'"
+    }
+  ],
+  "afterPatch": {
+    "npmCi": "başarılı, 1199 paket",
+    "test": "4 proje, 29 test başarılı",
+    "buildWeb": "başarılı",
+    "lint": "çıkış 0",
+    "formatCheck": "çıkış 0",
+    "auditProd": {
+      "total": 0
+    },
+    "auditAll": {
+      "low": 1,
+      "moderate": 38,
+      "high": 24,
+      "critical": 6,
+      "total": 69
+    },
+    "criticalDevOnly": [
+      "@xhmikosr/decompress",
+      "cross-spawn",
+      "oxfmt",
+      "piscina",
+      "proxy-addr",
+      "tinypool"
+    ]
+  },
+  "browserSmoke": {
+    "tool": "Playwright Chromium, loopback sunucu, dış istekler engelli",
+    "steps": "Daha fazla araç → Mermaid → Türkçe karakterli akış şeması → önizleme → ekle",
+    "result": "Önizleme hatasız, dört düğüm tahtaya eklendi, sayfa hatası yok",
+    "blockedExternal": [
+      "https://cloud.umami.is/script.js"
+    ],
+    "mathLabel": "$$x^2$$ etiketi yamalı ve yamasız sürümde aynı (formül işlenmeden) göründü"
+  }
+}
