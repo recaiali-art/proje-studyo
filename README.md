@@ -2,7 +2,7 @@
 
 Local-first project management and visual thinking studio powered by Drawnix.
 
-Türkçe, yerel öncelikli kişisel proje yönetimi ve görsel düşünme uygulaması hedefleniyor. **Bu depo şu anda başlangıç belgeleridir; çalıştırılabilir uygulama veya tamamlanmış F0 değildir.**
+Türkçe, yerel öncelikli kişisel proje yönetimi ve görsel düşünme uygulaması hedefleniyor. **İlk çalışan kabuk [app/](app/README.md) altındadır (tek tahta, internetsiz açılış); ürün henüz kullanılabilir prototip değildir ve F0 kabul edilmedi.**
 
 ## Başlangıç
 

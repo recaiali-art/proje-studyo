@@ -176,3 +176,8 @@ session-logs/
 *.7z
 .DS_Store
 Thumbs.db
+
+# Uygulama
+vendor/
+app/node_modules/
+app/dist/

@@ -1,6 +1,6 @@
 # CI ve sürüm süreci
 
-Şu anda uygulama kodu veya package.json yok; npm komutları bu depo için kullanılabilir sayılmaz. Tek çalışan iş akışı [belge-kontrolu](../.github/workflows/belge-kontrolu.yml): her PR ve main push'unda `python3 scripts/belge_kontrol.py` ile göreli bağlantı, JSON, CSV ve bariz sır/kişisel yol kontrolü yapar. Yetkisi `contents: read`, checkout commit SHA ile sabitlenmiştir. Yerelde aynı komut çalıştırılabilir. Bu kontrol bir güvenlik tarayıcısı değildir. Aşağısı uygulama kodu için CI planıdır.
+İki iş akışı var. [uygulama](../.github/workflows/uygulama.yml): Node 20.20.2 ile Drawnix'i hazırlar, `app/` için `npm ci --ignore-scripts`, tür kontrolü, derleme ve Playwright ile internetsiz açılış testini çalıştırır; ekran görüntüleri 14 gün saklanır. [belge-kontrolu](../.github/workflows/belge-kontrolu.yml): her PR ve main push'unda `python3 scripts/belge_kontrol.py` ile göreli bağlantı, JSON, CSV ve bariz sır/kişisel yol kontrolü yapar. Yetkisi `contents: read`, checkout commit SHA ile sabitlenmiştir. Yerelde aynı komut çalıştırılabilir. Bu kontrol bir güvenlik tarayıcısı değildir. Aşağısı uygulama kodu için CI planıdır.
 
 F0 sonrasında doğrulanan Node/npm sürümleri ve kilit dosyasıyla kurulum, lint, test ve derleme PR üzerinde çalıştırılmalıdır. İş akışları en az yetkiyle (başlangıçta contents: read), sabitlenmiş action sürümleriyle tasarlanır. Güvenilmeyen PR koduna secret verilmez; pull_request_target ile PR kodu çalıştırılmaz.
 

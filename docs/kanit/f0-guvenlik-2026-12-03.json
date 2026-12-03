@@ -14,7 +14,7 @@
   },
   "lockfile": {
     "npmmirrorResolvedRewritten": 47,
-    "patchedLockSha256": "c9e1340b9cde555215a9fe5a44de10a3aa2484a1011f5c2644ef21f2a039dc2d"
+    "patchedLockSha256": "d0c9d58422444e91294444db350fb671dae17f609b44bd55b6d15a859362f69a"
   },
   "baselineNode20": {
     "npmCiIgnoreScripts": "başarılı, 1197 paket",
@@ -38,7 +38,7 @@
   "patch": "docs/yamalar/0001-guvenlik-overrides.patch",
   "overrides": {
     "js-cookie": "3.0.8",
-    "katex": "^0.18.11",
+    "katex": "^0.19.1",
     "mermaid": "10.9.8",
     "uuid": "^11.1.1"
   },
@@ -81,5 +81,6 @@
       "https://cloud.umami.is/script.js"
     ],
     "mathLabel": "$$x^2$$ etiketi yamalı ve yamasız sürümde aynı (formül işlenmeden) göründü"
-  }
+  },
+  "revision": "katex 0.18.11 npm tarafından kullanımdan kaldırıldığı için ^0.19.1; audit 0, 29 test, build, lint, format ve tarayıcı dönüştürme yeniden geçti"
 }

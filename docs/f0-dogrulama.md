@@ -47,9 +47,15 @@ Makinece okunabilir özet ve danışma bağlantıları: [kanıt kaydı](kanit/f0
 
 Bulut deney ortamında Node 20.20.2 (.nvmrc) ve npm 10.9.9 ile sabit commit temiz kuruldu; upstream `develop` da aynı commit'te, yani yükseltilecek yeni sürüm yok. Yamasız referansta 29 test ve web derlemesi geçti; üretim audit'i aynı 6 kaydı verdi.
 
-[Yama 0001](yamalar/README.md) npm `overrides` ile js-cookie 3.0.8, mermaid 10.9.8, katex ^0.18.11 ve uuid ^11.1.1 kullanır. Sonuç: `npm audit --omit=dev` 0 bulgu; 29 test, web derlemesi, lint ve format başarılı. Mermaid 12 denendi ve dönüştürücüyü bozduğu için reddedildi. Tarayıcıda (dış ağ engelli) Mermaid → Drawnix dönüştürme Türkçe karakterlerle çalıştı; Umami isteği yine engellendi.
+[Yama 0001](yamalar/README.md) npm `overrides` ile js-cookie 3.0.8, mermaid 10.9.8, katex ^0.19.1 ve uuid ^11.1.1 kullanır. Sonuç: `npm audit --omit=dev` 0 bulgu; 29 test, web derlemesi, lint ve format başarılı. Mermaid 12 denendi ve dönüştürücüyü bozduğu için reddedildi. Tarayıcıda (dış ağ engelli) Mermaid → Drawnix dönüştürme Türkçe karakterlerle çalıştı; Umami isteği yine engellendi.
 
 Kalan: tüm bağımlılık audit'i 69 kayıt; 6 kritik kaydın hepsi geliştirme araçlarında (@xhmikosr/decompress, cross-spawn, oxfmt, piscina, proxy-addr, tinypool) ve ürün paketine girmez. Ürün kabuğunun kendi kilit dosyasında yeniden değerlendirilecek. Kanıt: [f0-guvenlik-2026-12-03.json](kanit/f0-guvenlik-2026-12-03.json).
+
+## 2026-12-03 PWA kabuğu ve internetsiz açılış
+
+[app/](../app/README.md) altında ilk kabuk: Drawnix adapter'ı, IndexedDB kaydı ve derleme anında üretilen servis çalışanı. Drawnix kaynağı `scripts/drawnix-hazirla.mjs` ile sabit commit + yama 0001 + depodaki kilitten kurulur; uygulama onu değiştirmeden derler. Tür kontrolü ve derleme başarılı; çıktı yaklaşık 4,5 MB.
+
+[İnternetsiz açılış testi](../scripts/cevrimdisi_test.py): uygulama açılır, servis çalışanı hazır olur, tahtaya zihin haritası eklenir ve IndexedDB'ye yazıldığı okunur; sonra sunucu kapatılır ve tarayıcı çevrimdışı yapılır. Yeniden yükleme ve yeni sekmede uygulama açıldı, tahta verisi geri geldi, sayfa hatası ve dış istek olmadı. Kanıt: [f0-cevrimdisi-2026-12-03.json](kanit/f0-cevrimdisi-2026-12-03.json). Sınır: bulutta headless Chromium; Windows'ta gerçek tarayıcı ve kurulu PWA olarak tekrar gerekli.
 
 ## Kabul durumu
 
@@ -59,8 +65,8 @@ Kalan: tüm bağımlılık audit'i 69 kayıt; 6 kritik kaydın hepsi geliştirme
 | F0-T02 | KISMEN TAMAM | Dört lisans boşluğu için MIT kanıtı bulundu; tüm lisans/SBOM incelemesi bekliyor |
 | F0-T03 | BAŞARILI | Node 26 (Windows) ve 2026-12-03 Node 20.20.2 (Linux) ile scripts kapalı kurulum/build/test |
 | F0-T04 | BAŞARILI | Lint, format, 29 birim testi; tüm e2e tarayıcı matrisi çalıştırılmadı |
-| F0-T05 | ÇALIŞTIRILMADI | Kaynak pano denendi; bağımsız adapter prototipi yok |
-| F0-T06 | KISMEN TAMAM | Dış ağ engelli pano çalıştı; tam offline yeniden açılış başarısız; tek HTML bekliyor |
+| F0-T05 | BAŞARILI (prototip) | 2026-12-03 [app/](../app/README.md) adapter'ı; Drawnix kaynağı değiştirilmeden derlendi |
+| F0-T06 | BAŞARILI (bulut, Chromium) | PWA: sunucu kapalı + çevrimdışı yeniden yükleme ve yeni sekme; dış istek yok. Tek HTML K-006 ile kapsam dışı. Kullanıcı cihazında tekrar bekliyor |
 
 ## Düzeltme sırası
 

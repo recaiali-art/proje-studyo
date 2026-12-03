@@ -13,8 +13,10 @@ Güncelleme: 2026-12-03. Kalıcı durum kaynağı bu depodur.
 - Üretim kapsamındaki 6 güvenlik bulgusu [yama 0001](docs/yamalar/README.md) ile kapatıldı (audit 0, testler ve derleme geçti, Mermaid dönüştürücü tarayıcıda çalıştı). Kalan kritikler yalnız geliştirme araçlarında. [F0 raporu](docs/f0-dogrulama.md).
 - İlk CI işi `belge-kontrolu` eklendi (bağlantı, JSON, CSV, bariz sır kontrolü). PR #3 ile birleşti. main için `main-koruma` ruleset'i kullanıcı tarafından açıldı ve API ile doğrulandı (2026-12-03): aktif, bypass yok, PR zorunlu (0 onay), `belge-kontrolu` ve güncel dal gerekli, silme ve force push engelli.
 - Mimari kararlar verildi: adapter + sabit Drawnix, IndexedDB, kurulabilir PWA (tek HTML bırakıldı), otomatik ağ yok. [Kararlar](docs/kararlar.md) K-004–K-007.
-- Uygulama kaynakları repoya aktarılmadı; deney kopyası yerelde ayrı tutuluyor. F0 kabul edilmedi, F1 başlamadı.
+- İlk uygulama kodu [app/](app/README.md): Drawnix adapter'ı, IndexedDB kaydı ve kurulabilir PWA. [Hazırlama betiği](scripts/drawnix-hazirla.mjs) sabit Drawnix commit'ini yama 0001 ve depodaki kilitle kurar. İnternetsiz yeniden açılış testi (F0-T06) geçti: sunucu kapalı ve çevrimdışıyken yeniden yükleme ve yeni sekmede tahta verisi geri geldi, dış istek yok. CI'da `uygulama` işi aynı testi çalıştırır.
+- Yama 0001'de katex 0.18.11 (npm'de kullanımdan kaldırılmış) ^0.19.1 ile değiştirildi; tüm kontroller yeniden geçti.
+- Stil yönleri tuvalde (A Sakin Masa, B Gece Atölyesi, C Kareli Defter) kullanıcı seçimini bekliyor. F0 kabul edilmedi, F1 başlamadı.
 
 ## Sıradaki iş
 
-Analitiksiz küçük ürün kabuğu ve adapter prototipi; ardından service worker ile internetsiz yeniden açılış (PWA) denemesi. Bu adımda ilk uygulama kodu depoya girer. Tüm üretim lisans/SBOM incelemesi de F0 kabulünden önce tamamlanmalı.
+F0 kabulü için: tüm üretim lisans/SBOM incelemesi ve kullanıcının Windows bilgisayarında kabuğu kurup internetsiz açılışı kendisinin denemesi. Ardından F1: stil yönü seçimi, Türkçe Drawnix arayüzü ve tasarım belirteçleri.

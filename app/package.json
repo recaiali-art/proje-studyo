@@ -1,0 +1,25 @@
+{
+  "name": "proje-studyo-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hazirla": "node ../scripts/drawnix-hazirla.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4310 --strictPort",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.1",
+    "@types/react-dom": "18.3.0",
+    "@vitejs/plugin-react": "6.0.2",
+    "sass": "1.101.0",
+    "typescript": "6.0.3",
+    "vite": "8.0.16"
+  }
+}
