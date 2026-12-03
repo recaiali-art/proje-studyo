@@ -1,6 +1,26 @@
 # Kararlar ve açık öneriler
 
-Aşağıdaki K-004–K-008 kararları kullanıcı tarafından 2026-12-03'te seçenek kartlarıyla onaylandı (onay kanıtı: oturum içi kullanıcı seçimi; ham sohbet yayımlanmaz). V1.0'daki ADR-001, 002, 003, 005 ve 006 önerilerinin yerine geçer.
+Aşağıdaki K-004–K-013 kararları kullanıcı tarafından 2026-12-03'te seçenek kartlarıyla onaylandı (onay kanıtı: oturum içi kullanıcı seçimi; ham sohbet yayımlanmaz). V1.0'daki ADR-001, 002, 003, 005 ve 006 önerilerinin yerine geçer.
+
+## K-009 — Desteklenen cihaz ve tarayıcılar — 2026-12-03
+
+Durum: kullanıcı onaylı (seçenek kartı). Karar: Windows'ta Chrome ve Edge, Android tablette Chrome; her birinin güncel son 2 sürümü. iPad/Safari ve telefon resmî destek dışında (çalışabilir ama test edilmez). Gerekçe: tek tarayıcı motoru (Chromium), test yükü ve risk en az. Etkiler: internetsiz açılış ve kabul testleri bu ortamlarda yapılır; dar ekran düzeni tablet için korunur.
+
+## K-010 — Dosya boyutu limitleri — 2026-12-03
+
+Durum: kullanıcı onaylı (seçenek kartı). Karar: tek ek dosya en çok 25 MiB, pano/proje JSON'u en çok 20 MiB, açılmış yedek en çok 250 MiB ([veri sözleşmesi](baslangic/13_Veri_Sozlesmesi.md) önerisi). Etkiler: sınırı aşan dosya açık mesajla reddedilir; geri yükleme bu sınırları açmadan önce denetler. F6 ölçümlerinden sonra yeni kararla değişebilir.
+
+## K-011 — Performans bütçesi — 2026-12-03
+
+Durum: kullanıcı onaylı (seçenek kartı). Karar: derlenmiş uygulama (dist) en çok 6 MB (bugün ~4,5 MB); Android tablette ilk açılış en çok 3 sn, internetsiz yeniden açılış en çok 2 sn; 1000 öğeli panoda kaydırma ve çizim akıcı. Etkiler: aşım sürüm engelidir; paket boyutu CI'da denetlenmeye adaydır.
+
+## K-012 — SVG/PDF dışa aktarma kapsam dışı — 2026-12-03
+
+Durum: kullanıcı onaylı (seçenek kartı). Karar: şimdilik SVG/PDF eklenmez; Drawnix'in kendi PNG ve pano dosyası dışa aktarımı ile F11 yedeği yeterli. Etkiler: yeni yama veya PDF kütüphanesi yok; F12 sonrasında ayrı iş olarak yeniden değerlendirilebilir.
+
+## K-013 — Özgün kod lisansı: MIT — 2026-12-03
+
+Durum: kullanıcı onaylı (seçenek kartı). Karar: bu depodaki özgün kod MIT lisanslıdır ([LICENSE](../LICENSE)). Etkiler: Drawnix (MIT) ve üçüncü taraf bileşenler kendi lisanslarıyla kalır ([bildirim](../THIRD_PARTY_NOTICES.md)); MIT seçimi tüm üretim lisans/SBOM incelemesinin yerine geçmez, dağıtım o incelemeye bağlı kalır.
 
 ## K-008 — Görsel stil: D · Referanstan — 2026-12-03
 
@@ -36,6 +56,6 @@ Durum: kullanıcı talebi. İCON organizasyonu ve Drawnix V1.0 paketi temel alı
 
 ## Açık öneriler
 
-V1.0'daki ADR-001–006 [özgün karar defterinde](baslangic/12_Karar_ve_Risk_Defteri.md) tarihsel olarak korunur; 001, 002, 003, 005 ve 006 yukarıdaki K-004–K-007 ile karara bağlandı. Açık kalan: ADR-004 marka/kalıcı ad, desteklenen tarayıcı/cihaz listesi, dosya boyutu limitleri, performans bütçesi, SVG/PDF ek kapsamı ve özgün kod lisansı. Repo adı ve public görünürlük artık bilinen durumdur; tarihsel defterdeki bu iki belirsizlik güncelliğini yitirmiştir.
+V1.0'daki ADR-001–006 [özgün karar defterinde](baslangic/12_Karar_ve_Risk_Defteri.md) tarihsel olarak korunur; 001, 002, 003, 005 ve 006 yukarıdaki K-004–K-007 ile karara bağlandı. Cihazlar, dosya limitleri, performans bütçesi, SVG/PDF ve özgün kod lisansı K-009–K-013 ile karara bağlandı. Açık kalan: ADR-004 marka/kalıcı ad. Repo adı ve public görünürlük artık bilinen durumdur; tarihsel defterdeki bu iki belirsizlik güncelliğini yitirmiştir.
 
 Yeni karar şablonu: ID / tarih / durum / bağlam / karar / gerekçe / etkiler / onay kanıtı. Geri alınan karar silinmez; yerine geçen karar bağlanır.

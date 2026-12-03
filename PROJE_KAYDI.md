@@ -19,6 +19,7 @@ Güncelleme: 2026-12-03. Kalıcı durum kaynağı bu depodur.
 - Kolay açılış, kullanıcı seçimi (2026-12-03, İCON yöntemi): GitHub Pages yayını (elle başlatılır, lisans incelemesi bitene kadar otomatik değil) + çift tık `proje-studyo-baslat.bat`. Pages'in depo ayarlarında açılması (Source: GitHub Actions) kullanıcı işi.
 - F1: Drawnix arayüzü Türkçe, [yama 0002](docs/yamalar/README.md) ile (Drawnix'in kendi çeviri sistemine `tr` dili; adapter `initialLanguage: 'tr'`). Hazırlama betiği yamaları sırayla uygular ve Windows'ta CRLF sorununu önler. İnternetsiz test Türkçe arayüzü de doğrular.
 - F1: Drawnix araç çubukları belirteçlere bağlandı ve dar ekran/tablet düzeni düzeltildi; yalnız uygulama CSS'i ([drawnix-tema.css](app/src/tahta/drawnix-tema.css)), yeni yama yok. Kabuğun `.menu` sınıfı Drawnix menüsüne sızdığı için `.ana-menu` oldu. Masaüstü, dar pencere, iPad dikey/yatay ve telefon ekran görüntüleriyle bulutta denendi; internetsiz test geçti. Gerçek tablette deneme kullanıcıda.
+- Açık kararlar seçenek kartlarıyla verildi (2026-12-03, [K-009–K-013](docs/kararlar.md)): Windows Chrome/Edge + Android tablet Chrome; dosya limitleri 25/20/250 MiB; performans bütçesi 6 MB paket, tablette 3 sn ilk açılış; SVG/PDF şimdilik yok; özgün kod MIT ([LICENSE](LICENSE)). Kalıcı ad seçiliyor.
 
 ## Sıradaki iş
 
