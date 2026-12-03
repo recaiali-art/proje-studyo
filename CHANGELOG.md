@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- F1 yama 0002: Drawnix arayüzü Türkçe (araç adları, menüler, diyaloglar, yeni zihin haritası metni). Hazırlama betiği yamaları listeden sırayla uygular; yamalar LF olarak sabitlendi (Windows uyumu). İnternetsiz teste `drawnix_turkce` adımı eklendi.
+
 - F1 stil kararı K-008 (D · Referanstan) ve belirteçler (`docs/tasarim/stil.md`, `app/src/belirtecler.css`). Kabuk yeni düzende: ikonlu sol menü (telefonda alta geçer), iki kalınlıklı başlık, durum rozetleri, gölgeli tahta kartı; Outfit yazı tipi yerel paketten (`@fontsource/outfit`, OFL-1.1).
 
 - İlk uygulama kodu: `app/` PWA kabuğu (Drawnix adapter'ı, IndexedDB, servis çalışanı), `scripts/drawnix-hazirla.mjs`, `scripts/cevrimdisi_test.py` ve CI `uygulama` işi. F0-T05 ve F0-T06 bulutta geçti.

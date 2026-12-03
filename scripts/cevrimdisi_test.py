@@ -113,6 +113,10 @@ with sync_playwright() as p:
     sonra = sayfa.evaluate(TAHTA_OKU)
     adim("cevrimdisi_yeniden_yukleme", sonra == once, f"öğe sayısı {sonra}")
     sayfa.wait_for_timeout(1000)
+    # Yama 0002: Drawnix arayüzü ve yeni zihin haritası metni Türkçe olmalı.
+    turkce_arac = sayfa.locator('[aria-label="Zihin haritası — M"]').count()
+    turkce_metin = sayfa.locator(".tahta").get_by_text("Ana konu").count()
+    adim("drawnix_turkce", turkce_arac > 0 and turkce_metin > 0, f"araç {turkce_arac}, düğüm {turkce_metin}")
     sayfa.screenshot(path=str(CIKTI / "2-cevrimdisi-yeniden.png"))
 
     yeni = baglam.new_page()

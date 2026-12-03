@@ -16,7 +16,8 @@ Güncelleme: 2026-12-03. Kalıcı durum kaynağı bu depodur.
 - İlk uygulama kodu [app/](app/README.md): Drawnix adapter'ı, IndexedDB kaydı ve kurulabilir PWA. [Hazırlama betiği](scripts/drawnix-hazirla.mjs) sabit Drawnix commit'ini yama 0001 ve depodaki kilitle kurar. İnternetsiz yeniden açılış testi (F0-T06) geçti: sunucu kapalı ve çevrimdışıyken yeniden yükleme ve yeni sekmede tahta verisi geri geldi, dış istek yok. CI'da `uygulama` işi aynı testi çalıştırır.
 - Yama 0001'de katex 0.18.11 (npm'de kullanımdan kaldırılmış) ^0.19.1 ile değiştirildi; tüm kontroller yeniden geçti.
 - F1 başladı: görsel stil kararı [K-008](docs/kararlar.md) "D · Referanstan" (kullanıcının paylaştığı dashboard görselinden uyarlandı). Belirteçler [tasarım/stil](docs/tasarim/stil.md); kabuğa giydirildi (ikonlu sol menü, iki kalınlıklı başlık, rozetler, gölgeli tahta kartı, yerel Outfit fontu). İnternetsiz açılış testi yeniden geçti. F0 kabulü kullanıcı cihazındaki tekrarı bekliyor.
+- F1: Drawnix arayüzü Türkçe, [yama 0002](docs/yamalar/README.md) ile (Drawnix'in kendi çeviri sistemine `tr` dili; adapter `initialLanguage: 'tr'`). Hazırlama betiği yamaları sırayla uygular ve Windows'ta CRLF sorununu önler. İnternetsiz test Türkçe arayüzü de doğrular.
 
 ## Sıradaki iş
 
-F0 kabulü için: tüm üretim lisans/SBOM incelemesi ve kullanıcının Windows bilgisayarında kabuğu kurup internetsiz açılışı kendisinin denemesi. F1'de sırada: Drawnix arayüzünün Türkçesi (yama 0002) ve Drawnix araç çubuklarının belirteçlere bağlanması; dar ekranda Drawnix araç çubuğu çakışması.
+F0 kabulü için: tüm üretim lisans/SBOM incelemesi ve kullanıcının Windows bilgisayarında kabuğu kurup internetsiz açılışı kendisinin denemesi. F1'de sırada: Drawnix araç çubuklarının belirteçlere bağlanması; dar ekranda Drawnix araç çubuğu çakışması.

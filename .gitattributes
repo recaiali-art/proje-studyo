@@ -1,0 +1,2 @@
+# Drawnix yamaları her işletim sisteminde LF kalmalı; CRLF olursa git apply başarısız olur.
+docs/yamalar/*.patch text eol=lf
