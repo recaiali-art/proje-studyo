@@ -97,7 +97,7 @@ export function App() {
         <main className="calisma">
           <header className="ust">
             <h1>
-              Proje <span className="ince">Stüdyosu</span>
+              Pafta <span className="ince">Proje Defteri</span>
             </h1>
             <span className="rozet sari">F1 · Kabuk</span>
             <div className="durumlar">

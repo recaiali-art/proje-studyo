@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- Ad Pafta (K-014): sayfa başlığı, PWA manifest adı/kısa adı, kabuk başlığı ("**Pafta** Proje Defteri") ve yeni simgeler (192, 512, ayrı maskelenebilir 512, 180 Apple, favicon.ico/SVG). Manifest `start_url`/`scope` ve depo/Pages adresi aynı; kurulu uygulama ve verisi korunur.
+
 - Açık kararlar K-009–K-013: desteklenen cihazlar, dosya boyutu limitleri, performans bütçesi, SVG/PDF kapsam dışı, özgün kod MIT (`LICENSE` eklendi). K-014: kalıcı ad "Pafta".
 
 - F1: Drawnix araç çubukları K-008 belirteçlerine bağlandı (sarı seçili araç, çerçevesiz gölgeli çubuklar, Outfit, dokunmatikte 44 px). Dar ekran/tablet düzeni: yakınlaştırma çubuğu artık görünür, altta geniş çubuk yok, araçlar ikinci satıra iner. Kabuğun `.menu` sınıfı `.ana-menu` oldu (Drawnix menüsüne sızıyordu). Drawnix yaması gerekmedi; yalnız CSS.
