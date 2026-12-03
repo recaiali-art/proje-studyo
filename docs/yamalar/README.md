@@ -5,6 +5,9 @@
 | Yama | Amaç | Durum |
 |---|---|---|
 | [0001-guvenlik-overrides.patch](0001-guvenlik-overrides.patch) | Üretim bağımlılıklarındaki 6 audit bulgusunu npm `overrides` ile kapatır | Deney kopyasında doğrulandı |
+| [0002-turkce-arayuz.patch](0002-turkce-arayuz.patch) | Drawnix arayüzüne Türkçe (`tr`) dil ekler | Derleme, i18n testleri ve internetsiz test geçti |
+
+Yamalar [hazırlama betiğinde](../../scripts/drawnix-hazirla.mjs) `YAMALAR` listesindeki sırayla uygulanır. Yeni yama dosyası eklenince listeye de yazılır. Yama dosyaları [.gitattributes](../../.gitattributes) ile her sistemde LF tutulur; betik Drawnix kopyasında `core.autocrlf` ayarını kapatır, böylece Windows'ta da `git apply` uyar.
 
 ## 0001 uygulama
 
@@ -26,3 +29,20 @@ Yenilenmiş kilit [kilit/package-lock.json](kilit/package-lock.json) olarak depo
 ### Kilit dosyası notu
 
 Upstream kilit dosyasında 47 paketin indirme adresi `registry.npmmirror.com` aynasına işaret ediyor (1304'ü npmjs.org). Bu oturumun ağı aynaya izin vermediği için adresler npmjs.org'a çevrildi; `npm ci` her paketi kilit dosyasındaki integrity hash'iyle doğruladı, içerik farkı yok. Ürün kabuğunda tek ve resmi kayıt adresi kullanılmalı.
+
+## 0002 Türkçe arayüz
+
+Drawnix'in kendi çeviri sistemine (`packages/drawnix/src/i18n/`) yeni bir dil olarak eklenir; başka dosyanın davranışı değişmez.
+
+- Yeni dosya `translations/tr.ts`: 126 anahtarın tümü Türkçe. Eksik anahtar TypeScript derlemesinde hata verir.
+- `types.ts`: `Language` türüne `'tr'` ve `language.turkish` anahtarı eklenir; diğer beş dil dosyasına bu anahtar `Türkçe` olarak eklenir.
+- `i18n/index.tsx`, `translations/index.ts`: Türkçe tabloya bağlanır.
+- `language-switcher-menu.tsx`: Dil menüsüne "Türkçe" seçeneği.
+- `index.spec.ts`: Türkçe için küçük bir birim testi.
+- Uygulama tarafı: [adapter](../../app/src/tahta/DrawnixTahta.tsx) `initialLanguage: 'tr'` verir.
+
+Çeviri notları: kısayol harfleri (H, V, M, T, A, P, E, R, O) Drawnix'in klavye kısayollarıyla aynı kaldığı için çevrilmedi. "Mermaid to Drawnix" → "Mermaid'den tahtaya". Markdown örneği birebir çeviri yerine kısa bir proje şablonuna çevrildi (Fikir, Kararlar, Sürüm planı). Mermaid diyaloğundaki belge bağlantıları upstream'deki gibi kullanıcı tıklarsa açılır; uygulama kendiliğinden ağa çıkmaz (K-007).
+
+Doğrulama (2026-12-03, Node 22): `npx vitest run packages/drawnix/src/i18n` 3/3, `tsc -p packages/drawnix/tsconfig.lib.json` hatasız, uygulama `typecheck` ve `build` geçti, [internetsiz test](../../scripts/cevrimdisi_test.py) yeni `drawnix_turkce` adımıyla birlikte geçti (araç adı "Zihin haritası — M" ve yeni düğüm "Ana konu" çevrimdışı yeniden açılışta görüldü).
+
+Yamayı yenilemek için: `vendor/drawnix` içinde değişiklik yapılır, yeni dosyalar `git add -N` ile işaretlenir, `git diff -- packages > ../../docs/yamalar/0002-turkce-arayuz.patch` alınır (0001'in `package.json` farkı dışarıda kalır).

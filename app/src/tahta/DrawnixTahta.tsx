@@ -19,8 +19,8 @@ export function DrawnixTahta({ deger, onDegis }: Ozellikler) {
     value: deger.children,
     viewport: deger.viewport,
     theme: deger.theme,
-    // Drawnix'te henüz Türkçe yok; Türkçe arayüz ayrı yama olarak eklenecek.
-    initialLanguage: 'en',
+    // Türkçe çeviri Drawnix'e yama 0002 ile eklenir (docs/yamalar/).
+    initialLanguage: 'tr',
     tutorial: false,
     onChange: (yeni: unknown) => onDegis(yeni as TahtaVerisi),
   };
