@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## Yayımlanmamış — 2026-12-03
+
+- İlk CI eklendi: `belge-kontrolu` iş akışı her PR'da göreli bağlantı, JSON, CSV ve bariz sır/kişisel yol kontrolü yapar (scripts/belge_kontrol.py, ek paket yok, yalnız okuma yetkisi, sabitlenmiş action).
+- main için dal koruması planlandı: PR zorunlu, `belge-kontrolu` geçmeden birleştirme yok, zorla push ve dal silme kapalı.
+
 ## Yayımlanmamış — 2026-12-01
 
 - F0 kurulum, derleme, 29 test ve tarayıcıda çizim/kayıt sonuçları belgelendi.

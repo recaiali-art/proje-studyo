@@ -12,4 +12,4 @@ Sır açığa çıktıysa ilgili sağlayıcıda iptal/yenileme önceliklidir; ya
 
 ## Açık koruma işleri
 
-İlk incelemede main için protected=false döndü. PR incelemesi ve gerekli kontrolleri zorunlu kılan dal koruması/ruleset henüz kurulmadı. Gizli bilgi taraması ve push protection ayarları doğrulanmadı. Bu PR depo ayarlarını değiştirmez.
+2026-12-03: `belge-kontrolu` CI işi eklendi. main için dal koruması bu PR birleştikten sonra ayarlanır: PR zorunlu, `belge-kontrolu` gerekli kontrol, yöneticiler dahil, zorla push ve silme kapalı. Tek geliştiricili depo olduğu için onay sayısı 0 tutulur (kişi kendi PR'ını onaylayamaz). Gerçek durum [proje kaydında](PROJE_KAYDI.md) tutulur. Gizli bilgi taraması ve push protection ayarları henüz doğrulanmadı; basit kalıp kontrolü bunların yerini tutmaz.

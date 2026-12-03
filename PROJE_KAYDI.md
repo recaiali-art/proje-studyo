@@ -1,6 +1,6 @@
 # Proje kaydı
 
-Güncelleme: 2026-12-01. Kalıcı durum kaynağı bu depodur.
+Güncelleme: 2026-12-03. Kalıcı durum kaynağı bu depodur.
 
 ## Mevcut durum
 
@@ -11,6 +11,7 @@ Güncelleme: 2026-12-01. Kalıcı durum kaynağı bu depodur.
 - Tarayıcıda çizim kaydedildi ve yenilemede korundu. Dış ağ engellendi; Umami isteği tespit edildi. Tam offline yeniden açılış başarısız.
 - Dört eksik lisans kaydı için MIT kanıtları bulundu; tüm ürün lisans incelemesi tamamlanmadı.
 - Güvenlik taraması toplam 71, prod kapsamı 6 bulgu bildirdi. [F0 raporu](docs/f0-dogrulama.md).
+- İlk CI işi `belge-kontrolu` eklendi (bağlantı, JSON, CSV, bariz sır kontrolü). main dal koruması bu işin geçmesini ve PR'ı zorunlu kılacak şekilde ayarlanıyor; sonuç bu satırda güncellenir.
 - Uygulama kaynakları repoya aktarılmadı; deney kopyası yerelde ayrı tutuluyor. F0 kabul edilmedi, F1 başlamadı.
 
 ## Sıradaki iş
