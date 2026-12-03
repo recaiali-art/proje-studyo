@@ -15,8 +15,8 @@ Güncelleme: 2026-12-03. Kalıcı durum kaynağı bu depodur.
 - Mimari kararlar verildi: adapter + sabit Drawnix, IndexedDB, kurulabilir PWA (tek HTML bırakıldı), otomatik ağ yok. [Kararlar](docs/kararlar.md) K-004–K-007.
 - İlk uygulama kodu [app/](app/README.md): Drawnix adapter'ı, IndexedDB kaydı ve kurulabilir PWA. [Hazırlama betiği](scripts/drawnix-hazirla.mjs) sabit Drawnix commit'ini yama 0001 ve depodaki kilitle kurar. İnternetsiz yeniden açılış testi (F0-T06) geçti: sunucu kapalı ve çevrimdışıyken yeniden yükleme ve yeni sekmede tahta verisi geri geldi, dış istek yok. CI'da `uygulama` işi aynı testi çalıştırır.
 - Yama 0001'de katex 0.18.11 (npm'de kullanımdan kaldırılmış) ^0.19.1 ile değiştirildi; tüm kontroller yeniden geçti.
-- Stil yönleri tuvalde (A Sakin Masa, B Gece Atölyesi, C Kareli Defter) kullanıcı seçimini bekliyor. F0 kabul edilmedi, F1 başlamadı.
+- F1 başladı: görsel stil kararı [K-008](docs/kararlar.md) "D · Referanstan" (kullanıcının paylaştığı dashboard görselinden uyarlandı). Belirteçler [tasarım/stil](docs/tasarim/stil.md); kabuğa giydirildi (ikonlu sol menü, iki kalınlıklı başlık, rozetler, gölgeli tahta kartı, yerel Outfit fontu). İnternetsiz açılış testi yeniden geçti. F0 kabulü kullanıcı cihazındaki tekrarı bekliyor.
 
 ## Sıradaki iş
 
-F0 kabulü için: tüm üretim lisans/SBOM incelemesi ve kullanıcının Windows bilgisayarında kabuğu kurup internetsiz açılışı kendisinin denemesi. Ardından F1: stil yönü seçimi, Türkçe Drawnix arayüzü ve tasarım belirteçleri.
+F0 kabulü için: tüm üretim lisans/SBOM incelemesi ve kullanıcının Windows bilgisayarında kabuğu kurup internetsiz açılışı kendisinin denemesi. F1'de sırada: Drawnix arayüzünün Türkçesi (yama 0002) ve Drawnix araç çubuklarının belirteçlere bağlanması; dar ekranda Drawnix araç çubuğu çakışması.

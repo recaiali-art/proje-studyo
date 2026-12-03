@@ -1,6 +1,6 @@
 # Uygulama (F0 kabuğu)
 
-Proje Stüdyosu'nun ilk çalışan kabuğu: tek tahta, IndexedDB'de kayıt, kurulabilir PWA ve internetsiz yeniden açılış. Görsel stil bilerek nötr; yön F1'de seçilecek.
+Proje Stüdyosu'nun ilk çalışan kabuğu: tek tahta, IndexedDB'de kayıt, kurulabilir PWA ve internetsiz yeniden açılış. Görsel dil [K-008](../docs/kararlar.md); belirteçler `src/belirtecler.css`, açıklama [tasarım/stil](../docs/tasarim/stil.md).
 
 ## Yapı
 
@@ -27,7 +27,8 @@ Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir.
 
 ## Bilinen sınırlar
 
-- Drawnix arayüzü İngilizce; Türkçe çeviri ayrı yama olarak gelecek.
+- Drawnix arayüzü İngilizce; Türkçe çeviri ayrı yama olarak gelecek. Drawnix araç çubukları henüz belirteçlere bağlı değil; dar ekranda (masaüstü tarayıcıyla 390 px) ana araç çubuğu ile yakınlaştırma çubuğu çakışıyor.
+- Menüde yalnız Tahta etkin; diğerleri ilgili aşamaya kadar devre dışı.
 - Tek tahta (`f0-deneme`). Projeler, kararlar ve devir özeti F2 ve sonrasında.
 - Paket büyük (yaklaşık 4,5 MB, çoğu Mermaid); bölme ve performans bütçesi F1+ işi.
 - Tarayıcı kalıcı depolama izni vermezse arayüz uyarır; dışa yedek F11'de.

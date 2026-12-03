@@ -1,43 +1,217 @@
-/* F0 için bilerek nötr. Görsel yön F1'de seçilecek. */
+/* Kabuk düzeni — K-008 (D · Referanstan). Belirteçler: belirtecler.css */
 html,
 body,
 #kok {
   margin: 0;
   height: 100%;
   overflow: hidden;
-  font-family: system-ui, sans-serif;
-  color: #1b1f27;
-  background: #ffffff;
+  font-family: var(--yazi);
+  color: var(--metin);
+  background: var(--zemin-dis);
 }
-.kabuk {
+button {
+  font-family: inherit;
+}
+
+.dis {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+}
+.pencere {
+  display: flex;
+  height: 100%;
+  border-radius: var(--yaricap-pencere);
+  background: var(--yuzey);
+  box-shadow: var(--golge-pencere);
+  overflow: hidden;
+}
+
+/* Sol menü */
+.menu {
+  flex: 0 0 100px;
+  box-sizing: border-box;
+  padding: 24px 12px;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  align-items: center;
+  gap: 10px;
+  background: var(--yuzey);
+}
+.logo {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 18px;
+  border-radius: var(--yaricap-kucuk);
+  background: var(--vurgu);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.menu-ogesi {
+  width: 76px;
+  height: 76px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--yaricap-orta);
+  background: none;
+  color: var(--metin-ikincil);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.menu-ogesi:disabled {
+  cursor: not-allowed;
+}
+.menu-ogesi.secili {
+  background: var(--vurgu);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 10px 20px var(--vurgu-golge);
+}
+.menu-ogesi:focus-visible {
+  outline: 3px solid var(--secili);
+  outline-offset: 2px;
+}
+.menu-ogesi.alt {
+  margin-top: auto;
+}
+
+/* Çalışma alanı */
+.calisma {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 24px 28px 28px;
+  background: var(--yuzey-calisma);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 .ust {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  padding: 8px 16px;
-  border-bottom: 1px solid #d5d9e0;
-  font-size: 14px;
 }
-.etiket {
-  padding: 2px 8px;
+.ust h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ince {
+  font-weight: 300;
+}
+.durumlar {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rozet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 0 12px;
   border-radius: 999px;
-  background: #eef0f3;
-  font-size: 12px;
+  background: var(--yuzey);
+  box-shadow: var(--golge-kart);
+  font-size: 13px;
+  color: var(--metin-ikincil);
 }
-.durum {
-  font-size: 12px;
-  color: #4a5160;
+.rozet.sari {
+  background: var(--secili);
+  color: var(--metin);
+  font-weight: 500;
+  box-shadow: 0 8px 16px var(--secili-golge);
 }
-.uyari {
-  color: #8a3200;
+.rozet.uyari {
+  background: var(--yumusak-sari);
+  color: var(--yumusak-sari-metin);
 }
-.tahta {
+.nokta {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--metin-ikincil);
+}
+[data-kayit='kaydedildi'] .nokta {
+  background: var(--yumusak-yesil-metin);
+}
+[data-kayit='kaydediliyor'] .nokta {
+  background: var(--yumusak-sari-metin);
+}
+[data-kayit='hata'] .nokta {
+  background: var(--vurgu);
+}
+[data-cevrimdisi='hazir'] {
+  background: var(--yumusak-yesil);
+  color: var(--yumusak-yesil-metin);
+}
+
+.tahta-kart {
   position: relative;
   flex: 1;
   min-height: 0;
+  border-radius: var(--yaricap-buyuk);
+  background: var(--yuzey);
+  box-shadow: var(--golge-yukselmis);
+  overflow: hidden;
+}
+.tahta {
+  position: absolute;
+  inset: 0;
+}
+
+/* Telefon ve dar tablet: menü alta, yatay */
+@media (max-width: 720px) {
+  .dis {
+    padding: 0;
+  }
+  .pencere {
+    flex-direction: column-reverse;
+    border-radius: 0;
+  }
+  .menu {
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 6px;
+    gap: 4px;
+    border-top: 1px solid var(--cizgi);
+  }
+  .logo {
+    display: none;
+  }
+  .menu-ogesi {
+    width: 64px;
+    height: 60px;
+  }
+  .menu-ogesi.alt {
+    margin-top: 0;
+  }
+  .calisma {
+    padding: 14px;
+    gap: 12px;
+  }
+  .ust h1 {
+    font-size: 22px;
+  }
+  .durumlar {
+    margin-left: 0;
+    gap: 6px;
+  }
+  .rozet {
+    min-height: 26px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
 }

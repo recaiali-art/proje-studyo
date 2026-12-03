@@ -1,10 +1,44 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { DrawnixTahta, type TahtaVerisi } from './tahta/DrawnixTahta';
 import { kaliciDepolamaIste, tahtaOku, tahtaYaz } from './depo';
+import * as I from './ikonlar';
 
-// F0 kabuğu: tek proje, tek tahta. Stil F1'de seçilen yöne göre gelecek.
+// Kabuk: tek proje, tek tahta. Görsel dil K-008 (D · Referanstan).
 const TAHTA_KIMLIGI = 'f0-deneme';
 type Kayit = 'yukleniyor' | 'kaydedildi' | 'kaydediliyor' | 'hata';
+
+const KAYIT_METNI: Record<Kayit, string> = {
+  yukleniyor: 'Yükleniyor…',
+  kaydediliyor: 'Kaydediliyor…',
+  kaydedildi: 'Kaydedildi',
+  hata: 'Kaydedilemedi',
+};
+
+type MenuOgesi = { ad: string; ikon: ReactNode; etkin?: boolean; ne_zaman?: string };
+const MENU: MenuOgesi[] = [
+  { ad: 'Projeler', ikon: <I.Projeler />, ne_zaman: 'F2' },
+  { ad: 'Tahta', ikon: <I.Tahta />, etkin: true },
+  { ad: 'Kararlar', ikon: <I.Kararlar />, ne_zaman: 'F2' },
+  { ad: 'Promptlar', ikon: <I.Promptlar />, ne_zaman: 'F2' },
+  { ad: 'Ayarlar', ikon: <I.Ayarlar />, ne_zaman: 'F1' },
+];
+
+function MenuDugmesi({ oge }: { oge: MenuOgesi }) {
+  if (oge.etkin) {
+    return (
+      <a className="menu-ogesi secili" href="./" aria-current="page">
+        {oge.ikon}
+        <span>{oge.ad}</span>
+      </a>
+    );
+  }
+  return (
+    <button className="menu-ogesi" type="button" disabled title={`${oge.ad}: ${oge.ne_zaman} aşamasında gelecek`}>
+      {oge.ikon}
+      <span>{oge.ad}</span>
+    </button>
+  );
+}
 
 export function App() {
   const [deger, setDeger] = useState<TahtaVerisi | null>(null);
@@ -39,27 +73,52 @@ export function App() {
     }, 400);
   }, []);
 
-  const kayitMetni: Record<Kayit, string> = {
-    yukleniyor: 'Yükleniyor…',
-    kaydediliyor: 'Kaydediliyor…',
-    kaydedildi: 'Kaydedildi',
-    hata: 'Kaydedilemedi',
-  };
-
   return (
-    <div className="kabuk">
-      <header className="ust">
-        <strong>Proje Stüdyosu</strong>
-        <span className="etiket">F0 kabuğu</span>
-        <span className="durum" role="status" data-kayit={kayit}>
-          {kayitMetni[kayit]}
-        </span>
-        <span className="durum" data-cevrimdisi={cevrimdisiHazir ? 'hazir' : 'yok'}>
-          {cevrimdisiHazir ? 'İnternetsiz açılışa hazır' : 'İnternetsiz açılış hazırlanıyor'}
-        </span>
-        {kalici === false && <span className="durum uyari">Kalıcı depolama izni yok; düzenli yedek al</span>}
-      </header>
-      <main className="tahta">{deger && <DrawnixTahta deger={deger} onDegis={degisti} />}</main>
+    <div className="dis">
+      <div className="pencere">
+        <nav className="menu" aria-label="Ana menü">
+          <div className="logo" aria-hidden="true">
+            <I.Logo />
+          </div>
+          {MENU.map((oge) => (
+            <MenuDugmesi key={oge.ad} oge={oge} />
+          ))}
+          <button
+            className="menu-ogesi alt"
+            type="button"
+            disabled
+            title="Yedek al: F11 aşamasında gelecek"
+          >
+            <I.Yedek />
+            <span>Yedek al</span>
+          </button>
+        </nav>
+
+        <main className="calisma">
+          <header className="ust">
+            <h1>
+              Proje <span className="ince">Stüdyosu</span>
+            </h1>
+            <span className="rozet sari">F1 · Kabuk</span>
+            <div className="durumlar">
+              <span className="rozet" role="status" data-kayit={kayit}>
+                <span className="nokta" />
+                {KAYIT_METNI[kayit]}
+              </span>
+              <span className="rozet" data-cevrimdisi={cevrimdisiHazir ? 'hazir' : 'yok'}>
+                {cevrimdisiHazir ? 'İnternetsiz açılışa hazır' : 'İnternetsiz açılış hazırlanıyor'}
+              </span>
+              {kalici === false && (
+                <span className="rozet uyari">Kalıcı depolama izni yok; düzenli yedek al</span>
+              )}
+            </div>
+          </header>
+
+          <section className="tahta-kart" aria-label="Tahta">
+            <div className="tahta">{deger && <DrawnixTahta deger={deger} onDegis={degisti} />}</div>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }

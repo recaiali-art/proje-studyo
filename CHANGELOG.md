@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- F1 stil kararı K-008 (D · Referanstan) ve belirteçler (`docs/tasarim/stil.md`, `app/src/belirtecler.css`). Kabuk yeni düzende: ikonlu sol menü (telefonda alta geçer), iki kalınlıklı başlık, durum rozetleri, gölgeli tahta kartı; Outfit yazı tipi yerel paketten (`@fontsource/outfit`, OFL-1.1).
+
 - İlk uygulama kodu: `app/` PWA kabuğu (Drawnix adapter'ı, IndexedDB, servis çalışanı), `scripts/drawnix-hazirla.mjs`, `scripts/cevrimdisi_test.py` ve CI `uygulama` işi. F0-T05 ve F0-T06 bulutta geçti.
 - Yama 0001: katex ^0.18.11 → ^0.19.1 (0.18.11 npm'de kullanımdan kaldırılmış); yenilenmiş kilit depoya eklendi.
 

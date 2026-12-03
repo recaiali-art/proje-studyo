@@ -1,0 +1,34 @@
+/* Tasarım belirteçleri — K-008, ayrıntı: docs/tasarim/stil.md */
+:root {
+  --zemin-dis: #e9ebf1;
+  --yuzey: #ffffff;
+  --yuzey-calisma: #f8f8fa;
+  --metin: #1e1e24;
+  --metin-ikincil: #6e7180;
+  --cizgi: #e4e5ea;
+
+  --vurgu: #e0244a;
+  --vurgu-metin: #c4163f;
+  --vurgu-golge: rgba(224, 36, 74, 0.3);
+  --secili: #ffd25c;
+  --secili-golge: rgba(255, 190, 40, 0.3);
+
+  --yumusak-pembe: #ffe3e9;
+  --yumusak-sari: #fff3d6;
+  --yumusak-sari-metin: #8a5a00;
+  --yumusak-yesil: #e6f4ea;
+  --yumusak-yesil-metin: #1e6b34;
+  --yumusak-mavi: #e3f0fb;
+  --yumusak-mavi-metin: #1559a0;
+
+  --golge-kart: 0 4px 14px rgba(30, 30, 60, 0.05);
+  --golge-yukselmis: 0 14px 30px rgba(30, 30, 60, 0.12);
+  --golge-pencere: 0 24px 60px rgba(30, 30, 60, 0.12);
+
+  --yaricap-kucuk: 12px;
+  --yaricap-orta: 16px;
+  --yaricap-buyuk: 18px;
+  --yaricap-pencere: 28px;
+
+  --yazi: 'Outfit', system-ui, sans-serif;
+}
