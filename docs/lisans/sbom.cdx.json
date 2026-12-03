@@ -34,10 +34,6 @@
       {
         "name": "pafta:kapsam",
         "value": "Yalnız üretim derlemesine (app/dist) giren kod; geliştirme araçları hariç."
-      },
-      {
-        "name": "pafta:uygulama-kaynak-modul",
-        "value": "8"
       }
     ]
   },
@@ -47,7 +43,7 @@
       "bom-ref": "drawnix",
       "name": "drawnix",
       "version": "b138ff867943ddff6c4c79560e10ab6ee3b5600e",
-      "description": "Kaynaktan derlenir (125 modül), yamalar 0001 ve 0002 uygulanmış.",
+      "description": "Kaynaktan derlenir; yamalar 0001 ve 0002 uygulanmış.",
       "licenses": [
         {
           "license": {

@@ -10,8 +10,14 @@ Kullanım: python3 -I scripts/cevrimdisi_test.py app/dist [cikti-klasoru]
 3. Sunucu tamamen kapatılır ve tarayıcı çevrimdışı yapılır.
 4. Sayfa yeniden yüklenir ve aynı adres yeni bir sekmede açılır; uygulama
    açılmalı, tahta verisi geri gelmeli, sayfa hatası olmamalı.
+5. Dosya boyutu sınırları (K-010): sınırı aşan dosya sürükle-bırak,
+   yapıştırma, Windows dosya seçicisi ve Android dosya seçicisi yollarında
+   reddedilmeli ve Türkçe uyarı görünmeli; küçük görsel eklenebilmeli.
+Ayrıca K-011 için açılış süreleri 4x yavaşlatılmış işlemciyle (tablet
+vekili) ölçülür ve sonuc.json'a yazılır; bunlar şimdilik yalnız bilgidir.
 Herhangi bir adım başarısızsa çıkış kodu 1 olur.
 """
+import base64
 import functools
 import http.server
 import json
@@ -54,6 +60,40 @@ TAHTA_OKU = """() => new Promise((coz, reddet) => {
 })"""
 
 
+# K-011 vekili: CI makinesinde 4x yavaş işlemci ≈ orta sınıf Android tablet.
+YAVASLATMA = 4
+ILK_ACILIS_HEDEF_MS = 3000
+CEVRIMDISI_ACILIS_HEDEF_MS = 2000
+# Tahta çizildiğinde (Drawnix svg + kayıt okundu) geçen süre, gezinme başından.
+ACILIS_SURESI = """() => new Promise((coz) => {
+  const bak = () => document.querySelector('.tahta svg') && document.querySelector('[data-kayit="kaydedildi"]')
+    ? coz(Math.round(performance.now())) : requestAnimationFrame(bak);
+  bak();
+})"""
+MiB = 1024 * 1024
+KUCUK_PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg=="
+)
+# Sayfada sahte (sıfır dolu) büyük dosya ile sürükle-bırak / yapıştırma olayı.
+BUYUK_OLAY = """([tur, bayt]) => {
+  const dt = new DataTransfer();
+  dt.items.add(new File([new Uint8Array(bayt)], 'buyuk.png', { type: 'image/png' }));
+  const hedef = document.querySelector('.tahta svg') || document.querySelector('.tahta');
+  const olay = tur === 'drop'
+    ? new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true, clientX: 400, clientY: 300 })
+    : new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true });
+  hedef.dispatchEvent(olay);
+  return olay.defaultPrevented;
+}"""
+# Windows yolu: showOpenFilePicker'ı, büyük dosya döndüren sahtesiyle değiştirir.
+SAHTE_SECICI = """([ad, bayt]) => {
+  window.showOpenFilePicker = async () => [{
+    kind: 'file', name: ad,
+    getFile: async () => new File([new Uint8Array(bayt)], ad, { type: 'image/png' }),
+  }];
+}"""
+
+
 def yonlendir(rota):
     url = rota.request.url
     if url.startswith(ADRES):
@@ -69,8 +109,49 @@ def adim(ad, kosul, ayrinti=""):
     return kosul
 
 
+def uyari_bekle(sayfa, icerik):
+    seridi = sayfa.locator('[data-uyari="dosya-siniri"]')
+    try:
+        seridi.wait_for(timeout=5000)
+    except Exception:
+        return False, "uyarı görünmedi"
+    metin = seridi.locator("span").inner_text()
+    sayfa.get_by_role("button", name="Uyarıyı kapat").click()
+    return icerik in metin, metin
+
+
+def tahtaya_odaklan(sayfa):
+    kutu = sayfa.locator(".tahta").bounding_box()
+    sayfa.mouse.click(kutu["x"] + 150, kutu["y"] + 500)
+
+
 with sync_playwright() as p:
     tarayici = p.chromium.launch()
+
+    # K-011 ölçümü: soğuk ilk açılış ve internetsiz yeniden açılış, 4x yavaş işlemci.
+    olcum = tarayici.new_context(viewport={"width": 1280, "height": 800}, locale="tr-TR")
+    olcum.route("**/*", yonlendir)
+    olcum_sayfa = olcum.new_page()
+    olcum.new_cdp_session(olcum_sayfa).send("Emulation.setCPUThrottlingRate", {"rate": YAVASLATMA})
+    olcum_sayfa.goto(ADRES, wait_until="commit")
+    ilk_ms = olcum_sayfa.evaluate(ACILIS_SURESI)
+    olcum_sayfa.wait_for_function("navigator.serviceWorker.ready.then(() => true)", timeout=60000)
+    olcum_sayfa.wait_for_timeout(2000)  # servis çalışanı önbelleği dolsun
+    olcum.set_offline(True)
+    olcum_sayfa.reload(wait_until="commit")
+    cevrimdisi_ms = olcum_sayfa.evaluate(ACILIS_SURESI)
+    olcum.close()
+    sonuc["olcum"] = {
+        "not": f"Vekil ölçüm: CI makinesi, işlemci {YAVASLATMA}x yavaş. Gerçek tablette ayrıca ölçülür.",
+        "ilk_acilis_ms": ilk_ms,
+        "ilk_acilis_hedef_ms": ILK_ACILIS_HEDEF_MS,
+        "cevrimdisi_acilis_ms": cevrimdisi_ms,
+        "cevrimdisi_acilis_hedef_ms": CEVRIMDISI_ACILIS_HEDEF_MS,
+    }
+    print(f"BİLGİ ilk açılış {ilk_ms} ms (hedef ≤{ILK_ACILIS_HEDEF_MS}), "
+          f"internetsiz yeniden açılış {cevrimdisi_ms} ms (hedef ≤{CEVRIMDISI_ACILIS_HEDEF_MS}), "
+          f"işlemci {YAVASLATMA}x yavaş")
+
     baglam = tarayici.new_context(viewport={"width": 1280, "height": 800}, locale="tr-TR")
     baglam.route("**/*", yonlendir)
     sayfa = baglam.new_page()
@@ -126,6 +207,57 @@ with sync_playwright() as p:
     yeni.wait_for_timeout(1000)
     adim("cevrimdisi_yeni_sekme", yeni.locator(".tahta svg").count() > 0)
     yeni.screenshot(path=str(CIKTI / "3-cevrimdisi-yeni-sekme.png"))
+
+    # K-010: dosya boyutu sınırları (hâlâ internetsiz).
+    tahtaya_odaklan(yeni)
+    sayi = yeni.evaluate(TAHTA_OKU)
+    for tur in ("drop", "paste"):
+        engellendi = yeni.evaluate(BUYUK_OLAY, [tur, 26 * MiB])
+        tamam, metin = uyari_bekle(yeni, "25 MiB")
+        adim(f"sinir_{tur}_reddedildi", engellendi and tamam, metin)
+
+    # Android yolu: gizli <input type="file">. Önce küçük görsel eklenebilmeli.
+    android = baglam.new_page()
+    android.on("pageerror", lambda h: sayfa_hatalari.append(str(h)))
+    android.add_init_script("delete window.showOpenFilePicker")
+    android.goto(ADRES, wait_until="load")
+    android.wait_for_selector('[data-kayit="kaydedildi"]', timeout=15000)
+    android.wait_for_timeout(500)
+    for ad, veri, beklenen in (
+        ("buyuk.png", bytes(26 * MiB), "25 MiB"),
+        ("kucuk.png", KUCUK_PNG, None),
+    ):
+        tahtaya_odaklan(android)
+        with android.expect_file_chooser() as secici:
+            android.keyboard.press("Control+u")
+        secici.value.set_files({"name": ad, "mimeType": "image/png", "buffer": veri})
+        if beklenen:
+            tamam, metin = uyari_bekle(android, beklenen)
+            adim("sinir_android_secici_reddedildi", tamam, metin)
+        else:
+            yeni_sayi = sayi
+            for _ in range(40):
+                android.wait_for_timeout(250)
+                yeni_sayi = android.evaluate(TAHTA_OKU)
+                if yeni_sayi > sayi:
+                    break
+            uyari_yok = android.locator('[data-uyari="dosya-siniri"]').count() == 0
+            adim("kucuk_gorsel_eklendi", yeni_sayi > sayi and uyari_yok, f"öğe sayısı {sayi} → {yeni_sayi}")
+    android.screenshot(path=str(CIKTI / "4-sinir-android.png"))
+
+    # Windows yolu: showOpenFilePicker (sahte seçici). Görsel 25 MiB, pano 20 MiB.
+    for ad, bayt, beklenen in (("buyuk.png", 26 * MiB, "25 MiB"), ("pano.drawnix", 21 * MiB, "20 MiB")):
+        win = baglam.new_page()
+        win.on("pageerror", lambda h: sayfa_hatalari.append(str(h)))
+        win.add_init_script(script=f"({SAHTE_SECICI})({json.dumps([ad, bayt])})")
+        win.goto(ADRES, wait_until="load")
+        win.wait_for_selector('[data-kayit="kaydedildi"]', timeout=15000)
+        win.wait_for_timeout(500)
+        tahtaya_odaklan(win)
+        win.keyboard.press("Control+u")
+        tamam, metin = uyari_bekle(win, beklenen)
+        adim(f"sinir_windows_secici_{ad.split('.')[-1]}_reddedildi", tamam, metin)
+        win.close()
 
     tarayici.close()
 

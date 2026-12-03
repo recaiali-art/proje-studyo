@@ -21,6 +21,7 @@ Güncelleme: 2026-12-03. Kalıcı durum kaynağı bu depodur.
 - F1: Drawnix araç çubukları belirteçlere bağlandı ve dar ekran/tablet düzeni düzeltildi; yalnız uygulama CSS'i ([drawnix-tema.css](app/src/tahta/drawnix-tema.css)), yeni yama yok. Kabuğun `.menu` sınıfı Drawnix menüsüne sızdığı için `.ana-menu` oldu. Masaüstü, dar pencere, iPad dikey/yatay ve telefon ekran görüntüleriyle bulutta denendi; internetsiz test geçti. Gerçek tablette deneme kullanıcıda.
 - Üretim lisans/SBOM incelemesi tamamlandı (2026-12-03, [lisans/README](docs/lisans/README.md)): derlemeye giren 125 bileşen, GPL/LGPL/AGPL yok, uyumsuz lisans yok. elkjs 0.9.3 (EPL-2.0) bildirimle dağıtılır ([K-015](docs/kararlar.md)). Lisans metinleri `app/public/ucuncu-taraf-lisanslari.txt` ile dağıtıma girer; `scripts/sbom-uret.mjs --denetle` güncelliği kontrol eder (CI'a eklenmesi önerildi). F0-T02 başarılı.
 - Açık kararlar seçenek kartlarıyla verildi (2026-12-03, [K-009–K-013](docs/kararlar.md)): Windows Chrome/Edge + Android tablet Chrome; dosya limitleri 25/20/250 MiB; performans bütçesi 6 MB paket, tablette 3 sn ilk açılış; SVG/PDF şimdilik yok; özgün kod MIT ([LICENSE](LICENSE)). Kalıcı ad "Pafta" (K-014); başlık/manifest güncellemesi ayrı PR, depo adı ve Pages adresi şimdilik aynı.
+- K-010/K-011 koda bağlandı (2026-12-03): dosya limitleri uygulamada Türkçe uyarıyla, dist ≤ 6 MB CI'da denetleniyor (bugün 4,79 MB). Açılış süresi CI'da 4x yavaş işlemciyle vekil olarak ölçülür (bilgi; ilk açılış ~1 sn, internetsiz ~0,4 sn); gerçek tablet ölçümü kullanıcıda.
 
 ## Sıradaki iş
 

@@ -115,17 +115,12 @@ function paketKoku(dosya) {
 }
 
 const paketler = new Map(); // kök klasör -> { ad, surum, ... }
-let drawnixKaynak = 0;
-let uygulamaKaynak = 0;
 for (const hamId of moduller) {
   const id = hamId.replace(/^\0/, '').split('?')[0];
   if (!id.startsWith('/') && !/^[A-Za-z]:[\\/]/.test(id)) continue; // sanal modüller
   const dosya = resolve(id);
   const kok = paketKoku(dosya);
-  if (kok) {
-    if (!paketler.has(kok)) paketler.set(kok, { kok });
-  } else if (dosya.startsWith(DRAWNIX + sep)) drawnixKaynak++;
-  else if (dosya.startsWith(APP + sep)) uygulamaKaynak++;
+  if (kok && !paketler.has(kok)) paketler.set(kok, { kok });
 }
 
 const kilitler = [
@@ -201,7 +196,6 @@ const sbom = {
     },
     properties: [
       { name: 'pafta:kapsam', value: 'Yalnız üretim derlemesine (app/dist) giren kod; geliştirme araçları hariç.' },
-      { name: 'pafta:uygulama-kaynak-modul', value: String(uygulamaKaynak) },
     ],
   },
   components: [
@@ -210,7 +204,7 @@ const sbom = {
       'bom-ref': 'drawnix',
       name: 'drawnix',
       version: DRAWNIX_COMMIT,
-      description: `Kaynaktan derlenir (${drawnixKaynak} modül), yamalar 0001 ve 0002 uygulanmış.`,
+      description: 'Kaynaktan derlenir; yamalar 0001 ve 0002 uygulanmış.',
       licenses: [{ license: { id: 'MIT' } }],
       pedigree: { patches: [
         { type: 'unofficial', diff: { url: 'https://github.com/recaiali-art/proje-studyo/blob/main/docs/yamalar/0001-guvenlik-overrides.patch' } },
