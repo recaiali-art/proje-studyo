@@ -137,6 +137,36 @@ button {
   background: var(--yumusak-sari);
   color: var(--yumusak-sari-metin);
 }
+.uyari-seridi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--yaricap-kucuk);
+  background: var(--yumusak-sari);
+  color: var(--yumusak-sari-metin);
+  font-size: 14px;
+}
+.uyari-seridi[role='alert'] {
+  background: var(--yumusak-pembe);
+  color: var(--vurgu-metin);
+}
+.uyari-seridi button {
+  margin-left: auto;
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yuzey);
+  color: var(--metin);
+  box-shadow: var(--golge-kart);
+  cursor: pointer;
+}
+.uyari-seridi button:focus-visible {
+  outline: 3px solid var(--secili);
+  outline-offset: 2px;
+}
 .nokta {
   width: 8px;
   height: 8px;

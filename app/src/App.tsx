@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { DrawnixTahta, type TahtaVerisi } from './tahta/DrawnixTahta';
 import { kaliciDepolamaIste, tahtaOku, tahtaYaz } from './depo';
+import { SINIR, boyutYaz, tahtaBoyutu } from './dosya-siniri';
 import * as I from './ikonlar';
 
 // Kabuk: tek proje, tek tahta. Görsel dil K-008 (D · Referanstan).
@@ -45,6 +46,8 @@ export function App() {
   const [kayit, setKayit] = useState<Kayit>('yukleniyor');
   const [cevrimdisiHazir, setCevrimdisiHazir] = useState(false);
   const [kalici, setKalici] = useState<boolean | null>(null);
+  const [uyari, setUyari] = useState<string | null>(null);
+  const [tahtaBuyuk, setTahtaBuyuk] = useState<number | null>(null);
   const zamanlayici = useRef<number | undefined>(undefined);
 
   useEffect(() => {
@@ -67,6 +70,9 @@ export function App() {
     setKayit('kaydediliyor');
     window.clearTimeout(zamanlayici.current);
     zamanlayici.current = window.setTimeout(() => {
+      // K-010: pano 20 MiB'ı aşarsa veri kaybolmasın diye yine kaydedilir, ama uyarılır.
+      const boyut = tahtaBoyutu(yeni);
+      setTahtaBuyuk(boyut > SINIR.panoJson ? boyut : null);
       tahtaYaz(TAHTA_KIMLIGI, yeni)
         .then(() => setKayit('kaydedildi'))
         .catch(() => setKayit('hata'));
@@ -114,8 +120,27 @@ export function App() {
             </div>
           </header>
 
+          {uyari && (
+            <div className="uyari-seridi" role="alert" data-uyari="dosya-siniri">
+              <span>{uyari}</span>
+              <button type="button" onClick={() => setUyari(null)} aria-label="Uyarıyı kapat">
+                Tamam
+              </button>
+            </div>
+          )}
+          {tahtaBuyuk !== null && (
+            <div className="uyari-seridi" role="status" data-uyari="tahta-boyutu">
+              <span>
+                Bu tahta {boyutYaz(tahtaBuyuk)} oldu; önerilen en çok {boyutYaz(SINIR.panoJson)}. Kaydedildi,
+                ama açılış yavaşlayabilir. Büyük görselleri küçültmeyi düşün.
+              </span>
+            </div>
+          )}
+
           <section className="tahta-kart" aria-label="Tahta">
-            <div className="tahta">{deger && <DrawnixTahta deger={deger} onDegis={degisti} />}</div>
+            <div className="tahta">
+              {deger && <DrawnixTahta deger={deger} onDegis={degisti} onUyari={setUyari} />}
+            </div>
           </section>
         </main>
       </div>

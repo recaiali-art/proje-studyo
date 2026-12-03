@@ -2,6 +2,9 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- K-010 dosya limitleri uygulamada (`app/src/dosya-siniri.ts`): 25 MiB üstü görsel ve 20 MiB üstü pano dosyası sürükle-bırak, yapıştırma, Windows dosya seçicisi ve Android dosya seçicisinde reddedilir, Türkçe uyarı çıkar. Tahta 20 MiB'ı aşarsa yine kaydedilir ama uyarılır. 250 MiB yedek sınırı F11 için tanımlı. Drawnix yaması yok.
+- K-011 paket bütçesi CI'da: `scripts/paket-butcesi.mjs` dist 6 MB'ı aşarsa `uygulama` kontrolü kırılır. İnternetsiz test açılış sürelerini 4x yavaş işlemciyle (tablet vekili) ölçer, sınır testlerini çalıştırır.
+
 - Ad Pafta (K-014): sayfa başlığı, PWA manifest adı/kısa adı, kabuk başlığı ("**Pafta** Proje Defteri") ve yeni simgeler (192, 512, ayrı maskelenebilir 512, 180 Apple, favicon.ico/SVG). Manifest `start_url`/`scope` ve depo/Pages adresi aynı; kurulu uygulama ve verisi korunur.
 
 - Açık kararlar K-009–K-013: desteklenen cihazlar, dosya boyutu limitleri, performans bütçesi, SVG/PDF kapsam dışı, özgün kod MIT (`LICENSE` eklendi). K-014: kalıcı ad "Pafta".
