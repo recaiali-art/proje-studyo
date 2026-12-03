@@ -1,6 +1,8 @@
 // Drawnix adapter'ı (K-004). Uygulamanın geri kalanı Drawnix'i yalnız bu
 // dosya üzerinden tanır; Drawnix sürümü değişirse uyum burada sağlanır.
+import { useEffect, useRef } from 'react';
 import { Drawnix } from '@drawnix/drawnix';
+import { dosyaSiniriKur } from '../dosya-siniri';
 // K-008 görünümü ve dar ekran düzeni; Drawnix kaynağına dokunmadan.
 import './drawnix-tema.css';
 
@@ -13,9 +15,16 @@ export type TahtaVerisi = {
 type Ozellikler = {
   deger: TahtaVerisi;
   onDegis: (deger: TahtaVerisi) => void;
+  /** Sınırı aşan dosya reddedilince Türkçe uyarı metniyle çağrılır (K-010). */
+  onUyari: (metin: string) => void;
 };
 
-export function DrawnixTahta({ deger, onDegis }: Ozellikler) {
+export function DrawnixTahta({ deger, onDegis, onUyari }: Ozellikler) {
+  // Dosya boyutu sınırları Drawnix'e dosya ulaşmadan önce uygulanır.
+  const uyariRef = useRef(onUyari);
+  uyariRef.current = onUyari;
+  useEffect(() => dosyaSiniriKur((metin) => uyariRef.current(metin)), []);
+
   // Drawnix'in kendi türleri (@plait/*) uygulamaya sızdırılmaz.
   const ozellikler: Record<string, unknown> = {
     value: deger.children,
