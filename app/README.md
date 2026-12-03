@@ -8,6 +8,7 @@ Pafta'nın (eski adıyla Proje Stüdyosu) ilk çalışan kabuğu: tek tahta, Ind
 - `src/depo.ts`: ek paketsiz IndexedDB katmanı ve kalıcı depolama isteği ([K-005](../docs/kararlar.md)).
 - `vite.config.ts`: Drawnix kaynağını `../vendor/drawnix` içinden derler; derleme sonunda tüm dosyaları önbelleğe alan `sw.js` üretir ([K-006](../docs/kararlar.md)).
 - Analitik, uzak font veya CDN yok ([K-007](../docs/kararlar.md)).
+- `public/ucuncu-taraf-lisanslari.txt`: dağıtılan üçüncü taraf lisansları; elle düzenlenmez, `node scripts/sbom-uret.mjs` ile üretilir ([lisans incelemesi](../docs/lisans/README.md)).
 
 ## Açmanın kolay yolları
 

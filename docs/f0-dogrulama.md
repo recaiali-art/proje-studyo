@@ -39,7 +39,7 @@ npm audit --omit=dev --json: çıkış 1; 6 kayıt: 0 kritik, 1 yüksek, 4 orta,
 | uuid | Orta | Zincirdeki kullanımı ve yamayı incele |
 | katex | Düşük | Denklem işleme kapsamı ve yamayı incele |
 
-Kritik geliştirme kayıtları: @xhmikosr/decompress, oxfmt, piscina, proxy-addr, tinypool. Bunlar da giderilmeli. Toplu npm audit fix --force uygulanmadı. Üretim kapsamı, gerçekten bundle'a giren modüllerin analizi değildir; SBOM ve kullanım analizi bekliyor.
+Kritik geliştirme kayıtları: @xhmikosr/decompress, oxfmt, piscina, proxy-addr, tinypool. Bunlar da giderilmeli. Toplu npm audit fix --force uygulanmadı. Üretim kapsamı, gerçekten bundle'a giren modüllerin analizi değildir; bundle'a giren bileşenler 2026-12-03'te [SBOM](lisans/README.md) ile çıkarıldı.
 
 Makinece okunabilir özet ve danışma bağlantıları: [kanıt kaydı](kanit/f0-baseline.json).
 
@@ -62,7 +62,7 @@ Kalan: tüm bağımlılık audit'i 69 kayıt; 6 kritik kaydın hepsi geliştirme
 | Kimlik | Durum | Sınır |
 |---|---|---|
 | F0-T01 | BAŞARILI | Önceki 19/19 manifest ve 233/233 kaynak kanıtı; ZIP hash'i tekrar eşleşti |
-| F0-T02 | KISMEN TAMAM | Dört lisans boşluğu için MIT kanıtı bulundu; tüm lisans/SBOM incelemesi bekliyor |
+| F0-T02 | BAŞARILI | 2026-12-03 [lisans/SBOM incelemesi](lisans/README.md): derlemeye giren 125 bileşen, uyumsuz lisans yok; elkjs EPL-2.0 bildirimle (K-015); lisans metinleri dağıtıma eklendi |
 | F0-T03 | BAŞARILI | Node 26 (Windows) ve 2026-12-03 Node 20.20.2 (Linux) ile scripts kapalı kurulum/build/test |
 | F0-T04 | BAŞARILI | Lint, format, 29 birim testi; tüm e2e tarayıcı matrisi çalıştırılmadı |
 | F0-T05 | BAŞARILI (prototip) | 2026-12-03 [app/](../app/README.md) adapter'ı; Drawnix kaynağı değiştirilmeden derlendi |
@@ -71,6 +71,6 @@ Kalan: tüm bağımlılık audit'i 69 kayıt; 6 kritik kaydın hepsi geliştirme
 ## Düzeltme sırası
 
 1. ~~Güvenlik açıklarını gider~~ — 2026-12-03 yama 0001 ile üretim kapsamı 0; geliştirme araçlarındaki kayıtlar ürün kabuğunda ele alınacak.
-2. Sabit Node sürümüyle temiz tekrar üretim, üretim bundle/SBOM ve lisans bildirimlerini tamamla.
+2. ~~Sabit Node sürümüyle temiz tekrar üretim, üretim bundle/SBOM ve lisans bildirimlerini tamamla.~~ — 2026-12-03 [lisans/SBOM](lisans/README.md).
 3. Analitiksiz küçük ürün kabuğu ve adapter ile pano kaydı/proje izolasyonunu doğrula.
 4. Offline yeniden açılış ve tek HTML fizibilitesini test et; F0 kabulünü sonuçlandır. F1–F12 başlamadı.

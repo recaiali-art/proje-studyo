@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- F0 lisans/SBOM incelemesi: derlemeye giren 125 bileşen için CycloneDX SBOM (`docs/lisans/sbom.cdx.json`), özet CSV ve tüm lisans metinleri (`ucuncu-taraf-lisanslari.txt`, uygulamayla dağıtılır). Uyumsuz lisans yok; elkjs EPL-2.0 bildirimle kalır (K-015). Üretim betiği `scripts/sbom-uret.mjs` (`--denetle` ile güncellik kontrolü).
+
 - Ad Pafta (K-014): sayfa başlığı, PWA manifest adı/kısa adı, kabuk başlığı ("**Pafta** Proje Defteri") ve yeni simgeler (192, 512, ayrı maskelenebilir 512, 180 Apple, favicon.ico/SVG). Manifest `start_url`/`scope` ve depo/Pages adresi aynı; kurulu uygulama ve verisi korunur.
 
 - Açık kararlar K-009–K-013: desteklenen cihazlar, dosya boyutu limitleri, performans bütçesi, SVG/PDF kapsam dışı, özgün kod MIT (`LICENSE` eklendi). K-014: kalıcı ad "Pafta".
