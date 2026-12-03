@@ -1,0 +1,61 @@
+name: Yayın (GitHub Pages)
+
+# Elle başlatılır (Actions → Yayın → Run workflow): main'deki uygulamayı derler
+# ve GitHub Pages'e koyar. Lisans/SBOM incelemesi bitene kadar otomatik yayın yok.
+# Yayında yalnız uygulama dosyaları vardır; kullanıcı verisi tarayıcıda kalır (K-005).
+# Bir kez açıldıktan sonra servis çalışanı sayesinde internetsiz açılır (K-006).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yayin
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    name: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Node 20.20.2
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20.20.2
+
+      - name: Drawnix'i hazırla (sabit commit + yamalar + kilit)
+        run: node scripts/drawnix-hazirla.mjs
+
+      - name: Derle
+        working-directory: app
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+
+      - name: Pages paketi
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: app/dist
+
+  yayinla:
+    name: yayinla
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - id: yayin
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -9,12 +9,19 @@ Proje Stüdyosu'nun ilk çalışan kabuğu: tek tahta, IndexedDB'de kayıt, kuru
 - `vite.config.ts`: Drawnix kaynağını `../vendor/drawnix` içinden derler; derleme sonunda tüm dosyaları önbelleğe alan `sw.js` üretir ([K-006](../docs/kararlar.md)).
 - Analitik, uzak font veya CDN yok ([K-007](../docs/kararlar.md)).
 
+## Açmanın kolay yolları
+
+- **Bağlantıdan:** GitHub Pages'te yayımlanan sürüm (https://recaiali-art.github.io/proje-studyo/). Bir kez açıldıktan sonra internetsiz de açılır; Chrome/Edge'de adres çubuğundaki "Yükle" ile bilgisayara, tablette ⋮ → "Uygulamayı yükle" ile ana ekrana kurulur. Yayın elle başlatılır: GitHub'da **Actions → Yayın (GitHub Pages) → Run workflow**.
+- **Çift tıkla (Windows):** depo kökündeki `proje-studyo-baslat.bat` Drawnix'i hazırlar, uygulamayı derler ve http://127.0.0.1:4310 adresinde açar. Node.js LTS ve Git gerekir.
+
+Veriler her adreste ayrı tutulur: bağlantıdaki sürümde çizdiğin şey, yerelde (127.0.0.1) açtığın sürümde görünmez. Dışa yedek gelene kadar (F11) tek adres kullanmak en güvenlisi.
+
 ## Çalıştırma (Windows, macOS, Linux)
 
 Gerekenler: Git, Node 20.20.2 (kaynak `.nvmrc` ile aynı), Python 3 ve testi çalıştırmak için `pip install playwright` + `python -m playwright install chromium`.
 
 ```
-node scripts/drawnix-hazirla.mjs   # depo kökünde; sabit Drawnix commit'i + yama 0001 + kilit
+node scripts/drawnix-hazirla.mjs   # depo kökünde; sabit Drawnix commit'i + yamalar + kilit
 cd app
 npm ci --ignore-scripts
 npm run dev                        # geliştirme: http://127.0.0.1:5173
@@ -27,7 +34,7 @@ Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir.
 
 ## Bilinen sınırlar
 
-- Drawnix arayüzü İngilizce; Türkçe çeviri ayrı yama olarak gelecek. Drawnix araç çubukları henüz belirteçlere bağlı değil; dar ekranda (masaüstü tarayıcıyla 390 px) ana araç çubuğu ile yakınlaştırma çubuğu çakışıyor.
+- Drawnix araç çubukları henüz belirteçlere bağlı değil; dar ekranda (masaüstü tarayıcıyla 390 px) ana araç çubuğu ile yakınlaştırma çubuğu çakışıyor.
 - Menüde yalnız Tahta etkin; diğerleri ilgili aşamaya kadar devre dışı.
 - Tek tahta (`f0-deneme`). Projeler, kararlar ve devir özeti F2 ve sonrasında.
 - Paket büyük (yaklaşık 4,5 MB, çoğu Mermaid); bölme ve performans bütçesi F1+ işi.
