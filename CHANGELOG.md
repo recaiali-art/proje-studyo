@@ -2,6 +2,9 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- İlk uygulama kodu: `app/` PWA kabuğu (Drawnix adapter'ı, IndexedDB, servis çalışanı), `scripts/drawnix-hazirla.mjs`, `scripts/cevrimdisi_test.py` ve CI `uygulama` işi. F0-T05 ve F0-T06 bulutta geçti.
+- Yama 0001: katex ^0.18.11 → ^0.19.1 (0.18.11 npm'de kullanımdan kaldırılmış); yenilenmiş kilit depoya eklendi.
+
 - F0 güvenlik düzeltmesi: yama 0001 (npm overrides) ile üretim audit bulguları 6 → 0; Node 20.20.2 tekrar üretimi, 29 test, derleme ve tarayıcıda Mermaid dönüştürme doğrulandı.
 
 - Mimari kararlar kaydedildi (K-004–K-007): Drawnix adapter + sabit referans, IndexedDB, kurulabilir PWA, otomatik ağ yok. Tek HTML hedefi bırakıldı.

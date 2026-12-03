@@ -11,6 +11,8 @@ Güncel bilgi tarihsel paketten önce okunur. Öneri, onay ve test sonucu ayrı 
 | [Kaynak denetimi](kaynak-denetimi.md) | Erişim, bütünlük ve lisans bulguları |
 | [F0 kanıt kaydı](kanit/f0-baseline.json) | Ortam, test, tarayıcı ve güvenlik sonuçları |
 | [F0 doğrulama](f0-dogrulama.md) | Güncel test/inceleme sonuçları |
+| [Uygulama kabuğu](../app/README.md) | Çalıştırma, yapı, bilinen sınırlar |
+| [F0 internetsiz açılış kanıtı](kanit/f0-cevrimdisi-2026-12-03.json) | 2026-12-03 PWA testi sonuçları |
 | [Drawnix yamaları](yamalar/README.md) | Kaynağa dokunmadan uygulanan numaralı yamalar |
 | [F0 güvenlik kanıtı](kanit/f0-guvenlik-2026-12-03.json) | 2026-12-03 Node 20 ve yama 0001 sonuçları |
 | [CI ve sürüm](ci-ve-surum.md) | Henüz kurulmamış altyapı planı |

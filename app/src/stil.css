@@ -1,0 +1,43 @@
+/* F0 için bilerek nötr. Görsel yön F1'de seçilecek. */
+html,
+body,
+#kok {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+  color: #1b1f27;
+  background: #ffffff;
+}
+.kabuk {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #d5d9e0;
+  font-size: 14px;
+}
+.etiket {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef0f3;
+  font-size: 12px;
+}
+.durum {
+  font-size: 12px;
+  color: #4a5160;
+}
+.uyari {
+  color: #8a3200;
+}
+.tahta {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}

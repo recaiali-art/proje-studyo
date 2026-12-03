@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-03",
+  "test": "scripts/cevrimdisi_test.py",
+  "ortam": {
+    "os": "Linux (bulut deney ortamı)",
+    "node": "20.20.2",
+    "tarayici": "Playwright 1.63.0 Chromium (headless)"
+  },
+  "drawnix": {
+    "commit": "b138ff867943ddff6c4c79560e10ab6ee3b5600e",
+    "yama": "0001",
+    "kilitSha256": "d0c9d58422444e91294444db350fb671dae17f609b44bd55b6d15a859362f69a"
+  },
+  "uygulama": {
+    "typecheck": "başarılı",
+    "build": "başarılı",
+    "distBoyutu": "yaklaşık 4,5 MB"
+  },
+  "adres": "http://127.0.0.1:4319/",
+  "adimlar": {
+    "servis_calisani_kontrolde": {
+      "basarili": true,
+      "ayrinti": ""
+    },
+    "arayuz_cevrimdisi_hazir_diyor": {
+      "basarili": true,
+      "ayrinti": ""
+    },
+    "tahta_kaydedildi": {
+      "basarili": true,
+      "ayrinti": "öğe sayısı 1"
+    },
+    "cevrimdisi_yeniden_yukleme": {
+      "basarili": true,
+      "ayrinti": "öğe sayısı 1"
+    },
+    "cevrimdisi_yeni_sekme": {
+      "basarili": true,
+      "ayrinti": ""
+    },
+    "dis_istek_yok": {
+      "basarili": true,
+      "ayrinti": ""
+    },
+    "sayfa_hatasi_yok": {
+      "basarili": true,
+      "ayrinti": ""
+    }
+  },
+  "engellenen": [],
+  "sayfa_hatalari": [],
+  "basarili": true,
+  "not": "Sunucu kapatıldıktan ve tarayıcı çevrimdışı yapıldıktan sonra yeniden yükleme ve yeni sekme denendi. Headless Chromium kalıcı depolama iznini vermedi; arayüz uyarısı göründü."
+}
