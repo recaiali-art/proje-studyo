@@ -1,4 +1,6 @@
-# Proje Stüdyosu
+# Pafta
+
+Ürünün kalıcı adı Pafta ([K-014](docs/kararlar.md)); depo adı ve Pages adresi şimdilik `proje-studyo` olarak kalır.
 
 Local-first project management and visual thinking studio powered by Drawnix.
 

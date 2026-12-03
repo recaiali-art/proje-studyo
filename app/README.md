@@ -1,6 +1,6 @@
 # Uygulama (F0 kabuğu)
 
-Proje Stüdyosu'nun ilk çalışan kabuğu: tek tahta, IndexedDB'de kayıt, kurulabilir PWA ve internetsiz yeniden açılış. Görsel dil [K-008](../docs/kararlar.md); belirteçler `src/belirtecler.css`, açıklama [tasarım/stil](../docs/tasarim/stil.md).
+Pafta'nın (eski adıyla Proje Stüdyosu) ilk çalışan kabuğu: tek tahta, IndexedDB'de kayıt, kurulabilir PWA ve internetsiz yeniden açılış. Görsel dil [K-008](../docs/kararlar.md); belirteçler `src/belirtecler.css`, açıklama [tasarım/stil](../docs/tasarim/stil.md).
 
 ## Yapı
 
