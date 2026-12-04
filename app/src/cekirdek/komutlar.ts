@@ -267,3 +267,27 @@ export async function kaliciSil(tur: Exclude<KayitTuru, 'projeler'>, id: string,
     });
   });
 }
+
+/**
+ * Kararı projedeki bir sonraki numarayla (K-n) ekler. Numara, projenin çöptekiler
+ * dahil tüm kararlarının en büyüğünden bir fazladır ve aynı işlemde verilir.
+ */
+export async function kararEkle(alanlar: Omit<Alanlar<'kararlar'>, 'no'>): Promise<Kayitlar['kararlar']> {
+  const zaman = simdi();
+  return islem(['projeler', 'kararlar', OLAYLAR], 'readwrite', async (tx) => {
+    await projeVarMi(tx, alanlar.projeId);
+    const mevcut = (await istek(tx.objectStore('kararlar').index('projeId').getAll(alanlar.projeId))) as Kayitlar['kararlar'][];
+    const no = mevcut.reduce((m, k) => Math.max(m, k.no), 0) + 1;
+    const kayit = { id: crypto.randomUUID(), olusturma: zaman, guncelleme: zaman, rev: 1, ...alanlar, no };
+    gecerliMi('kararlar', kayit);
+    await istek(tx.objectStore('kararlar').add(kayit));
+    await olayYaz(tx, {
+      projeId: alanlar.projeId,
+      komut: 'ekle',
+      kayitTuru: 'kararlar',
+      kayitId: kayit.id,
+      ozet: `Karar eklendi: K-${no} ${ozetMetni(kayit)}`,
+    });
+    return kayit;
+  });
+}

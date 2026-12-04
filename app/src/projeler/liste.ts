@@ -3,7 +3,11 @@ import type { Proje } from '../cekirdek/sema';
 
 export type Gorunum = 'etkin' | 'arsiv' | 'tumu';
 
-const kucult = (s: string) => s.toLocaleLowerCase('tr-TR');
+/**
+ * Arama için harf katlama: Türkçe küçük harfe çevirir ve ı/i farkını kaldırır.
+ * Böylece "İNCE" → "ince" bulunur, İngilizce "IndexedDB" de "indexeddb" ile bulunur.
+ */
+export const kucult = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i');
 
 /** Ad, açıklama ve etiketlerde Türkçe büyük/küçük harf duyarsız arama; en son güncellenen başta. */
 export function projeSuz(projeler: Proje[], arama: string, gorunum: Gorunum): Proje[] {

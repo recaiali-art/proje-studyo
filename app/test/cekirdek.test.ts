@@ -236,6 +236,7 @@ describe('F2-T06 geçersiz kayıt', () => {
     const b = await yeniProje('B');
     const n = await ekle('kararlar', {
       projeId: a.id,
+      no: 1,
       baslik: 'K',
       baglam: '',
       karar: '',

@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-04
 
+- F9 karar kaydı: projede Kararlar bölümü (`#/p/<proje>/kararlar`): her karar K-n numarası alır; bağlam, karar, etkiler, durum (önerildi/kabul/red/yerine geçti); K-n ve metin araması; durum filtreleri; çöp kutusu. Arama artık ı/i farkını yok sayar ("indexeddb" → "IndexedDB"). Yeni tarayıcı testi `scripts/kararlar_test.py` CI'da.
+
 - F5 fikir ve notlar: projede Notlar bölümü (menüde ampul ikonu, `#/p/<proje>/notlar`): fikir/not ekle, düzenle, fikri nota çevir, etiket, Türkçe harf duyarsız arama (başlık, metin, etiket), Tümü/Fikirler/Notlar/Çöp filtreleri sayılarıyla; silme önce çöpe, geri al ya da onayla kalıcı sil. Çekirdekte `copte` alanı ve `kaliciSil`. Dar ekranda henüz gelmemiş menü öğeleri gizlenir. Yeni tarayıcı testi `scripts/notlar_test.py` CI'da.
 
 - F3 proje listesi: projeler ekranı (oluştur, düzenle, ara, Etkin/Arşiv/Tümü filtresi, arşivle, geri al, etkiyi gösteren onayla kalıcı sil), her projeye ayrı tahta, projeler arası geçiş, son açılan projenin hatırlanması. Hızlı geçişte bekleyen kayıt kendi projesine yazılır. Yeni tarayıcı testi `scripts/projeler_test.py` (F3-T01–T05) CI'da. Yeni belirteç `--ortu`.

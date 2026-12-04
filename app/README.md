@@ -4,6 +4,7 @@ Pafta'nın (eski adıyla Proje Stüdyosu) ilk çalışan kabuğu: tek tahta, Ind
 
 ## Yapı
 
+- `src/kararlar/`: karar kaydı ekranı (`#/p/<proje>/kararlar`) ve arama/filtre yardımcıları.
 - `src/notlar/`: fikir ve notlar ekranı (`#/p/<proje>/notlar`) ve arama/filtre yardımcıları.
 - `src/projeler/`: proje listesi ekranı ve saf yardımcıları (arama, etiket, başlık).
 - `src/tahta/TahtaEkrani.tsx`: bir projenin tahtasını yükler ve sıralı kaydeder; proje değişince bekleyen değişiklik kendi panosuna yazılır.
@@ -35,6 +36,7 @@ npm run preview                    # derlenmiş sürüm: http://127.0.0.1:4310
 python -I ../scripts/cevrimdisi_test.py dist cevrimdisi-sonuc
 python -I ../scripts/projeler_test.py dist projeler-sonuc
 python -I ../scripts/notlar_test.py dist notlar-sonuc
+python -I ../scripts/kararlar_test.py dist kararlar-sonuc
 ```
 
 Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir. `vendor/` ve `app/dist/` git'e girmez.
@@ -43,6 +45,6 @@ Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir.
 
 - Drawnix araç çubukları belirteçlere bağlı ve dar ekranda iki satıra iner (`src/tahta/drawnix-tema.css`); yalnız otomatik ekran görüntüsüyle denendi, gerçek tablette doğrulanmadı.
 - Menüde yalnız Tahta etkin; diğerleri ilgili aşamaya kadar devre dışı.
-- Proje listesi (F3): oluştur, düzenle, ara, Etkin/Arşiv/Tümü, arşivle, geri al, kalıcı sil (yalnız arşivden, etkiyi gösteren onayla). Adres `#/projeler` ya da `#/p/<proje>`; boş adres son açılan projenin tahtasını açar. Her projenin şimdilik bir tahtası var; çoklu tahta F4'te. Fikir ve notlar (F5): ekle, düzenle (fikri nota çevir), ara, Fikir/Not filtresi, çöpe at / geri al / kalıcı sil; metin düz yazı olarak satır sonlarıyla gösterilir (Markdown işlenmez). Karar, sürüm, prompt ve dosya ekranları sonraki PR'larda.
+- Proje listesi (F3): oluştur, düzenle, ara, Etkin/Arşiv/Tümü, arşivle, geri al, kalıcı sil (yalnız arşivden, etkiyi gösteren onayla). Adres `#/projeler` ya da `#/p/<proje>`; boş adres son açılan projenin tahtasını açar. Her projenin şimdilik bir tahtası var; çoklu tahta F4'te. Fikir ve notlar (F5): ekle, düzenle (fikri nota çevir), ara, Fikir/Not filtresi, çöpe at / geri al / kalıcı sil; metin düz yazı olarak satır sonlarıyla gösterilir (Markdown işlenmez). Kararlar (F9): her karar projede K-1, K-2… numarası alır; bağlam, karar, etkiler, durum (önerildi/kabul/red/yerine geçti); arama K-n ve metinde; çöp kutusu. Prompt, sürüm ve dosya ekranları sonraki PR'larda.
 - Paket büyük (yaklaşık 4,5 MB, çoğu Mermaid); bölme ve performans bütçesi F1+ işi.
 - Tarayıcı kalıcı depolama izni vermezse arayüz uyarır; dışa yedek F11'de.

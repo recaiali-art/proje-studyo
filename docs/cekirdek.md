@@ -43,6 +43,11 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - `kaliciSil(tur, id, rev)` yalnız çöpteki kaydı, güncel `rev` ile siler ve geçmişe `sil` satırı yazar.
 - Şema sürümü değişmedi (alan isteğe bağlı); eski kayıtlar olduğu gibi geçerli.
 
+## Kararlar (F9)
+
+- `kararlar` kaydına zorunlu `no` alanı eklendi (K-n). `kararEkle` numarayı aynı işlemde, projenin çöptekiler dahil en büyük numarasının bir fazlası olarak verir; numara sonradan değişmez. Kalıcı silinen en son kararın numarası yeniden kullanılabilir.
+- Arama harf katlaması (`kucult`): Türkçe küçük harf ve ı/i farkı yok sayılır; "İNCE" de "IndexedDB" de bulunur.
+
 ## Taşıma (v1 → v2)
 
 F0/F1'deki tek tahta (`tahtalar` deposu, `f0-deneme`) "İlk proje" adlı projenin "Tahta" panosuna taşınır, eski depo silinir. Taşıma tek işlemdir: yarıda hata olursa eski veri olduğu gibi kalır. Biçimi bozuk kayıt `karantina`'ya gider.
