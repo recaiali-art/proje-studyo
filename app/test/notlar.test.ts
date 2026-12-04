@@ -38,7 +38,11 @@ describe('F5 fikir ve notlar — çekirdek', () => {
     expect((eski as DepoHatasi).tur).toBe('cakisma');
     await kaliciSil('notlar', n.id, cop.rev);
     expect(await oku('notlar', n.id)).toBeUndefined();
-    expect((await gecmis(p.id))[0]).toMatchObject({ komut: 'sil', ozet: 'Not kalıcı olarak silindi: Gidecek' });
+    // Aynı milisaniyedeki olayların sırası belirsiz; sıraya değil varlığa bakılır.
+    expect((await gecmis(p.id)).find((o) => o.komut === 'sil')).toMatchObject({
+      ozet: 'Not kalıcı olarak silindi: Gidecek',
+      kayitId: n.id,
+    });
   });
 
   it('fikir nota çevrilir; çöp alanı yalnız evet/hayır olabilir', async () => {
