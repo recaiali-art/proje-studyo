@@ -12,15 +12,15 @@ import { OLAYLAR, vtAc } from './vt';
 
 type Alanlar<T extends KayitTuru> = Omit<Kayitlar[T], keyof Ortak>;
 
-function istek<T>(r: IDBRequest<T>): Promise<T> {
+export function istek<T>(r: IDBRequest<T>): Promise<T> {
   return new Promise((coz, reddet) => {
     r.onsuccess = () => coz(r.result);
     r.onerror = () => reddet(r.error);
   });
 }
 
-/** Birden çok depoda tek işlem. `is` hata atarsa işlem geri alınır. */
-async function islem<R>(depolar: string[], kip: IDBTransactionMode, is: (tx: IDBTransaction) => Promise<R>): Promise<R> {
+/** Birden çok depoda tek işlem. `is` hata atarsa işlem geri alınır. (Çekirdek içi; yedek.ts de kullanır.) */
+export async function islem<R>(depolar: string[], kip: IDBTransactionMode, is: (tx: IDBTransaction) => Promise<R>): Promise<R> {
   const db = await vtAc();
   let tx: IDBTransaction;
   try {
@@ -55,7 +55,7 @@ async function islem<R>(depolar: string[], kip: IDBTransactionMode, is: (tx: IDB
 
 const simdi = () => new Date().toISOString();
 
-function gecerliMi(tur: KayitTuru, kayit: unknown) {
+export function gecerliMi(tur: KayitTuru, kayit: unknown) {
   const hatalar = dogrula(tur, kayit);
   if (hatalar.length) {
     throw new DepoHatasi('dogrulama', `${TUR_ADI[tur]} kaydedilemedi: ${hatalar[0]}`, hatalar);
@@ -66,7 +66,7 @@ function projeIdOf(kayit: object): string | null {
   return 'projeId' in kayit ? (kayit as { projeId: string }).projeId : null;
 }
 
-function olayYaz(tx: IDBTransaction, o: Omit<Olay, 'id' | 'zaman'>) {
+export function olayYaz(tx: IDBTransaction, o: Omit<Olay, 'id' | 'zaman'>) {
   return istek(tx.objectStore(OLAYLAR).add({ id: crypto.randomUUID(), zaman: simdi(), ...o }));
 }
 
@@ -494,7 +494,7 @@ export async function ayniIcerikSayisi(dosya: Kayitlar['dosyalar']): Promise<num
 }
 
 /** Künyesi kalmamış baytları siler (aynı işlem içinde). */
-async function sahipsizBloblariSil(tx: IDBTransaction, ozetler: Iterable<string>) {
+export async function sahipsizBloblariSil(tx: IDBTransaction, ozetler: Iterable<string>) {
   const kalan = (await istek(tx.objectStore('dosyalar').getAll())) as Kayitlar['dosyalar'][];
   const kullanilan = new Set(kalan.map((d) => d.sha256));
   for (const s of new Set(ozetler)) {

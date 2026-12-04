@@ -5,6 +5,7 @@ Pafta'nın (eski adıyla Proje Stüdyosu) ilk çalışan kabuğu: tek tahta, Ind
 ## Yapı
 
 - `src/kararlar/`: karar kaydı ekranı (`#/p/<proje>/kararlar`) ve arama/filtre yardımcıları.
+- `src/yedek/`: yedek ekranı (`#/yedek`) ve ek paketsiz ZIP okuyucu/yazıcı (`zip.ts`). Yedek biçimi ve geri yükleme kuralları `src/cekirdek/yedek.ts` ve [çekirdek](../docs/cekirdek.md) belgesinde.
 - `src/dosyalar/`: dosya arşivi ekranı (`#/p/<proje>/dosyalar`), tür ayırma, önizleme metni ve boyut yardımcıları.
 - `src/surumler/`: sürüm kaydı ekranı (`#/p/<proje>/surumler`), sürüm sıralama, arama ve GitHub bağlantı yardımcıları.
 - `src/promptlar/`: prompt kitaplığı ekranı (`#/p/<proje>/promptlar`), arama ve `{{değişken}}` yardımcıları.
@@ -43,6 +44,7 @@ python -I ../scripts/kararlar_test.py dist kararlar-sonuc
 python -I ../scripts/promptlar_test.py dist promptlar-sonuc
 python -I ../scripts/surumler_test.py dist surumler-sonuc
 python -I ../scripts/dosyalar_test.py dist dosyalar-sonuc
+python -I ../scripts/yedek_test.py dist yedek-sonuc
 ```
 
 Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir. `vendor/` ve `app/dist/` git'e girmez.

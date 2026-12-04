@@ -64,7 +64,16 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - Künye `dosyalar` deposunda (ad, mime, boyut, sha256), baytlar `bloblar` deposunda SHA-256 anahtarıyla `{ sha256, veri: ArrayBuffer, boyut }` olarak bir kez durur.
 - `dosyaEkle(projeId, { ad, mime, veri })`: 25 MiB'ı aşan dosya hiçbir şey yazılmadan reddedilir (K-010). Özet işlemden önce hesaplanır; künye, gerekiyorsa baytlar ve geçmiş satırı tek işlemde yazılır. Aynı içerik yeniden eklenirse baytlar yeniden yazılmaz.
 - `guncelle` dosyada yalnız `ad` ve `copte` alanını değiştirir. `dosyaKaliciSil` (ve `kaliciSil('dosyalar', …)`) yalnız çöpteki künyeyi siler; baytları başka künye kullanmıyorsa aynı işlemde onları da siler. `projeyiKaliciSil` de sahipsiz kalan baytları siler.
-- Yedek (F11) `bloblar` deposunu da içermeli; künyesi olup baytı olmayan dosya indirilirken "içerik bulunamadı" uyarısı verir.
+- Künyesi olup baytı olmayan dosya indirilirken "içerik bulunamadı" uyarısı verir.
+
+## Yedek (F11)
+
+- Biçim: ZIP (sıkıştırmasız yazılır; okurken DEFLATE de açılır, ek paket yok). Girişler yalnız `manifest.json`, `kayitlar.json` ve `bloblar/<sha256>` olabilir; başka yol (`../`, mutlak yol) reddedilir.
+- `manifest.json`: `format: "project-studio-backup"`, `schemaVersion: 1`, `createdAt`, `uygulama`, `vtSurumu`, `kapsam` (`tumu` ya da `secili` + proje kimlikleri), kayıt sayıları ve her girişin SHA-256'sı ile boyutu.
+- `kayitlar.json`: her kayıt türü ve `olaylar` (geçmiş) için dizi. Seçili kapsamda yalnız o projeler, bağlı kayıtları, geçmişleri ve kullandıkları dosya baytları girer. Ayarlar ve karantina yedeğe girmez.
+- `yedekCoz` hiçbir şey yazmadan sırayla denetler: ZIP yolları, giriş sayısı ve bildirilen açılmış boyut (toplam 250 MiB, dosya 25 MiB, K-010) → açılan boyut ve CRC → manifest biçimi ve sürümü → her girişin SHA-256'sı (blob adı içeriğinin özeti olmalı) → şema → ilişkiler (proje, önceki prompt sürümü, dosya baytı) → bu cihazdaki aynı kimlikli projeler.
+- `yedekUygula(plan, secimler)` tek işlemde yazar: yeni proje eklenir; çakışan projede `atla` (varsayılan), `kopya` (tüm kimlikler yenilenir, iç bağlar yeni kimliklere çevrilir, ada "(kopya)" eklenir) ya da `uzerine` (cihazdaki proje ve bağlı kayıtları silinip yedektekiler yazılır; sahipsiz kalan baytlar silinir). Her projeye `gec` geçmiş satırı yazılır. Üzerine yazmadan önce ekran tüm verinin ön yedeğini indirir.
+- Yedek şifreli değildir; SHA-256 yalnız bütünlüğü denetler, kimlik doğrulamaz.
 
 ## Taşıma (v1 → v2)
 

@@ -35,8 +35,10 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F8 sürümler** (2026-12-04, PR; kullanıcı dosyalardan önce bunu seçti): projeye depo adresi (yalnız https), sürüm kaydı, commit/etiket bağlantısı, son yayın, arama, çöp. 55 birim testi ve `scripts/surumler_test.py` (15 adım, F8-T01–T04 dahil, ağ kapalı yeniden açılış) bulutta geçti. PR #22 birleşti.
 
-- **F6 dosyalar** (2026-12-04, PR; kullanıcı seçimi): projede Dosyalar bölümü, ekle/indir/önizle, 25 MiB sınırı, SHA-256 ile tekil içerik, etkiyi gösteren kalıcı silme. 65 birim testi ve `scripts/dosyalar_test.py` (F6-T01–T05) bulutta geçti. Yedek (F11) `bloblar` deposunu da kapsamalı.
+- **F6 dosyalar** (2026-12-04, PR; kullanıcı seçimi): projede Dosyalar bölümü, ekle/indir/önizle, 25 MiB sınırı, SHA-256 ile tekil içerik, etkiyi gösteren kalıcı silme. 65 birim testi ve `scripts/dosyalar_test.py` (F6-T01–T05) bulutta geçti. PR #23 birleşti.
+
+- **F11 yedek** (2026-12-04, PR; kullanıcı seçimi): tam ya da seçili proje yedeği (ZIP, manifest, SHA-256), denetimli ve önizlemeli geri yükleme (atla / kopya / üzerine yaz + ön yedek), tek işlem. 82 birim testi (F11-T01–T08) ve `scripts/yedek_test.py` bulutta geçti. Ali'nin Windows'ta indirilen yedeği temiz profilde açarak denemesi gerekir.
 
 ## Sıradaki iş
 
-F6 dosya PR'ının birleşmesi. Bölümlerin hepsi geldi; sonraki iş kullanıcıya sorulur: yedek alma/geri yükleme (F11), çoklu tahta (F4) ya da Pages yayınını otomatiğe alma.
+F11 yedek PR'ının birleşmesi ve Ali'nin Windows'ta yedek alıp geri yükleyerek denemesi. Sonraki iş kullanıcıya sorulur: çoklu tahta (F4), Pages yayınını otomatiğe alma ya da ayarlar.
