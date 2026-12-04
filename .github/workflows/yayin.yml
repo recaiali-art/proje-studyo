@@ -1,30 +1,45 @@
 name: Yayın (GitHub Pages)
 
-# Elle başlatılır (Actions → Yayın → Run workflow): main'deki uygulamayı derler
-# ve GitHub Pages'e koyar. Lisans/SBOM incelemesi bitene kadar otomatik yayın yok.
+# Kendiliğinden çalışır: main'e her birleştirmeden sonra "Uygulama" kontrolü
+# (testler, paket bütçesi, SBOM denetimi) başarıyla biterse o commit derlenip
+# GitHub Pages'e konur. Kontrol başarısızsa yayın yapılmaz, eski sürüm yayında kalır.
+# Gerekirse elle de başlatılabilir (Actions → Yayın → Run workflow): main'in son hâlini yayınlar.
 # Yayında yalnız uygulama dosyaları vardır; kullanıcı verisi tarayıcıda kalır (K-005).
 # Bir kez açıldıktan sonra servis çalışanı sayesinde internetsiz açılır (K-006).
 
 on:
+  workflow_run:
+    workflows: [Uygulama]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# Yarıda kesilen Pages yayını yarım sürüm bırakmasın diye sıradaki bekler.
 concurrency:
   group: yayin
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   derle:
     name: derle
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Otomatik yayın yalnız main'e yapılan push'tan sonra ve kontrol başarılıysa.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
     steps:
       - name: Depoyu al
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
+          # Otomatik yayında kontrolü geçen commit'in kendisi derlenir.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Node 20.20.2
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
