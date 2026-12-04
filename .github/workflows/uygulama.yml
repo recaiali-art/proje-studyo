@@ -73,6 +73,9 @@ jobs:
       - name: Prompt kaydı testi (F7)
         run: python -I scripts/promptlar_test.py app/dist cevrimdisi-sonuc/promptlar
 
+      - name: Sürüm kaydı testi (F8)
+        run: python -I scripts/surumler_test.py app/dist cevrimdisi-sonuc/surumler
+
       - name: Test çıktısını sakla
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
