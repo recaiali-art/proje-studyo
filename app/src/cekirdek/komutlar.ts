@@ -140,6 +140,9 @@ export async function guncelle<T extends KayitTuru>(
   degisiklik: Partial<Alanlar<T>>,
   secenek: GuncelleSecenek = {}
 ): Promise<Kayitlar[T]> {
+  if (tur === 'promptlar' && Object.keys(degisiklik).some((a) => a !== 'copte')) {
+    throw new DepoHatasi('dogrulama', 'Prompt sürümleri değiştirilmez; düzenleme yeni sürüm olarak kaydedilir.');
+  }
   return islem([tur, OLAYLAR], 'readwrite', async (tx) => {
     const depo = tx.objectStore(tur);
     const eski = (await istek(depo.get(id))) as Kayitlar[T] | undefined;
@@ -290,4 +293,106 @@ export async function kararEkle(alanlar: Omit<Alanlar<'kararlar'>, 'no'>): Promi
     });
     return kayit;
   });
+}
+
+type PromptAlanlari = Pick<Kayitlar['promptlar'], 'baslik' | 'govde' | 'notlar'>;
+
+/** İlk sürüm (v1). */
+export function promptEkle(projeId: string, alanlar: PromptAlanlari): Promise<Kayitlar['promptlar']> {
+  return ekle('promptlar', { projeId, ...alanlar, surumNo: 1, oncekiId: null });
+}
+
+/**
+ * Prompt'un yeni sürümünü ekler (F7: geçmiş değiştirilmez). `onceki` hâlâ zincirin
+ * son sürümü olmalı; başka sekmede yeni sürüm eklendiyse çakışma döner.
+ * Çöpteki prompt'a sürüm eklenmez.
+ */
+export async function promptSurumuEkle(
+  onceki: Kayitlar['promptlar'],
+  alanlar: PromptAlanlari
+): Promise<Kayitlar['promptlar']> {
+  const zaman = simdi();
+  return islem(['promptlar', OLAYLAR], 'readwrite', async (tx) => {
+    const depo = tx.objectStore('promptlar');
+    const guncel = (await istek(depo.get(onceki.id))) as Kayitlar['promptlar'] | undefined;
+    if (!guncel) throw new DepoHatasi('bulunamadi', 'Prompt bulunamadı; silinmiş olabilir.');
+    const kardesler = (await istek(depo.index('projeId').getAll(guncel.projeId))) as Kayitlar['promptlar'][];
+    if (guncel.rev !== onceki.rev || kardesler.some((p) => p.oncekiId === guncel.id)) {
+      throw new DepoHatasi(
+        'cakisma',
+        'Bu prompt başka bir sekmede değişti. Senin sürümün yazılmadı; yeniden yükleyip tekrar dene.'
+      );
+    }
+    if (guncel.copte) throw new DepoHatasi('dogrulama', 'Çöpteki prompt düzenlenemez; önce geri al.');
+    const kayit = {
+      id: crypto.randomUUID(),
+      olusturma: zaman,
+      guncelleme: zaman,
+      rev: 1,
+      projeId: guncel.projeId,
+      ...alanlar,
+      surumNo: guncel.surumNo + 1,
+      oncekiId: guncel.id,
+    };
+    gecerliMi('promptlar', kayit);
+    await istek(depo.add(kayit));
+    await olayYaz(tx, {
+      projeId: guncel.projeId,
+      komut: 'ekle',
+      kayitTuru: 'promptlar',
+      kayitId: kayit.id,
+      ozet: `Prompt yeni sürüm: ${ozetMetni(kayit)} v${kayit.surumNo}`,
+    });
+    return kayit;
+  });
+}
+
+/**
+ * Çöpteki prompt'u tüm eski sürümleriyle birlikte kalıcı olarak siler.
+ * `son` zincirin son sürümü olmalı ve çöpte durmalı.
+ */
+export async function promptZinciriniSil(son: Kayitlar['promptlar']): Promise<number> {
+  return islem(['promptlar', OLAYLAR], 'readwrite', async (tx) => {
+    const depo = tx.objectStore('promptlar');
+    const guncel = (await istek(depo.get(son.id))) as Kayitlar['promptlar'] | undefined;
+    if (!guncel) throw new DepoHatasi('bulunamadi', 'Prompt bulunamadı; zaten silinmiş olabilir.');
+    if (guncel.rev !== son.rev) {
+      throw new DepoHatasi('cakisma', 'Prompt başka bir sekmede değişti; silinmedi. Yeniden yükleyip tekrar dene.');
+    }
+    if (!guncel.copte) throw new DepoHatasi('dogrulama', 'Önce çöpe at; yalnız çöpteki prompt kalıcı olarak silinir.');
+    const hepsi = (await istek(depo.index('projeId').getAll(guncel.projeId))) as Kayitlar['promptlar'][];
+    const zincir = promptZinciri(hepsi, guncel);
+    for (const p of zincir) await istek(depo.delete(p.id));
+    await olayYaz(tx, {
+      projeId: guncel.projeId,
+      komut: 'sil',
+      kayitTuru: 'promptlar',
+      kayitId: guncel.id,
+      ozet: `Prompt kalıcı olarak silindi: ${ozetMetni(guncel)} (${zincir.length} sürüm)`,
+    });
+    return zincir.length;
+  });
+}
+
+/** Bir sürümden geriye doğru zincir: [son, …, v1]. Döngüye karşı korumalı. */
+export function promptZinciri(
+  hepsi: Kayitlar['promptlar'][],
+  son: Kayitlar['promptlar']
+): Kayitlar['promptlar'][] {
+  const kimlikle = new Map(hepsi.map((p) => [p.id, p]));
+  const zincir: Kayitlar['promptlar'][] = [];
+  const gorulen = new Set<string>();
+  let p: Kayitlar['promptlar'] | undefined = son;
+  while (p && !gorulen.has(p.id)) {
+    gorulen.add(p.id);
+    zincir.push(p);
+    p = p.oncekiId ? kimlikle.get(p.oncekiId) : undefined;
+  }
+  return zincir;
+}
+
+/** Her zincirin son sürümü (kendisinden sonra sürüm gelmemiş olanlar). */
+export function sonSurumler(hepsi: Kayitlar['promptlar'][]): Kayitlar['promptlar'][] {
+  const onceller = new Set(hepsi.map((p) => p.oncekiId).filter(Boolean));
+  return hepsi.filter((p) => !onceller.has(p.id));
 }
