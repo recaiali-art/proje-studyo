@@ -849,3 +849,96 @@ button {
 a.rozet {
   text-decoration: none;
 }
+
+/* Tahta sekmeleri (F4) */
+.tahta-sekmeleri {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.tahta-sekme-listesi {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tahta-sekme {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  max-width: 220px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yuzey);
+  box-shadow: var(--golge-kart);
+  color: var(--metin);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.tahta-sekme.secili {
+  background: var(--secili);
+  font-weight: 500;
+  box-shadow: 0 8px 16px var(--secili-golge);
+}
+.tahta-sekme.ekle {
+  width: 40px;
+  justify-content: center;
+  padding: 0;
+  font-size: 20px;
+}
+.tahta-yonetim {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.tahta-yonetim li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--yaricap-kucuk);
+  background: var(--yuzey-calisma);
+}
+.tahta-adi {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.tahta-eylemler {
+  display: flex;
+  gap: 8px;
+}
+.tahta-eylemler button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yuzey);
+  box-shadow: var(--golge-kart);
+  color: var(--metin);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.tahta-eylemler button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.tahta-cop-baslik {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--metin-ikincil);
+}

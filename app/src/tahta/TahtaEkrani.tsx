@@ -1,10 +1,11 @@
-// Bir projenin tahtası: yükleme, sıralı kayıt, çakışma ve sekmeler arası haber.
-// Proje değişince bileşen (key=projeId) yeniden kurulur; her örnek yalnız kendi
-// panosuna yazar. Kapanırken bekleyen değişiklik kendi panosuna yazılır, böylece
+// Bir tahta (pano): yükleme, sıralı kayıt, çakışma ve sekmeler arası haber.
+// Tahta değişince bileşen (key=panoId) yeniden kurulur; her örnek yalnız kendi
+// panosuna yazar. Tahta listesi ve seçimi TahtaSayfasi'nda (F4). Kapanırken bekleyen değişiklik kendi panosuna yazılır, böylece
 // hızlı proje geçişinde geç kalan kayıt başka projeye düşmez (F3-T05).
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { DrawnixTahta, type TahtaVerisi } from './DrawnixTahta';
-import { guncelle, listele, oku, topluEkle } from '../cekirdek/komutlar';
+import { guncelle, oku } from '../cekirdek/komutlar';
+import { DepoHatasi } from '../cekirdek/hatalar';
 import { hataCevir } from '../cekirdek/hatalar';
 import type { Pano } from '../cekirdek/sema';
 import { SINIR, boyutYaz, tahtaBoyutu } from '../dosya-siniri';
@@ -19,22 +20,22 @@ export const KAYIT_METNI: Record<Kayit, string> = {
   cakisma: 'Başka sekmede değişti',
 };
 
-/** Projenin ilk tahtası; yoksa oluşturur. */
-async function projeTahtasi(projeId: string): Promise<Pano> {
-  const panolar = (await listele('panolar', projeId)).sort((a, b) => a.olusturma.localeCompare(b.olusturma));
-  if (panolar[0]) return panolar[0];
-  const [pano] = await topluEkle([
-    { tur: 'panolar', alanlar: { projeId, ad: 'Tahta', motor: 'drawnix', icerik: { children: [] } } },
-  ]);
-  return pano as Pano;
+async function panoOku(panoId: string): Promise<Pano> {
+  const p = await oku('panolar', panoId);
+  if (!p) throw new DepoHatasi('bulunamadi', 'Tahta bulunamadı; silinmiş olabilir.');
+  return p;
 }
+
+/** Tahtanın adı ya da çöp durumu değişince (içerik aynı) açık ekrana haber vermek için. */
+export const KAYIT_KANALI = 'pafta-kayit';
 
 type Ozellikler = {
   projeId: string;
+  panoId: string;
   onKayit: (k: Kayit) => void;
 };
 
-export function TahtaEkrani({ projeId, onKayit }: Ozellikler) {
+export function TahtaEkrani({ projeId, panoId, onKayit }: Ozellikler) {
   const [deger, setDeger] = useState<TahtaVerisi | null>(null);
   const [kayit, setKayitIc] = useState<Kayit>('yukleniyor');
   const [kayitHatasi, setKayitHatasi] = useState<string | null>(null);
@@ -55,7 +56,7 @@ export function TahtaEkrani({ projeId, onKayit }: Ozellikler) {
 
   useEffect(() => {
     let iptal = false;
-    projeTahtasi(projeId)
+    panoOku(panoId)
       .then((p) => {
         if (iptal) return;
         pano.current = { id: p.id, rev: p.rev, json: JSON.stringify(p.icerik) };
@@ -70,7 +71,7 @@ export function TahtaEkrani({ projeId, onKayit }: Ozellikler) {
     return () => {
       iptal = true;
     };
-  }, [projeId, setKayit]);
+  }, [panoId, setKayit]);
 
   const yaz = useCallback(async () => {
     if (yaziliyor.current || !pano.current) return;
@@ -116,15 +117,21 @@ export function TahtaEkrani({ projeId, onKayit }: Ozellikler) {
   // yazması çakışma olarak görünür (F2-T04), sessizce ezilmez.
   useEffect(() => {
     if (typeof BroadcastChannel === 'undefined') return;
-    const k = new BroadcastChannel('pafta-kayit');
+    const k = new BroadcastChannel(KAYIT_KANALI);
     kanal.current = k;
     k.onmessage = (o: MessageEvent<{ panoId: string; rev: number }>) => {
       const p = pano.current;
       if (!p || o.data.panoId !== p.id || o.data.rev <= p.rev) return;
-      if (bekleyen.current || yaziliyor.current) return;
       oku('panolar', p.id)
         .then((yeni) => {
-          if (!yeni || yeni.rev <= p.rev || bekleyen.current || yaziliyor.current) return;
+          if (!yeni || yeni.rev <= p.rev || pano.current !== p) return;
+          // Yalnız ad ya da çöp durumu değiştiyse içerik aynıdır: sürümü al, ekranı yenileme.
+          // Bekleyen değişiklik bu sürümün üstüne yazılır, çakışma olmaz.
+          if (JSON.stringify(yeni.icerik) === p.json) {
+            if (!yaziliyor.current) p.rev = yeni.rev;
+            return;
+          }
+          if (bekleyen.current || yaziliyor.current) return;
           pano.current = { id: yeni.id, rev: yeni.rev, json: JSON.stringify(yeni.icerik) };
           setDeger(yeni.icerik);
           setTahtaAnahtari((n) => n + 1);
@@ -202,7 +209,7 @@ export function TahtaEkrani({ projeId, onKayit }: Ozellikler) {
         </div>
       )}
       <section className="tahta-kart" aria-label="Tahta">
-        <div className="tahta" data-proje={projeId}>
+        <div className="tahta" data-proje={projeId} data-pano={panoId}>
           {deger && <DrawnixTahta key={tahtaAnahtari} deger={deger} onDegis={degisti} onUyari={setUyari} />}
         </div>
       </section>

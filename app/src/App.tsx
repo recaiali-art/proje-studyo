@@ -3,7 +3,8 @@ import { kaliciDepolamaIste } from './cekirdek/vt';
 import { ayarOku, ayarYaz, listele, oku, topluEkle } from './cekirdek/komutlar';
 import { hataCevir } from './cekirdek/hatalar';
 import type { Proje } from './cekirdek/sema';
-import { TahtaEkrani, KAYIT_METNI, type Kayit } from './tahta/TahtaEkrani';
+import { KAYIT_METNI, type Kayit } from './tahta/TahtaEkrani';
+import { TahtaSayfasi } from './tahta/TahtaSayfasi';
 import { ProjelerEkrani } from './projeler/ProjelerEkrani';
 import { NotlarEkrani } from './notlar/NotlarEkrani';
 import { KararlarEkrani } from './kararlar/KararlarEkrani';
@@ -14,19 +15,22 @@ import { YedekEkrani } from './yedek/YedekEkrani';
 import { baslikBol } from './projeler/liste';
 import * as I from './ikonlar';
 
-// Kabuk ve gezinme. Adres: #/projeler (liste), #/yedek (yedek al / geri yükle), #/p/<projeId> (projenin tahtası),
+// Kabuk ve gezinme. Adres: #/projeler (liste), #/yedek (yedek al / geri yükle), #/p/<projeId> (projenin son açılan tahtası),
+// #/p/<projeId>/t/<panoId> (belirli tahta),
 // #/p/<projeId>/notlar (fikir ve notlar), #/p/<projeId>/kararlar, #/p/<projeId>/promptlar,
 // #/p/<projeId>/surumler, #/p/<projeId>/dosyalar.
 // Adres boşsa son açılan proje (yoksa ilk proje) açılır.
 // Görsel dil K-008 (D · Referanstan).
 
 type ProjeEkrani = 'tahta' | 'notlar' | 'kararlar' | 'promptlar' | 'surumler' | 'dosyalar';
-type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'yedek' } | { ekran: ProjeEkrani; projeId: string };
+type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'yedek' } | { ekran: ProjeEkrani; projeId: string; panoId?: string };
 
 function rotaOku(): Rota {
   const h = window.location.hash;
   if (h === '#/projeler') return { ekran: 'projeler' };
   if (h === '#/yedek') return { ekran: 'yedek' };
+  const t = /^#\/p\/([0-9a-f-]{36})\/t\/([0-9a-f-]{36})$/i.exec(h);
+  if (t) return { ekran: 'tahta', projeId: t[1], panoId: t[2] };
   const m = /^#\/p\/([0-9a-f-]{36})(?:\/(notlar|kararlar|promptlar|surumler|dosyalar))?$/i.exec(h);
   if (m) return { ekran: (m[2] as ProjeEkrani | undefined) ?? 'tahta', projeId: m[1] };
   return { ekran: 'baslangic' };
@@ -229,7 +233,7 @@ export function App() {
             <h1>
               {kalin} {ince && <span className="ince">{ince}</span>}
             </h1>
-            <span className="rozet sari">Pafta · F11</span>
+            <span className="rozet sari">Pafta · F4</span>
             <div className="durumlar">
               {tahtaAcik && (
                 <span className="rozet" role="status" data-kayit={kayit}>
@@ -259,7 +263,14 @@ export function App() {
 
           {rota.ekran === 'projeler' && <ProjelerEkrani onAc={projeAc} />}
           {rota.ekran === 'yedek' && <YedekEkrani />}
-          {tahtaAcik && proje && <TahtaEkrani key={proje.id} projeId={proje.id} onKayit={setKayit} />}
+          {tahtaAcik && proje && (
+            <TahtaSayfasi
+              key={proje.id}
+              projeId={proje.id}
+              panoId={'panoId' in rota ? (rota.panoId ?? null) : null}
+              onKayit={setKayit}
+            />
+          )}
           {projeAcik && proje && rota.ekran === 'notlar' && <NotlarEkrani key={proje.id} projeId={proje.id} />}
           {projeAcik && proje && rota.ekran === 'kararlar' && <KararlarEkrani key={proje.id} projeId={proje.id} />}
           {projeAcik && proje && rota.ekran === 'promptlar' && <PromptlarEkrani key={proje.id} projeId={proje.id} />}

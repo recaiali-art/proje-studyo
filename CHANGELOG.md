@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-04
 
+- F4 çoklu tahta: her projede birden çok tahta. Tahtanın üstünde sekmeler, "+" ile yeni tahta, "Tahtalar" penceresinde yeniden adlandır, çöpe at, geri al, kalıcı sil. Her tahtanın içeriği ve görünümü ayrı saklanır; proje açılınca son açılan tahta gelir. Adres `#/p/<proje>/t/<tahta>`. Açık tahtanın adı değişince kaydı çakışmaz. Yeni tarayıcı testi `scripts/tahtalar_test.py` CI'da.
+
 - Pages yayını otomatik: main'e birleştirmeden sonra "Uygulama" kontrolü başarıyla biterse aynı commit derlenip yayınlanır; kontrol başarısızsa yayın yapılmaz. Elle başlatma duruyor. CI'a lisans/SBOM güncellik denetimi (`sbom-uret.mjs --denetle`) eklendi.
 
 - F11 yedek: menüdeki "Yedek al" artık çalışıyor (`#/yedek`). Tüm projeler ya da seçili projeler, dosyalarıyla birlikte tek ZIP dosyasına yedeklenir (ek paket yok; manifest ve SHA-256 özetleri). Geri yüklemede dosya önce denetlenir (ZIP yolları, boyut sınırları, özetler, şema, ilişkiler) ve önizlenir; çakışan projede atla / kopya olarak ekle / üzerine yaz seçilir, üzerine yazmadan önce ön yedek iner. Yazma tek işlemdir; hata olursa mevcut veri değişmez. Bilinmeyen sürüm, bozuk dosya ve yol geçişi açık mesajla reddedilir. Son tam yedek tarihi gösterilir; "Kalıcı depolama izni yok" rozeti yedek ekranına götürür. Yeni tarayıcı testi `scripts/yedek_test.py` CI'da.
