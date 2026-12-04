@@ -10,21 +10,23 @@ import { KararlarEkrani } from './kararlar/KararlarEkrani';
 import { PromptlarEkrani } from './promptlar/PromptlarEkrani';
 import { SurumlerEkrani } from './surumler/SurumlerEkrani';
 import { DosyalarEkrani } from './dosyalar/DosyalarEkrani';
+import { YedekEkrani } from './yedek/YedekEkrani';
 import { baslikBol } from './projeler/liste';
 import * as I from './ikonlar';
 
-// Kabuk ve gezinme. Adres: #/projeler (liste), #/p/<projeId> (projenin tahtası),
+// Kabuk ve gezinme. Adres: #/projeler (liste), #/yedek (yedek al / geri yükle), #/p/<projeId> (projenin tahtası),
 // #/p/<projeId>/notlar (fikir ve notlar), #/p/<projeId>/kararlar, #/p/<projeId>/promptlar,
 // #/p/<projeId>/surumler, #/p/<projeId>/dosyalar.
 // Adres boşsa son açılan proje (yoksa ilk proje) açılır.
 // Görsel dil K-008 (D · Referanstan).
 
 type ProjeEkrani = 'tahta' | 'notlar' | 'kararlar' | 'promptlar' | 'surumler' | 'dosyalar';
-type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: ProjeEkrani; projeId: string };
+type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'yedek' } | { ekran: ProjeEkrani; projeId: string };
 
 function rotaOku(): Rota {
   const h = window.location.hash;
   if (h === '#/projeler') return { ekran: 'projeler' };
+  if (h === '#/yedek') return { ekran: 'yedek' };
   const m = /^#\/p\/([0-9a-f-]{36})(?:\/(notlar|kararlar|promptlar|surumler|dosyalar))?$/i.exec(h);
   if (m) return { ekran: (m[2] as ProjeEkrani | undefined) ?? 'tahta', projeId: m[1] };
   return { ekran: 'baslangic' };
@@ -194,7 +196,8 @@ export function App() {
 
   const projeAcik = projeId !== null && proje?.id === projeId;
   const tahtaAcik = projeAcik && rota.ekran === 'tahta';
-  const [kalin, ince] = projeAcik && proje ? baslikBol(proje.ad) : ['Proje', 'Listesi'];
+  const [kalin, ince] =
+    rota.ekran === 'yedek' ? ['Yedek', 've geri yükleme'] : projeAcik && proje ? baslikBol(proje.ad) : ['Proje', 'Listesi'];
 
   return (
     <div className="dis">
@@ -206,10 +209,14 @@ export function App() {
           {menu.map((oge) => (
             <MenuDugmesi key={oge.ad} oge={oge} />
           ))}
-          <button className="menu-ogesi alt" type="button" disabled title="Yedek al: F11 aşamasında gelecek">
+          <a
+            className={`menu-ogesi alt${rota.ekran === 'yedek' ? ' secili' : ''}`}
+            href="#/yedek"
+            aria-current={rota.ekran === 'yedek' ? 'page' : undefined}
+          >
             <I.Yedek />
             <span>Yedek al</span>
-          </button>
+          </a>
         </nav>
 
         <main className="calisma">
@@ -222,7 +229,7 @@ export function App() {
             <h1>
               {kalin} {ince && <span className="ince">{ince}</span>}
             </h1>
-            <span className="rozet sari">Pafta · F6</span>
+            <span className="rozet sari">Pafta · F11</span>
             <div className="durumlar">
               {tahtaAcik && (
                 <span className="rozet" role="status" data-kayit={kayit}>
@@ -234,7 +241,9 @@ export function App() {
                 {cevrimdisiHazir ? 'İnternetsiz açılışa hazır' : 'İnternetsiz açılış hazırlanıyor'}
               </span>
               {kalici === false && (
-                <span className="rozet uyari">Kalıcı depolama izni yok; düzenli yedek al</span>
+                <a className="rozet uyari" href="#/yedek">
+                  Kalıcı depolama izni yok; düzenli yedek al
+                </a>
               )}
             </div>
           </header>
@@ -249,6 +258,7 @@ export function App() {
           )}
 
           {rota.ekran === 'projeler' && <ProjelerEkrani onAc={projeAc} />}
+          {rota.ekran === 'yedek' && <YedekEkrani />}
           {tahtaAcik && proje && <TahtaEkrani key={proje.id} projeId={proje.id} onKayit={setKayit} />}
           {projeAcik && proje && rota.ekran === 'notlar' && <NotlarEkrani key={proje.id} projeId={proje.id} />}
           {projeAcik && proje && rota.ekran === 'kararlar' && <KararlarEkrani key={proje.id} projeId={proje.id} />}

@@ -763,3 +763,89 @@ button {
   background: var(--cizgi);
   color: var(--metin);
 }
+
+/* Yedek (F11) */
+.yedek-bolumler {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+@media (max-width: 720px) {
+  .yedek-bolumler {
+    grid-template-columns: 1fr;
+  }
+}
+.yedek-kart h2 {
+  margin: 0;
+}
+.yedek-kart > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.yedek-uyari {
+  padding: 10px 14px;
+  border-radius: var(--yaricap-kucuk);
+  background: var(--yumusak-sari);
+  color: var(--yumusak-sari-metin);
+}
+.yedek-secim,
+.yedek-projeler,
+.yedek-ozet {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.yedek-secim label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.yedek-secim input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--vurgu);
+}
+.yedek-plan {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cizgi);
+}
+.yedek-plan > p {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.yedek-projeler li {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--yaricap-kucuk);
+  background: var(--yuzey-calisma);
+}
+.yedek-projeler p {
+  margin: 0;
+  font-size: 13px;
+}
+.yedek-proje-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rozet.yesil {
+  background: var(--yumusak-yesil);
+  color: var(--yumusak-yesil-metin);
+}
+.yedek-ozet li {
+  font-size: 14px;
+}
+a.rozet {
+  text-decoration: none;
+}
