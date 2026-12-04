@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## Yayımlanmamış — 2026-12-04
+
+- F0 kabul edildi: kullanıcı Windows + Chrome'da Pages adresinden PWA'yı kurdu, internetsiz yeniden açılışta tahta verisi korundu (F0-T06 kullanıcı cihazında başarılı).
+
 ## Yayımlanmamış — 2026-12-03
 
 - F0 lisans/SBOM incelemesi: derlemeye giren 125 bileşen için CycloneDX SBOM (`docs/lisans/sbom.cdx.json`), özet CSV ve tüm lisans metinleri (`ucuncu-taraf-lisanslari.txt`, uygulamayla dağıtılır). Uyumsuz lisans yok; elkjs EPL-2.0 bildirimle kalır (K-015). Üretim betiği `scripts/sbom-uret.mjs` (`--denetle` ile güncellik kontrolü).
