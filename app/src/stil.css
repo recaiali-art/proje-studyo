@@ -557,6 +557,68 @@ button {
   flex-wrap: wrap;
 }
 
+/* Promptlar (F7) */
+.prompt-govde {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--yaricap-kucuk);
+  background: var(--yuzey-calisma);
+  box-shadow: inset 0 0 0 1px var(--cizgi);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow: auto;
+}
+.pencere-kutu textarea.kod {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 13px;
+}
+.etiketler li.degisken {
+  background: var(--yumusak-sari);
+  color: var(--yumusak-sari-metin);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+.uyari-seridi.bilgi {
+  background: var(--yumusak-yesil);
+  color: var(--yumusak-yesil-metin);
+}
+.surum-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.surum-listesi li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--cizgi);
+}
+.surum-listesi .proje-ust {
+  align-items: center;
+}
+.surum-listesi .proje-ust strong {
+  flex: 1;
+}
+.surum-listesi button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yuzey);
+  color: var(--metin);
+  box-shadow: var(--golge-kart);
+  cursor: pointer;
+}
+
 /* Telefon ve dar tablet: menü alta, yatay */
 @media (max-width: 720px) {
   .dis {

@@ -29,8 +29,10 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F5 fikir ve notlar** (2026-12-04, PR; kullanıcı bölümler arasında önce bunu seçti): projede Notlar bölümü, arama, filtre, çöp kutusu. 30 birim testi ve `scripts/notlar_test.py` (15 adım, masaüstü + tablet dikey) bulutta geçti.
 
-- **F9 karar kaydı** (2026-12-04, PR; kullanıcı seçimi): projede Kararlar bölümü, K-n numarası, durumlar, arama, çöp. 36 birim testi ve `scripts/kararlar_test.py` (13 adım) bulutta geçti.
+- **F9 karar kaydı** (2026-12-04, PR; kullanıcı seçimi): projede Kararlar bölümü, K-n numarası, durumlar, arama, çöp. 36 birim testi ve `scripts/kararlar_test.py` (13 adım) bulutta geçti. PR #20 birleşti.
+
+- **F7 promptlar** (2026-12-04, PR; kullanıcı seçimi): projede Promptlar bölümü, kopyala, değişkenler, değişmez sürüm zinciri (v1, v2…), geçmiş, arama, çöp. 43 birim testi ve `scripts/promptlar_test.py` (12 adım) bulutta geçti.
 
 ## Sıradaki iş
 
-F9 karar PR'ının birleşmesi. Sonraki iş kullanıcıya sorulur: promptlar (F7), sürümler/dosyalar (F8/F6) ya da Pages yayınını otomatiğe alma.
+F7 prompt PR'ının birleşmesi. Sonraki iş kullanıcıya sorulur: sürümler/dosyalar (F8/F6) ya da Pages yayınını otomatiğe alma.

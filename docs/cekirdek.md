@@ -48,6 +48,11 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - `kararlar` kaydına zorunlu `no` alanı eklendi (K-n). `kararEkle` numarayı aynı işlemde, projenin çöptekiler dahil en büyük numarasının bir fazlası olarak verir; numara sonradan değişmez. Kalıcı silinen en son kararın numarası yeniden kullanılabilir.
 - Arama harf katlaması (`kucult`): Türkçe küçük harf ve ı/i farkı yok sayılır; "İNCE" de "IndexedDB" de bulunur.
 
+## Promptlar (F7)
+
+- Prompt sürümleri değişmez: `guncelle` bir prompt kaydında yalnız `copte` alanını değiştirir. `promptEkle` v1'i, `promptSurumuEkle(onceki, alanlar)` aynı işlemde `surumNo + 1` ve `oncekiId` ile yeni sürümü yazar. Önceki sürümün `rev`'i değişmişse ya da ona bağlı daha yeni sürüm varsa çakışma verir; çöpteki prompt'a sürüm eklenmez.
+- Liste yalnız zincirlerin son sürümünü gösterir (`sonSurumler`); çöpe atma son sürüme yazılır. `promptZinciriniSil` yalnız çöpteki zinciri, tüm sürümleriyle tek işlemde siler.
+
 ## Taşıma (v1 → v2)
 
 F0/F1'deki tek tahta (`tahtalar` deposu, `f0-deneme`) "İlk proje" adlı projenin "Tahta" panosuna taşınır, eski depo silinir. Taşıma tek işlemdir: yarıda hata olursa eski veri olduğu gibi kalır. Biçimi bozuk kayıt `karantina`'ya gider.
