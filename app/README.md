@@ -5,7 +5,7 @@ Pafta'nın (eski adıyla Proje Stüdyosu) ilk çalışan kabuğu: tek tahta, Ind
 ## Yapı
 
 - `src/tahta/DrawnixTahta.tsx`: Drawnix adapter'ı ([K-004](../docs/kararlar.md)). Uygulama Drawnix'e yalnız buradan dokunur. Araç çubuklarının görünümü ve dar ekran düzeni yanındaki `drawnix-tema.css` dosyasında.
-- `src/depo.ts`: ek paketsiz IndexedDB katmanı ve kalıcı depolama isteği ([K-005](../docs/kararlar.md)).
+- `src/cekirdek/`: ek paketsiz IndexedDB çekirdeği: kayıt türleri ve doğrulama, rev ile çakışma koruması, işlem geçmişi, v1→v2 taşıma, kalıcı depolama isteği ([K-005](../docs/kararlar.md), [çekirdek](../docs/cekirdek.md)). Testleri `test/` altında (`npm test`).
 - `vite.config.ts`: Drawnix kaynağını `../vendor/drawnix` içinden derler; derleme sonunda tüm dosyaları önbelleğe alan `sw.js` üretir ([K-006](../docs/kararlar.md)).
 - Analitik, uzak font veya CDN yok ([K-007](../docs/kararlar.md)).
 - `public/ucuncu-taraf-lisanslari.txt`: dağıtılan üçüncü taraf lisansları; elle düzenlenmez, `node scripts/sbom-uret.mjs` ile üretilir ([lisans incelemesi](../docs/lisans/README.md)).
@@ -26,6 +26,7 @@ node scripts/drawnix-hazirla.mjs   # depo kökünde; sabit Drawnix commit'i + ya
 cd app
 npm ci --ignore-scripts
 npm run dev                        # geliştirme: http://127.0.0.1:5173
+npm test                           # çekirdek birim testleri (F2)
 npm run build                      # dist/ üretir
 npm run preview                    # derlenmiş sürüm: http://127.0.0.1:4310
 python -I ../scripts/cevrimdisi_test.py dist cevrimdisi-sonuc
@@ -37,6 +38,6 @@ Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir.
 
 - Drawnix araç çubukları belirteçlere bağlı ve dar ekranda iki satıra iner (`src/tahta/drawnix-tema.css`); yalnız otomatik ekran görüntüsüyle denendi, gerçek tablette doğrulanmadı.
 - Menüde yalnız Tahta etkin; diğerleri ilgili aşamaya kadar devre dışı.
-- Tek tahta (`f0-deneme`). Projeler, kararlar ve devir özeti F2 ve sonrasında.
+- Ekranda şimdilik ilk projenin ilk tahtası açılır. Çekirdek tüm bölümlerin kayıtlarını tutabilir; proje listesi F3'te, bölüm ekranları F5–F9'da gelir.
 - Paket büyük (yaklaşık 4,5 MB, çoğu Mermaid); bölme ve performans bütçesi F1+ işi.
 - Tarayıcı kalıcı depolama izni vermezse arayüz uyarır; dışa yedek F11'de.

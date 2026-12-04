@@ -53,8 +53,8 @@ TAHTA_OKU = """() => new Promise((coz, reddet) => {
   i.onerror = () => reddet(i.error);
   i.onsuccess = () => {
     const db = i.result;
-    const g = db.transaction('tahtalar').objectStore('tahtalar').get('f0-deneme');
-    g.onsuccess = () => { db.close(); coz(g.result ? g.result.children.length : -1); };
+    const g = db.transaction('panolar').objectStore('panolar').getAll();
+    g.onsuccess = () => { db.close(); coz(g.result.length ? g.result[0].icerik.children.length : -1); };
     g.onerror = () => reddet(g.error);
   };
 })"""

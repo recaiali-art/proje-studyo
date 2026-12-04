@@ -1,0 +1,273 @@
+// Çekirdek veri şeması (F2). Tüm defter kayıtları burada tanımlanır;
+// bölümlerin ekranları (F3, F5–F9) bu türleri kullanır.
+// Kaynak öneri: docs/baslangic/07_Teknik_Mimari.md "Veri modeli".
+
+/** Tüm kayıtlarda ortak alanlar. Tarihler UTC ISO, rev 1'den başlar. */
+export type Ortak = {
+  id: string;
+  olusturma: string;
+  guncelleme: string;
+  rev: number;
+};
+
+export type ProjeDurumu = 'aktif' | 'beklemede' | 'tamam' | 'arsiv';
+
+export type Proje = Ortak & {
+  ad: string;
+  aciklama: string;
+  durum: ProjeDurumu;
+  etiketler: string[];
+};
+
+/** Görsel tahta. icerik Drawnix'in kendi verisidir; çekirdek içine bakmaz. */
+export type Pano = Ortak & {
+  projeId: string;
+  ad: string;
+  motor: 'drawnix';
+  icerik: { children: unknown[]; viewport?: unknown; theme?: unknown };
+};
+
+export type NotTuru = 'fikir' | 'not';
+export type Not = Ortak & {
+  projeId: string;
+  tur: NotTuru;
+  baslik: string;
+  govde: string;
+  etiketler: string[];
+};
+
+export type KararDurumu = 'onerildi' | 'kabul' | 'red' | 'yerine-gecti';
+export type Karar = Ortak & {
+  projeId: string;
+  baslik: string;
+  baglam: string;
+  karar: string;
+  etkiler: string;
+  durum: KararDurumu;
+};
+
+export type SurumDurumu = 'plan' | 'gelistirme' | 'yayinda' | 'geri-cekildi';
+export type Surum = Ortak & {
+  projeId: string;
+  surum: string;
+  durum: SurumDurumu;
+  ozet: string;
+  /** Yerel referans: commit/etiket metni. Ağ isteği yapılmaz (K-007). */
+  commit: string;
+};
+
+/** Prompt geçmişi değiştirilmez: düzenleme yeni kayıt açar, oncekiId eskisine bağlanır. */
+export type Prompt = Ortak & {
+  projeId: string;
+  baslik: string;
+  govde: string;
+  notlar: string;
+  surumNo: number;
+  oncekiId: string | null;
+};
+
+/** Dosyanın künyesi; baytlar 'bloblar' deposunda ayrı durur. */
+export type Dosya = Ortak & {
+  projeId: string;
+  ad: string;
+  mime: string;
+  boyut: number;
+  sha256: string;
+};
+
+export type Olay = {
+  id: string;
+  zaman: string;
+  projeId: string | null;
+  komut: 'ekle' | 'guncelle' | 'arsivle' | 'gec';
+  kayitTuru: KayitTuru;
+  kayitId: string;
+  ozet: string;
+};
+
+export type Kayitlar = {
+  projeler: Proje;
+  panolar: Pano;
+  notlar: Not;
+  kararlar: Karar;
+  surumler: Surum;
+  promptlar: Prompt;
+  dosyalar: Dosya;
+};
+export type KayitTuru = keyof Kayitlar;
+
+export const KAYIT_TURLERI: KayitTuru[] = [
+  'projeler',
+  'panolar',
+  'notlar',
+  'kararlar',
+  'surumler',
+  'promptlar',
+  'dosyalar',
+];
+
+/** Kullanıcıya gösterilen tekil ad (hata ve geçmiş metinleri için). */
+export const TUR_ADI: Record<KayitTuru, string> = {
+  projeler: 'Proje',
+  panolar: 'Tahta',
+  notlar: 'Not',
+  kararlar: 'Karar',
+  surumler: 'Sürüm',
+  promptlar: 'Prompt',
+  dosyalar: 'Dosya',
+};
+
+// ---- Doğrulama ----------------------------------------------------------
+// Ek paket kullanılmaz; her tür için alan kuralları elle yazılır.
+// Dönen dizi boşsa kayıt geçerlidir; değilse Türkçe hata satırlarıdır.
+
+type Kural = (deger: unknown) => string | null;
+
+const metin =
+  (enCok: number, zorunlu = false): Kural =>
+  (d) => {
+    if (typeof d !== 'string') return 'metin olmalı';
+    if (zorunlu && d.trim() === '') return 'boş olamaz';
+    if (d.length > enCok) return `en çok ${enCok.toLocaleString('tr-TR')} karakter olabilir`;
+    return null;
+  };
+
+const secenek =
+  (izinli: readonly string[]): Kural =>
+  (d) =>
+    typeof d === 'string' && izinli.includes(d) ? null : `şunlardan biri olmalı: ${izinli.join(', ')}`;
+
+const etiketler: Kural = (d) => {
+  if (!Array.isArray(d)) return 'liste olmalı';
+  if (d.length > 50) return 'en çok 50 etiket olabilir';
+  return d.every((e) => typeof e === 'string' && e.trim() !== '' && e.length <= 40)
+    ? null
+    : 'her etiket 1–40 karakterlik metin olmalı';
+};
+
+const tamSayi =
+  (enAz: number): Kural =>
+  (d) =>
+    Number.isInteger(d) && (d as number) >= enAz ? null : `${enAz} veya daha büyük tam sayı olmalı`;
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const kimlik: Kural = (d) => (typeof d === 'string' && UUID.test(d) ? null : 'geçerli bir kimlik (UUID) olmalı');
+const kimlikYaDaBos: Kural = (d) => (d === null ? null : kimlik(d));
+
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
+const tarih: Kural = (d) =>
+  typeof d === 'string' && ISO.test(d) && !Number.isNaN(Date.parse(d)) ? null : 'UTC ISO tarih olmalı';
+
+const panoIcerigi: Kural = (d) => {
+  if (typeof d !== 'object' || d === null) return 'nesne olmalı';
+  return Array.isArray((d as { children?: unknown }).children) ? null : 'children listesi olmalı';
+};
+
+const sha256: Kural = (d) => (typeof d === 'string' && /^[0-9a-f]{64}$/.test(d) ? null : '64 haneli SHA-256 olmalı');
+
+const ORTAK: Record<string, Kural> = {
+  id: kimlik,
+  olusturma: tarih,
+  guncelleme: tarih,
+  rev: tamSayi(1),
+};
+const PROJEYE_BAGLI: Record<string, Kural> = { ...ORTAK, projeId: kimlik };
+
+const KURALLAR: Record<KayitTuru, Record<string, Kural>> = {
+  projeler: {
+    ...ORTAK,
+    ad: metin(120, true),
+    aciklama: metin(2000),
+    durum: secenek(['aktif', 'beklemede', 'tamam', 'arsiv']),
+    etiketler,
+  },
+  panolar: {
+    ...PROJEYE_BAGLI,
+    ad: metin(120, true),
+    motor: secenek(['drawnix']),
+    icerik: panoIcerigi,
+  },
+  notlar: {
+    ...PROJEYE_BAGLI,
+    tur: secenek(['fikir', 'not']),
+    baslik: metin(200, true),
+    govde: metin(200_000),
+    etiketler,
+  },
+  kararlar: {
+    ...PROJEYE_BAGLI,
+    baslik: metin(200, true),
+    baglam: metin(20_000),
+    karar: metin(20_000),
+    etkiler: metin(20_000),
+    durum: secenek(['onerildi', 'kabul', 'red', 'yerine-gecti']),
+  },
+  surumler: {
+    ...PROJEYE_BAGLI,
+    surum: metin(40, true),
+    durum: secenek(['plan', 'gelistirme', 'yayinda', 'geri-cekildi']),
+    ozet: metin(20_000),
+    commit: metin(200),
+  },
+  promptlar: {
+    ...PROJEYE_BAGLI,
+    baslik: metin(200, true),
+    govde: metin(200_000),
+    notlar: metin(20_000),
+    surumNo: tamSayi(1),
+    oncekiId: kimlikYaDaBos,
+  },
+  dosyalar: {
+    ...PROJEYE_BAGLI,
+    ad: metin(255, true),
+    mime: metin(200),
+    boyut: tamSayi(0),
+    sha256,
+  },
+};
+
+/** Alan adlarının ekranda görünen karşılığı. */
+const ALAN_ADI: Record<string, string> = {
+  id: 'Kimlik',
+  olusturma: 'Oluşturma',
+  guncelleme: 'Güncelleme',
+  rev: 'Sürüm sayacı',
+  projeId: 'Proje',
+  ad: 'Ad',
+  aciklama: 'Açıklama',
+  durum: 'Durum',
+  etiketler: 'Etiketler',
+  motor: 'Tahta motoru',
+  icerik: 'Tahta içeriği',
+  tur: 'Tür',
+  baslik: 'Başlık',
+  govde: 'Metin',
+  baglam: 'Bağlam',
+  karar: 'Karar',
+  etkiler: 'Etkiler',
+  surum: 'Sürüm',
+  ozet: 'Özet',
+  commit: 'Commit',
+  notlar: 'Notlar',
+  surumNo: 'Sürüm no',
+  oncekiId: 'Önceki sürüm',
+  mime: 'Dosya türü',
+  boyut: 'Boyut',
+  sha256: 'Özet (SHA-256)',
+};
+
+export function dogrula(tur: KayitTuru, kayit: unknown): string[] {
+  if (typeof kayit !== 'object' || kayit === null || Array.isArray(kayit)) {
+    return [`${TUR_ADI[tur]} kaydı bir nesne olmalı`];
+  }
+  const kurallar = KURALLAR[tur];
+  const hatalar: string[] = [];
+  for (const [alan, kural] of Object.entries(kurallar)) {
+    const hata = kural((kayit as Record<string, unknown>)[alan]);
+    if (hata) hatalar.push(`${ALAN_ADI[alan] ?? alan}: ${hata}`);
+  }
+  for (const alan of Object.keys(kayit)) {
+    if (!(alan in kurallar)) hatalar.push(`Bilinmeyen alan: ${alan}`);
+  }
+  return hatalar;
+}

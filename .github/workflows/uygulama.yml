@@ -41,6 +41,10 @@ jobs:
           npm run typecheck
           npm run build
 
+      - name: Çekirdek birim testleri (F2-T01–T06)
+        working-directory: app
+        run: npm test
+
       - name: Paket bütçesi (K-011, dist ≤ 6 MB)
         run: node scripts/paket-butcesi.mjs app/dist
 
