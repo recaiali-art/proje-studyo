@@ -260,7 +260,8 @@ button {
 }
 .filtre,
 .proje-eylemler button,
-.kutu-eylemler button {
+.kutu-eylemler button,
+.depo-satiri button {
   min-height: 44px;
   padding: 0 16px;
   border: 0;
@@ -666,4 +667,59 @@ button {
     padding: 0 10px;
     font-size: 12px;
   }
+}
+
+/* Sürümler (F8) */
+.depo-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.depo-satiri a {
+  color: var(--metin);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.depo-satiri .soluk {
+  color: var(--metin-ikincil);
+}
+.depo-satiri .rozet {
+  margin-left: auto;
+}
+.surum-ozet {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.surum-ref {
+  margin: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.surum-ref code {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 13px;
+}
+.surum-ref a {
+  color: var(--metin);
+}
+.rozet.surum-plan {
+  background: var(--cizgi);
+  color: var(--metin);
+}
+.rozet.surum-gelistirme {
+  background: var(--yumusak-mavi);
+  color: var(--yumusak-mavi-metin);
+}
+.rozet.surum-yayinda {
+  background: var(--yumusak-yesil);
+  color: var(--yumusak-yesil-metin);
+}
+.rozet.surum-geri-cekildi {
+  background: var(--yumusak-pembe);
+  color: var(--vurgu-metin);
 }

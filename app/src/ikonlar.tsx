@@ -56,6 +56,12 @@ export const Promptlar = () => (
     <path d="M8 9h8M8 12h5" />
   </Ikon>
 );
+export const Surumler = () => (
+  <Ikon>
+    <path d="M3 12h4M17 12h4" />
+    <circle cx="12" cy="12" r="4" />
+  </Ikon>
+);
 export const Ayarlar = () => (
   <Ikon>
     <circle cx="12" cy="12" r="3" />

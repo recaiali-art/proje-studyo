@@ -23,6 +23,8 @@ export type Proje = Ortak & {
   aciklama: string;
   durum: ProjeDurumu;
   etiketler: string[];
+  /** Kod deposunun adresi (yalnız https). Uygulama bu adrese kendiliğinden gitmez (K-007). */
+  repo?: string;
 };
 
 /** Görsel tahta. icerik Drawnix'in kendi verisidir; çekirdek içine bakmaz. */
@@ -165,6 +167,22 @@ const panoIcerigi: Kural = (d) => {
   return Array.isArray((d as { children?: unknown }).children) ? null : 'children listesi olmalı';
 };
 
+/** Boş ya da kullanıcı adı/parola içermeyen https adresi. */
+const depoAdresi: Kural = (d) => {
+  if (d === undefined || d === '') return null;
+  if (typeof d !== 'string') return 'metin olmalı';
+  if (d.length > 300) return 'en çok 300 karakter olabilir';
+  let u: URL;
+  try {
+    u = new URL(d);
+  } catch {
+    return 'geçerli bir adres olmalı (https://…)';
+  }
+  if (u.protocol !== 'https:') return 'yalnız https:// ile başlayan adres kabul edilir';
+  if (u.username || u.password) return 'adreste kullanıcı adı veya parola olamaz';
+  return null;
+};
+
 const sha256: Kural = (d) => (typeof d === 'string' && /^[0-9a-f]{64}$/.test(d) ? null : '64 haneli SHA-256 olmalı');
 
 const ORTAK: Record<string, Kural> = {
@@ -183,6 +201,7 @@ const KURALLAR: Record<KayitTuru, Record<string, Kural>> = {
     aciklama: metin(2000),
     durum: secenek(['aktif', 'beklemede', 'tamam', 'arsiv']),
     etiketler,
+    repo: depoAdresi,
   },
   panolar: {
     ...PROJEYE_BAGLI,
@@ -251,6 +270,7 @@ const ALAN_ADI: Record<string, string> = {
   etkiler: 'Etkiler',
   surum: 'Sürüm',
   ozet: 'Özet',
+  repo: 'Depo adresi',
   commit: 'Commit',
   notlar: 'Notlar',
   surumNo: 'Sürüm no',

@@ -53,6 +53,12 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - Prompt sürümleri değişmez: `guncelle` bir prompt kaydında yalnız `copte` alanını değiştirir. `promptEkle` v1'i, `promptSurumuEkle(onceki, alanlar)` aynı işlemde `surumNo + 1` ve `oncekiId` ile yeni sürümü yazar. Önceki sürümün `rev`'i değişmişse ya da ona bağlı daha yeni sürüm varsa çakışma verir; çöpteki prompt'a sürüm eklenmez.
 - Liste yalnız zincirlerin son sürümünü gösterir (`sonSurumler`); çöpe atma son sürüme yazılır. `promptZinciriniSil` yalnız çöpteki zinciri, tüm sürümleriyle tek işlemde siler.
 
+## Sürümler (F8)
+
+- `projeler` kaydına isteğe bağlı `repo` alanı eklendi: boş ya da `https://` adresi; kullanıcı adı/parola içeren adres reddedilir. Şema sürümü değişmedi.
+- Sürüm kaydı genel `ekle`/`guncelle` ile yazılır. Aynı projede aynı sürümün (baştaki "v" yok sayılarak, çöptekiler dahil) ikinci kez eklenmesini ekran engeller; commit/etiket boşluk içeremez.
+- Commit/etiket yalnız metin olarak saklanır; GitHub bağlantısı ekranda üretilir, ağ isteği yapılmaz (K-007).
+
 ## Taşıma (v1 → v2)
 
 F0/F1'deki tek tahta (`tahtalar` deposu, `f0-deneme`) "İlk proje" adlı projenin "Tahta" panosuna taşınır, eski depo silinir. Taşıma tek işlemdir: yarıda hata olursa eski veri olduğu gibi kalır. Biçimi bozuk kayıt `karantina`'ya gider.
