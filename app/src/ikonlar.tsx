@@ -38,6 +38,12 @@ export const Tahta = () => (
     <path d="M7 14l3-4 3 3 4-5" />
   </Ikon>
 );
+export const Notlar = () => (
+  <Ikon>
+    <path d="M9 18h6M10 21h4" />
+    <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z" />
+  </Ikon>
+);
 export const Kararlar = () => (
   <Ikon>
     <path d="M9 11l2 2 4-4" />

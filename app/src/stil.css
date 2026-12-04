@@ -271,7 +271,8 @@ button {
   font-size: 14px;
   cursor: pointer;
 }
-.filtre[aria-pressed='true'] {
+.filtre[aria-pressed='true'],
+.filtre[aria-checked='true'] {
   background: var(--secili);
   font-weight: 500;
   box-shadow: 0 8px 16px var(--secili-golge);
@@ -465,6 +466,37 @@ button {
   color: var(--metin-ikincil);
 }
 
+/* Fikir ve notlar (F5) */
+.not-govde {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rozet.tur-fikir {
+  background: var(--yumusak-sari);
+  color: var(--yumusak-sari-metin);
+}
+.rozet.tur-not {
+  background: var(--yumusak-yesil);
+  color: var(--yumusak-yesil-metin);
+}
+.filtre .sayi {
+  font-weight: 300;
+}
+.pencere-kutu.genis {
+  width: min(680px, calc(100vw - 32px));
+}
+.pencere-kutu textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
 /* Telefon ve dar tablet: menü alta, yatay */
 @media (max-width: 720px) {
   .dis {
@@ -491,6 +523,10 @@ button {
   }
   .menu-ogesi.alt {
     margin-top: 0;
+  }
+  /* Dar ekranda henüz gelmemiş bölümler yer kaplamasın. */
+  .menu-ogesi:disabled {
+    display: none;
   }
   .calisma {
     padding: 14px;

@@ -10,6 +10,12 @@ export type Ortak = {
   rev: number;
 };
 
+/** Projeye bağlı kayıtların ortak alanları. copte: çöp kutusunda (silme önce çöpe). */
+export type Bagli = Ortak & {
+  projeId: string;
+  copte?: boolean;
+};
+
 export type ProjeDurumu = 'aktif' | 'beklemede' | 'tamam' | 'arsiv';
 
 export type Proje = Ortak & {
@@ -20,16 +26,14 @@ export type Proje = Ortak & {
 };
 
 /** Görsel tahta. icerik Drawnix'in kendi verisidir; çekirdek içine bakmaz. */
-export type Pano = Ortak & {
-  projeId: string;
+export type Pano = Bagli & {
   ad: string;
   motor: 'drawnix';
   icerik: { children: unknown[]; viewport?: unknown; theme?: unknown };
 };
 
 export type NotTuru = 'fikir' | 'not';
-export type Not = Ortak & {
-  projeId: string;
+export type Not = Bagli & {
   tur: NotTuru;
   baslik: string;
   govde: string;
@@ -37,8 +41,7 @@ export type Not = Ortak & {
 };
 
 export type KararDurumu = 'onerildi' | 'kabul' | 'red' | 'yerine-gecti';
-export type Karar = Ortak & {
-  projeId: string;
+export type Karar = Bagli & {
   baslik: string;
   baglam: string;
   karar: string;
@@ -47,8 +50,7 @@ export type Karar = Ortak & {
 };
 
 export type SurumDurumu = 'plan' | 'gelistirme' | 'yayinda' | 'geri-cekildi';
-export type Surum = Ortak & {
-  projeId: string;
+export type Surum = Bagli & {
   surum: string;
   durum: SurumDurumu;
   ozet: string;
@@ -57,8 +59,7 @@ export type Surum = Ortak & {
 };
 
 /** Prompt geçmişi değiştirilmez: düzenleme yeni kayıt açar, oncekiId eskisine bağlanır. */
-export type Prompt = Ortak & {
-  projeId: string;
+export type Prompt = Bagli & {
   baslik: string;
   govde: string;
   notlar: string;
@@ -67,8 +68,7 @@ export type Prompt = Ortak & {
 };
 
 /** Dosyanın künyesi; baytlar 'bloblar' deposunda ayrı durur. */
-export type Dosya = Ortak & {
-  projeId: string;
+export type Dosya = Bagli & {
   ad: string;
   mime: string;
   boyut: number;
@@ -79,7 +79,7 @@ export type Olay = {
   id: string;
   zaman: string;
   projeId: string | null;
-  komut: 'ekle' | 'guncelle' | 'arsivle' | 'gec';
+  komut: 'ekle' | 'guncelle' | 'sil' | 'gec';
   kayitTuru: KayitTuru;
   kayitId: string;
   ozet: string;
@@ -171,7 +171,8 @@ const ORTAK: Record<string, Kural> = {
   guncelleme: tarih,
   rev: tamSayi(1),
 };
-const PROJEYE_BAGLI: Record<string, Kural> = { ...ORTAK, projeId: kimlik };
+const istegeBagliMantik: Kural = (d) => (d === undefined || typeof d === 'boolean' ? null : 'evet/hayır olmalı');
+const PROJEYE_BAGLI: Record<string, Kural> = { ...ORTAK, projeId: kimlik, copte: istegeBagliMantik };
 
 const KURALLAR: Record<KayitTuru, Record<string, Kural>> = {
   projeler: {
@@ -254,6 +255,7 @@ const ALAN_ADI: Record<string, string> = {
   mime: 'Dosya türü',
   boyut: 'Boyut',
   sha256: 'Özet (SHA-256)',
+  copte: 'Çöp kutusunda',
 };
 
 export function dogrula(tur: KayitTuru, kayit: unknown): string[] {
