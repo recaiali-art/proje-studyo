@@ -35,6 +35,9 @@ jobs:
         working-directory: app
         run: npm ci --ignore-scripts --no-audit --no-fund
 
+      - name: Lisans/SBOM güncel mi (K-015)
+        run: node scripts/sbom-uret.mjs --denetle
+
       - name: Tür kontrolü ve derleme
         working-directory: app
         run: |

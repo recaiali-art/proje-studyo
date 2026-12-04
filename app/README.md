@@ -20,7 +20,7 @@ Pafta'nın (eski adıyla Proje Stüdyosu) ilk çalışan kabuğu: tek tahta, Ind
 
 ## Açmanın kolay yolları
 
-- **Bağlantıdan:** GitHub Pages'te yayımlanan sürüm (https://recaiali-art.github.io/proje-studyo/). Bir kez açıldıktan sonra internetsiz de açılır; Chrome/Edge'de adres çubuğundaki "Yükle" ile bilgisayara, tablette ⋮ → "Uygulamayı yükle" ile ana ekrana kurulur. Yayın elle başlatılır: GitHub'da **Actions → Yayın (GitHub Pages) → Run workflow**.
+- **Bağlantıdan:** GitHub Pages'te yayımlanan sürüm (https://recaiali-art.github.io/proje-studyo/). Bir kez açıldıktan sonra internetsiz de açılır; Chrome/Edge'de adres çubuğundaki "Yükle" ile bilgisayara, tablette ⋮ → "Uygulamayı yükle" ile ana ekrana kurulur. Yayın kendiliğinden yapılır: main'e birleştirilen her değişiklik, "Uygulama" kontrolü geçince birkaç dakika içinde yayına çıkar. Gerekirse elle de başlatılır: **Actions → Yayın (GitHub Pages) → Run workflow**. Yeni sürüm, uygulama internet varken bir kez açılıp kapatılınca gelir.
 - **Çift tıkla (Windows):** depo kökündeki `proje-studyo-baslat.bat` Drawnix'i hazırlar, uygulamayı derler ve http://127.0.0.1:4310 adresinde açar. Node.js LTS ve Git gerekir.
 
 Veriler her adreste ayrı tutulur: bağlantıdaki sürümde çizdiğin şey, yerelde (127.0.0.1) açtığın sürümde görünmez. Dışa yedek gelene kadar (F11) tek adres kullanmak en güvenlisi.
