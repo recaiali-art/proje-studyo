@@ -12,6 +12,7 @@ Güncel bilgi tarihsel paketten önce okunur. Öneri, onay ve test sonucu ayrı 
 | [Lisans ve SBOM](lisans/README.md) | Dağıtılan bileşenler, lisans yükümlülükleri, CycloneDX SBOM |
 | [F0 kanıt kaydı](kanit/f0-baseline.json) | Ortam, test, tarayıcı ve güvenlik sonuçları |
 | [F0 doğrulama](f0-dogrulama.md) | Güncel test/inceleme sonuçları |
+| [F4 doğrulama](f4-dogrulama.md) | Görsel tahta kabul testleri ve elle deneme adımları |
 | [Görsel stil](tasarim/stil.md) | K-008 belirteçleri, ilkeler, erişilebilirlik |
 | [Uygulama kabuğu](../app/README.md) | Çalıştırma, yapı, bilinen sınırlar |
 | [Çekirdek veri katmanı](cekirdek.md) | F2: depolar, kurallar, v1→v2 taşıma |

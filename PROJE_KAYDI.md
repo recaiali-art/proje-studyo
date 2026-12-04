@@ -41,8 +41,10 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F4 çoklu tahta** (2026-12-04, PR #26 birleşti; kullanıcı seçimi): proje başına birden çok tahta, sekmeler, yeniden adlandırma, çöp, son açılan tahta. 85 birim testi ve `scripts/tahtalar_test.py` bulutta geçti. F4'ün çizim araçları, nota bağlama ve dışa aktarma testleri (F4-T01–T04, T06–T12) ayrı iş.
 
-- **Ayarlar ekranı** (2026-12-04, PR; kullanıcı seçimi): yedek hatırlatması (varsayılan 7 gün, üst çubuk rozeti), açılış tercihi, kalıcı depolama/kullanım/kayıt sayıları, hakkında. 92 birim testi ve `scripts/ayarlar_test.py` bulutta geçti. Koyu tema yok ([stil](docs/tasarim/stil.md): ayrı karar).
+- **Ayarlar ekranı** (2026-12-04, PR #27 birleşti; kullanıcı seçimi): yedek hatırlatması (varsayılan 7 gün, üst çubuk rozeti), açılış tercihi, kalıcı depolama/kullanım/kayıt sayıları, hakkında. 92 birim testi ve `scripts/ayarlar_test.py` bulutta geçti. Koyu tema yok ([stil](docs/tasarim/stil.md): ayrı karar).
+
+- **F4 tahta kabul testleri** (2026-12-04, PR; kullanıcı seçimi): F4-T01–T04, T07, T09–T12 bulutta otomatik geçti ([F4 doğrulama](docs/f4-dogrulama.md)); uygulama kodu değişmedi. T06 nota bağlama ayrı iş, T08 Mermaid kapsam dışı (yama 0001), JPG/SVG K-012 ile kapsam dışı. F4 kabulü için Ali'nin tablette ve Windows'ta elle denemesi gerekir.
 
 ## Sıradaki iş
 
-Ayarlar PR'ının birleşmesi; Ali'nin Windows'ta yedek alıp geri yükleyerek denemesi (F11). Sonraki iş kullanıcıya sorulur.
+F4 kabul testleri PR'ının birleşmesi; Ali'nin Windows'ta yedek alıp geri yükleyerek denemesi (F11) ve F4 elle denemesi. Sonraki iş kullanıcıya sorulur.
