@@ -37,10 +37,12 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F6 dosyalar** (2026-12-04, PR; kullanıcı seçimi): projede Dosyalar bölümü, ekle/indir/önizle, 25 MiB sınırı, SHA-256 ile tekil içerik, etkiyi gösteren kalıcı silme. 65 birim testi ve `scripts/dosyalar_test.py` (F6-T01–T05) bulutta geçti. PR #23 birleşti.
 
-- **F11 yedek** (2026-12-04, PR; kullanıcı seçimi): tam ya da seçili proje yedeği (ZIP, manifest, SHA-256), denetimli ve önizlemeli geri yükleme (atla / kopya / üzerine yaz + ön yedek), tek işlem. 82 birim testi (F11-T01–T08) ve `scripts/yedek_test.py` bulutta geçti. Ali'nin Windows'ta indirilen yedeği temiz profilde açarak denemesi gerekir.
+- **F11 yedek** (2026-12-04, PR #24 birleşti; kullanıcı seçimi): tam ya da seçili proje yedeği (ZIP, manifest, SHA-256), denetimli ve önizlemeli geri yükleme (atla / kopya / üzerine yaz + ön yedek), tek işlem. 82 birim testi (F11-T01–T08) ve `scripts/yedek_test.py` bulutta geçti. Ali'nin Windows'ta indirilen yedeği temiz profilde açarak denemesi gerekir.
 
-- **F4 çoklu tahta** (2026-12-04, PR; kullanıcı seçimi): proje başına birden çok tahta, sekmeler, yeniden adlandırma, çöp, son açılan tahta. 85 birim testi ve `scripts/tahtalar_test.py` bulutta geçti. F4'ün çizim araçları, nota bağlama ve dışa aktarma testleri (F4-T01–T04, T06–T12) ayrı iş.
+- **F4 çoklu tahta** (2026-12-04, PR #26 birleşti; kullanıcı seçimi): proje başına birden çok tahta, sekmeler, yeniden adlandırma, çöp, son açılan tahta. 85 birim testi ve `scripts/tahtalar_test.py` bulutta geçti. F4'ün çizim araçları, nota bağlama ve dışa aktarma testleri (F4-T01–T04, T06–T12) ayrı iş.
+
+- **Ayarlar ekranı** (2026-12-04, PR; kullanıcı seçimi): yedek hatırlatması (varsayılan 7 gün, üst çubuk rozeti), açılış tercihi, kalıcı depolama/kullanım/kayıt sayıları, hakkında. 92 birim testi ve `scripts/ayarlar_test.py` bulutta geçti. Koyu tema yok ([stil](docs/tasarim/stil.md): ayrı karar).
 
 ## Sıradaki iş
 
-F4 çoklu tahta PR'ının birleşmesi (Pages otomatik yayın birleşti); Ali'nin Windows'ta yedek alıp geri yükleyerek denemesi. Sonraki iş kullanıcıya sorulur.
+Ayarlar PR'ının birleşmesi; Ali'nin Windows'ta yedek alıp geri yükleyerek denemesi (F11). Sonraki iş kullanıcıya sorulur.

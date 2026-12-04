@@ -12,23 +12,26 @@ import { PromptlarEkrani } from './promptlar/PromptlarEkrani';
 import { SurumlerEkrani } from './surumler/SurumlerEkrani';
 import { DosyalarEkrani } from './dosyalar/DosyalarEkrani';
 import { YedekEkrani } from './yedek/YedekEkrani';
+import { AyarlarEkrani } from './ayarlar/AyarlarEkrani';
+import { AYAR, AYAR_OLAYI, acilisTercihi, gecikmeMetni, hatirlatmaGunu, yedekGecikmesi } from './ayarlar/liste';
 import { baslikBol } from './projeler/liste';
 import * as I from './ikonlar';
 
-// Kabuk ve gezinme. Adres: #/projeler (liste), #/yedek (yedek al / geri yükle), #/p/<projeId> (projenin son açılan tahtası),
+// Kabuk ve gezinme. Adres: #/projeler (liste), #/yedek (yedek al / geri yükle), #/ayarlar, #/p/<projeId> (projenin son açılan tahtası),
 // #/p/<projeId>/t/<panoId> (belirli tahta),
 // #/p/<projeId>/notlar (fikir ve notlar), #/p/<projeId>/kararlar, #/p/<projeId>/promptlar,
 // #/p/<projeId>/surumler, #/p/<projeId>/dosyalar.
-// Adres boşsa son açılan proje (yoksa ilk proje) açılır.
+// Adres boşsa son açılan proje (yoksa ilk proje) açılır; ayarlarda "Proje listesi" seçiliyse liste açılır.
 // Görsel dil K-008 (D · Referanstan).
 
 type ProjeEkrani = 'tahta' | 'notlar' | 'kararlar' | 'promptlar' | 'surumler' | 'dosyalar';
-type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'yedek' } | { ekran: ProjeEkrani; projeId: string; panoId?: string };
+type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'yedek' } | { ekran: 'ayarlar' } | { ekran: ProjeEkrani; projeId: string; panoId?: string };
 
 function rotaOku(): Rota {
   const h = window.location.hash;
   if (h === '#/projeler') return { ekran: 'projeler' };
   if (h === '#/yedek') return { ekran: 'yedek' };
+  if (h === '#/ayarlar') return { ekran: 'ayarlar' };
   const t = /^#\/p\/([0-9a-f-]{36})\/t\/([0-9a-f-]{36})$/i.exec(h);
   if (t) return { ekran: 'tahta', projeId: t[1], panoId: t[2] };
   const m = /^#\/p\/([0-9a-f-]{36})(?:\/(notlar|kararlar|promptlar|surumler|dosyalar))?$/i.exec(h);
@@ -45,7 +48,15 @@ const git = (adres: string, yerine = false) => {
   }
 };
 
-/** Açılışta gidilecek proje: son açılan, yoksa en eski etkin proje, o da yoksa yeni "İlk proje". */
+/**
+ * Açılışta gidilecek adres. Ayarda "Proje listesi" seçiliyse liste; değilse son açılan proje,
+ * yoksa en eski etkin proje, o da yoksa yeni "İlk proje".
+ */
+async function baslangicAdresi(): Promise<string> {
+  if (acilisTercihi(await ayarOku<string>(AYAR.acilis)) === 'liste') return '#/projeler';
+  return `#/p/${await baslangicProjesi()}`;
+}
+
 async function baslangicProjesi(): Promise<string> {
   const etkin = (await listele('projeler'))
     .filter((p) => p.durum !== 'arsiv')
@@ -92,6 +103,7 @@ export function App() {
   const [acilisHatasi, setAcilisHatasi] = useState<string | null>(null);
   const [cevrimdisiHazir, setCevrimdisiHazir] = useState(false);
   const [kalici, setKalici] = useState<boolean | null>(null);
+  const [gecikme, setGecikme] = useState<string | null>(null);
 
   useEffect(() => {
     const degisti = () => setRota(rotaOku());
@@ -100,15 +112,43 @@ export function App() {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.ready.then(() => setCevrimdisiHazir(true)).catch(() => undefined);
     }
+    // Hatırlatma için ilk açılış zamanı bir kez yazılır.
+    ayarOku<string>(AYAR.ilkAcilis)
+      .then((v) => (v ? undefined : ayarYaz(AYAR.ilkAcilis, new Date().toISOString())))
+      .catch(() => undefined);
     return () => window.removeEventListener('hashchange', degisti);
   }, []);
+
+  // Yedek hatırlatması ve kalıcı depolama durumu: adres ya da ayar değişince yeniden bakılır.
+  const [ayarSurumu, setAyarSurumu] = useState(0);
+  useEffect(() => {
+    const degisti = () => setAyarSurumu((n) => n + 1);
+    window.addEventListener(AYAR_OLAYI, degisti);
+    return () => window.removeEventListener(AYAR_OLAYI, degisti);
+  }, []);
+  useEffect(() => {
+    let iptal = false;
+    Promise.all([ayarOku<string>(AYAR.sonYedek), ayarOku<string>(AYAR.ilkAcilis), ayarOku<number>(AYAR.hatirlatma)])
+      .then(([son, ilk, gun]) => {
+        if (iptal) return;
+        const gecen = yedekGecikmesi(son, ilk, hatirlatmaGunu(gun), new Date());
+        setGecikme(gecen === null ? null : gecikmeMetni(gecen, !son));
+      })
+      .catch(() => undefined);
+    if (ayarSurumu > 0 && navigator.storage?.persisted) {
+      navigator.storage.persisted().then((k) => !iptal && setKalici(k)).catch(() => undefined);
+    }
+    return () => {
+      iptal = true;
+    };
+  }, [rota, ayarSurumu]);
 
   // Boş adres: başlangıç projesine yönlendir.
   useEffect(() => {
     if (rota.ekran !== 'baslangic') return;
     let iptal = false;
-    baslangicProjesi()
-      .then((id) => !iptal && git(`#/p/${id}`, true))
+    baslangicAdresi()
+      .then((adres) => !iptal && git(adres, true))
       .catch((h) => !iptal && setAcilisHatasi(hataCevir(h).message));
     return () => {
       iptal = true;
@@ -195,13 +235,17 @@ export function App() {
       secili: rota.ekran === 'dosyalar',
       ne_zaman: 'önce bir proje aç',
     },
-    { ad: 'Ayarlar', ikon: <I.Ayarlar />, ne_zaman: 'sonraki aşamada gelecek' },
+    { ad: 'Ayarlar', ikon: <I.Ayarlar />, adres: '#/ayarlar', secili: rota.ekran === 'ayarlar' },
   ];
 
   const projeAcik = projeId !== null && proje?.id === projeId;
   const tahtaAcik = projeAcik && rota.ekran === 'tahta';
   const [kalin, ince] =
-    rota.ekran === 'yedek' ? ['Yedek', 've geri yükleme'] : projeAcik && proje ? baslikBol(proje.ad) : ['Proje', 'Listesi'];
+    rota.ekran === 'yedek'
+      ? ['Yedek', 've geri yükleme']
+      : rota.ekran === 'ayarlar'
+        ? ['Ayarlar', '']
+        : projeAcik && proje ? baslikBol(proje.ad) : ['Proje', 'Listesi'];
 
   return (
     <div className="dis">
@@ -244,6 +288,11 @@ export function App() {
               <span className="rozet" data-cevrimdisi={cevrimdisiHazir ? 'hazir' : 'yok'}>
                 {cevrimdisiHazir ? 'İnternetsiz açılışa hazır' : 'İnternetsiz açılış hazırlanıyor'}
               </span>
+              {gecikme && rota.ekran !== 'yedek' && (
+                <a className="rozet uyari" href="#/yedek" data-hatirlatma>
+                  {gecikme}
+                </a>
+              )}
               {kalici === false && (
                 <a className="rozet uyari" href="#/yedek">
                   Kalıcı depolama izni yok; düzenli yedek al
@@ -263,6 +312,7 @@ export function App() {
 
           {rota.ekran === 'projeler' && <ProjelerEkrani onAc={projeAc} />}
           {rota.ekran === 'yedek' && <YedekEkrani />}
+          {rota.ekran === 'ayarlar' && <AyarlarEkrani />}
           {tahtaAcik && proje && (
             <TahtaSayfasi
               key={proje.id}

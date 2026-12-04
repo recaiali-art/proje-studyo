@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-04
 
+- Ayarlar ekranı (`#/ayarlar`, menüde artık açık): yedek hatırlatması (kapalı / 7 / 14 / 30 gün, varsayılan 7). Süre dolunca üst çubukta "Son yedek N gün önce" rozeti çıkar ve yedek ekranına götürür; hiç yedek yoksa ilk açılıştan sayılır. Açılışta son açılan proje ya da proje listesi seçilir. Kalıcı depolama durumu ve izin isteme düğmesi, kullanılan alan, kayıt sayıları, derleme kodu, üçüncü taraf lisansları. Ayarlar yalnız bu tarayıcıda durur, yedeğe girmez. Yeni tarayıcı testi `scripts/ayarlar_test.py` CI'da.
+
 - F4 çoklu tahta: her projede birden çok tahta. Tahtanın üstünde sekmeler, "+" ile yeni tahta, "Tahtalar" penceresinde yeniden adlandır, çöpe at, geri al, kalıcı sil. Her tahtanın içeriği ve görünümü ayrı saklanır; proje açılınca son açılan tahta gelir. Adres `#/p/<proje>/t/<tahta>`. Açık tahtanın adı değişince kaydı çakışmaz. Yeni tarayıcı testi `scripts/tahtalar_test.py` CI'da.
 
 - Pages yayını otomatik: main'e birleştirmeden sonra "Uygulama" kontrolü başarıyla biterse aynı commit derlenip yayınlanır; kontrol başarısızsa yayın yapılmaz. Elle başlatma duruyor. CI'a lisans/SBOM güncellik denetimi (`sbom-uret.mjs --denetle`) eklendi.
