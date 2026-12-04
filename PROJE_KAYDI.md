@@ -39,6 +39,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F11 yedek** (2026-12-04, PR; kullanıcı seçimi): tam ya da seçili proje yedeği (ZIP, manifest, SHA-256), denetimli ve önizlemeli geri yükleme (atla / kopya / üzerine yaz + ön yedek), tek işlem. 82 birim testi (F11-T01–T08) ve `scripts/yedek_test.py` bulutta geçti. Ali'nin Windows'ta indirilen yedeği temiz profilde açarak denemesi gerekir.
 
+- **F4 çoklu tahta** (2026-12-04, PR; kullanıcı seçimi): proje başına birden çok tahta, sekmeler, yeniden adlandırma, çöp, son açılan tahta. 85 birim testi ve `scripts/tahtalar_test.py` bulutta geçti. F4'ün çizim araçları, nota bağlama ve dışa aktarma testleri (F4-T01–T04, T06–T12) ayrı iş.
+
 ## Sıradaki iş
 
-F11 yedek PR'ının birleşmesi ve Ali'nin Windows'ta yedek alıp geri yükleyerek denemesi. Sonraki iş kullanıcıya sorulur: çoklu tahta (F4), Pages yayınını otomatiğe alma ya da ayarlar.
+Pages otomatik yayın ve F4 çoklu tahta PR'larının birleşmesi; Ali'nin Windows'ta yedek alıp geri yükleyerek denemesi. Sonraki iş kullanıcıya sorulur.

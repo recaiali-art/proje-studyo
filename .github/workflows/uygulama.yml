@@ -82,6 +82,9 @@ jobs:
       - name: Yedek testi (F11)
         run: python -I scripts/yedek_test.py app/dist cevrimdisi-sonuc/yedek
 
+      - name: Çoklu tahta testi (F4)
+        run: python -I scripts/tahtalar_test.py app/dist cevrimdisi-sonuc/tahtalar
+
       - name: Test çıktısını sakla
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

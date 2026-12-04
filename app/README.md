@@ -12,6 +12,7 @@ Pafta'nın (eski adıyla Proje Stüdyosu) ilk çalışan kabuğu: tek tahta, Ind
 - `src/notlar/`: fikir ve notlar ekranı (`#/p/<proje>/notlar`) ve arama/filtre yardımcıları.
 - `src/projeler/`: proje listesi ekranı ve saf yardımcıları (arama, etiket, başlık).
 - `src/tahta/TahtaEkrani.tsx`: bir projenin tahtasını yükler ve sıralı kaydeder; proje değişince bekleyen değişiklik kendi panosuna yazılır.
+- `src/tahta/TahtaSayfasi.tsx`: projenin tahtaları (sekmeler, yeni tahta, adlandırma, çöp); `TahtaEkrani.tsx` tek tahtanın yükleme ve kaydını yapar.
 - `src/tahta/DrawnixTahta.tsx`: Drawnix adapter'ı ([K-004](../docs/kararlar.md)). Uygulama Drawnix'e yalnız buradan dokunur. Araç çubuklarının görünümü ve dar ekran düzeni yanındaki `drawnix-tema.css` dosyasında.
 - `src/cekirdek/`: ek paketsiz IndexedDB çekirdeği: kayıt türleri ve doğrulama, rev ile çakışma koruması, işlem geçmişi, v1→v2 taşıma, kalıcı depolama isteği ([K-005](../docs/kararlar.md), [çekirdek](../docs/cekirdek.md)). Testleri `test/` altında (`npm test`).
 - `vite.config.ts`: Drawnix kaynağını `../vendor/drawnix` içinden derler; derleme sonunda tüm dosyaları önbelleğe alan `sw.js` üretir ([K-006](../docs/kararlar.md)).
@@ -45,6 +46,7 @@ python -I ../scripts/promptlar_test.py dist promptlar-sonuc
 python -I ../scripts/surumler_test.py dist surumler-sonuc
 python -I ../scripts/dosyalar_test.py dist dosyalar-sonuc
 python -I ../scripts/yedek_test.py dist yedek-sonuc
+python -I ../scripts/tahtalar_test.py dist tahtalar-sonuc
 ```
 
 Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir. `vendor/` ve `app/dist/` git'e girmez.
@@ -53,6 +55,6 @@ Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir.
 
 - Drawnix araç çubukları belirteçlere bağlı ve dar ekranda iki satıra iner (`src/tahta/drawnix-tema.css`); yalnız otomatik ekran görüntüsüyle denendi, gerçek tablette doğrulanmadı.
 - Menüde yalnız Tahta etkin; diğerleri ilgili aşamaya kadar devre dışı.
-- Proje listesi (F3): oluştur, düzenle, ara, Etkin/Arşiv/Tümü, arşivle, geri al, kalıcı sil (yalnız arşivden, etkiyi gösteren onayla). Adres `#/projeler` ya da `#/p/<proje>`; boş adres son açılan projenin tahtasını açar. Her projenin şimdilik bir tahtası var; çoklu tahta F4'te. Fikir ve notlar (F5): ekle, düzenle (fikri nota çevir), ara, Fikir/Not filtresi, çöpe at / geri al / kalıcı sil; metin düz yazı olarak satır sonlarıyla gösterilir (Markdown işlenmez). Kararlar (F9): her karar projede K-1, K-2… numarası alır; bağlam, karar, etkiler, durum (önerildi/kabul/red/yerine geçti); arama K-n ve metinde; çöp kutusu. Promptlar (F7): kopyala, `{{değişken}}` gösterimi, kullanım notu; düzenleme yeni sürüm açar, eski sürümler Geçmiş'te değişmeden durur. Sürümler (F8): projenin depo adresi (yalnız https), sürüm numarası, durum, özet, commit/etiket; GitHub'da commit ve etiket bağlantı olur, uygulama kendiliğinden bağlanmaz. Dosyalar (F6): seç ya da sürükle-bırak, indir, önizle (görsel ya da düz metin; dosya çalıştırılmaz), tek dosya en çok 25 MiB, aynı içerik bir kez saklanır.
+- Proje listesi (F3): oluştur, düzenle, ara, Etkin/Arşiv/Tümü, arşivle, geri al, kalıcı sil (yalnız arşivden, etkiyi gösteren onayla). Adres `#/projeler` ya da `#/p/<proje>`; boş adres son açılan projenin tahtasını açar. Her projede birden çok tahta açılabilir (F4): sekmelerle geçilir, son açılan tahta hatırlanır. Fikir ve notlar (F5): ekle, düzenle (fikri nota çevir), ara, Fikir/Not filtresi, çöpe at / geri al / kalıcı sil; metin düz yazı olarak satır sonlarıyla gösterilir (Markdown işlenmez). Kararlar (F9): her karar projede K-1, K-2… numarası alır; bağlam, karar, etkiler, durum (önerildi/kabul/red/yerine geçti); arama K-n ve metinde; çöp kutusu. Promptlar (F7): kopyala, `{{değişken}}` gösterimi, kullanım notu; düzenleme yeni sürüm açar, eski sürümler Geçmiş'te değişmeden durur. Sürümler (F8): projenin depo adresi (yalnız https), sürüm numarası, durum, özet, commit/etiket; GitHub'da commit ve etiket bağlantı olur, uygulama kendiliğinden bağlanmaz. Dosyalar (F6): seç ya da sürükle-bırak, indir, önizle (görsel ya da düz metin; dosya çalıştırılmaz), tek dosya en çok 25 MiB, aynı içerik bir kez saklanır.
 - Paket büyük (yaklaşık 4,5 MB, çoğu Mermaid); bölme ve performans bütçesi F1+ işi.
 - Tarayıcı kalıcı depolama izni vermezse arayüz uyarır; dışa yedek F11'de.
