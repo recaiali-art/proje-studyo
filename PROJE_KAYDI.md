@@ -33,8 +33,10 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F7 promptlar** (2026-12-04, PR; kullanıcı seçimi): projede Promptlar bölümü, kopyala, değişkenler, değişmez sürüm zinciri (v1, v2…), geçmiş, arama, çöp. 43 birim testi ve `scripts/promptlar_test.py` (12 adım) bulutta geçti. PR #21 birleşti.
 
-- **F8 sürümler** (2026-12-04, PR; kullanıcı dosyalardan önce bunu seçti): projeye depo adresi (yalnız https), sürüm kaydı, commit/etiket bağlantısı, son yayın, arama, çöp. 55 birim testi ve `scripts/surumler_test.py` (15 adım, F8-T01–T04 dahil, ağ kapalı yeniden açılış) bulutta geçti.
+- **F8 sürümler** (2026-12-04, PR; kullanıcı dosyalardan önce bunu seçti): projeye depo adresi (yalnız https), sürüm kaydı, commit/etiket bağlantısı, son yayın, arama, çöp. 55 birim testi ve `scripts/surumler_test.py` (15 adım, F8-T01–T04 dahil, ağ kapalı yeniden açılış) bulutta geçti. PR #22 birleşti.
+
+- **F6 dosyalar** (2026-12-04, PR; kullanıcı seçimi): projede Dosyalar bölümü, ekle/indir/önizle, 25 MiB sınırı, SHA-256 ile tekil içerik, etkiyi gösteren kalıcı silme. 65 birim testi ve `scripts/dosyalar_test.py` (F6-T01–T05) bulutta geçti. Yedek (F11) `bloblar` deposunu da kapsamalı.
 
 ## Sıradaki iş
 
-F8 sürüm PR'ının birleşmesi. Ardından dosyalar (F6; kullanıcı seçti). Pages yayınını otomatiğe alma hâlâ önerili.
+F6 dosya PR'ının birleşmesi. Bölümlerin hepsi geldi; sonraki iş kullanıcıya sorulur: yedek alma/geri yükleme (F11), çoklu tahta (F4) ya da Pages yayınını otomatiğe alma.
