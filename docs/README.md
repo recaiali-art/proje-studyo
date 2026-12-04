@@ -9,6 +9,7 @@ Güncel bilgi tarihsel paketten önce okunur. Öneri, onay ve test sonucu ayrı 
 | [Kararlar](kararlar.md) | Onaylı kapsam ve açık öneriler |
 | [Yol haritası](yol-haritasi.md) | Güncel aşama durumu |
 | [Kaynak denetimi](kaynak-denetimi.md) | Erişim, bütünlük ve lisans bulguları |
+| [Lisans ve SBOM](lisans/README.md) | Dağıtılan bileşenler, lisans yükümlülükleri, CycloneDX SBOM |
 | [F0 kanıt kaydı](kanit/f0-baseline.json) | Ortam, test, tarayıcı ve güvenlik sonuçları |
 | [F0 doğrulama](f0-dogrulama.md) | Güncel test/inceleme sonuçları |
 | [Görsel stil](tasarim/stil.md) | K-008 belirteçleri, ilkeler, erişilebilirlik |

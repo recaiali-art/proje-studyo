@@ -60,3 +60,7 @@ Eksikler:
 İki dönüştürücünün npm integrity değeri kilit dosyasıyla eşleşti. Npm paketleri LICENSE içermediği için sabit kaynak lisansı npm gitHead üzerinden eşlendi; yeniden dağıtımda bu bildirimler eklenmeli. Khroma ve union kanıtı kurulan tam sürümdendir. Lock metadata alanlarını değiştirmedik; tüm üçüncü tarafların dağıtım uygunluğu henüz kapanmadı.
 
 Kurulum, build ve testler artık çalıştırıldı; güncel sonuçlar [F0 raporunda](f0-dogrulama.md). Önceki eksik listesi tarihsel ilk incelemeyi anlatır.
+
+## 2026-12-03 üretim lisans/SBOM incelemesi
+
+Derlemeye gerçekten giren bileşenler [scripts/sbom-uret.mjs](../scripts/sbom-uret.mjs) ile çıkarıldı: 125 bileşen, uyumsuz lisans yok, elkjs 0.9.3 EPL-2.0 bildirimle dağıtılır (K-015). Yukarıdaki MPL-2.0 kaydı dompurify'ın `(MPL-2.0 OR Apache-2.0)` beyanıdır, Apache-2.0 seçildi; CC-BY-4.0 dağıtıma girmiyor. Ayrıntı ve SBOM: [lisans incelemesi](lisans/README.md).

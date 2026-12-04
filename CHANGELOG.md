@@ -2,6 +2,7 @@
 
 ## Yayımlanmamış — 2026-12-03
 
+- F0 lisans/SBOM incelemesi: derlemeye giren 125 bileşen için CycloneDX SBOM (`docs/lisans/sbom.cdx.json`), özet CSV ve tüm lisans metinleri (`ucuncu-taraf-lisanslari.txt`, uygulamayla dağıtılır). Uyumsuz lisans yok; elkjs EPL-2.0 bildirimle kalır (K-015). Üretim betiği `scripts/sbom-uret.mjs` (`--denetle` ile güncellik kontrolü).
 - K-010 dosya limitleri uygulamada (`app/src/dosya-siniri.ts`): 25 MiB üstü görsel ve 20 MiB üstü pano dosyası sürükle-bırak, yapıştırma, Windows dosya seçicisi ve Android dosya seçicisinde reddedilir, Türkçe uyarı çıkar. Tahta 20 MiB'ı aşarsa yine kaydedilir ama uyarılır. 250 MiB yedek sınırı F11 için tanımlı. Drawnix yaması yok.
 - K-011 paket bütçesi CI'da: `scripts/paket-butcesi.mjs` dist 6 MB'ı aşarsa `uygulama` kontrolü kırılır. İnternetsiz test açılış sürelerini 4x yavaş işlemciyle (tablet vekili) ölçer, sınır testlerini çalıştırır.
 
