@@ -1,0 +1,37 @@
+# Çekirdek veri katmanı (F2)
+
+Kod: [app/src/cekirdek/](../app/src/cekirdek/). Testler: [app/test/cekirdek.test.ts](../app/test/cekirdek.test.ts) (`cd app && npm test`, CI'da `uygulama` işinde). Ek çalışma zamanı paketi yok; testler için yalnız geliştirme bağımlılığı `vitest` ve `fake-indexeddb`.
+
+## Depolar (IndexedDB `proje-studyo`, sürüm 2)
+
+Ortak alanlar: `id` (UUID), `olusturma`, `guncelleme` (UTC ISO), `rev` (1'den başlar).
+
+| Depo | Alanlar | Bölüm (aşama) |
+|---|---|---|
+| `projeler` | ad, aciklama, durum (aktif/beklemede/tamam/arsiv), etiketler | Projeler (F3) |
+| `panolar` | projeId, ad, motor=drawnix, icerik (Drawnix verisi) | Görsel tahta (F4) |
+| `notlar` | projeId, tur (fikir/not), baslik, govde, etiketler | Fikir ve not (F5) |
+| `dosyalar` | projeId, ad, mime, boyut, sha256 (baytlar `bloblar`'da) | Dosyalar (F6) |
+| `promptlar` | projeId, baslik, govde, notlar, surumNo, oncekiId | Prompt (F7) |
+| `surumler` | projeId, surum, durum, ozet, commit (yalnız metin, ağ yok) | Sürümler (F8) |
+| `kararlar` | projeId, baslik, baglam, karar, etkiler, durum | Kararlar (F9) |
+| `olaylar` | zaman, projeId, komut, kayitTuru, kayitId, ozet | İşlem geçmişi |
+| `karantina` | taşımada biçimi bozuk çıkan eski veri (silinmez) | — |
+| `bloblar`, `ayarlar` | F6 ve ayarlar için ayrıldı, henüz boş | — |
+
+Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.ts).
+
+## Kurallar
+
+- Her yazma tek işlemdir; kayıt ve geçmiş satırı birlikte yazılır ya da hiçbiri yazılmaz (`topluEkle` birden çok kaydı da tek işlemde yazar).
+- Güncelleme beklenen `rev` ile yapılır. Kayıt bu arada başka sekmede değiştiyse "başka bir sekmede değişti" hatası döner; sessiz ezme yok.
+- Projeye bağlı kayıt yalnız var olan projeye yazılır; projesi sonradan değiştirilemez.
+- Kota dolunca Türkçe uyarı; ekrandaki değişiklik bekletilir ve "Yeniden dene" ile yazılır.
+- Tahta içeriği kaydı geçmişe satır yazmaz (her 400 ms'de bir satır olmasın diye). Değişmeyen içerik yazılmaz.
+- Aynı tahta iki sekmede açıksa, kaydeden sekme diğerlerine haber verir (BroadcastChannel); boşta olan sekme yeni sürümü yükler, kaydedilmemiş değişikliği olan sekme çakışma uyarısı görür.
+
+## Taşıma (v1 → v2)
+
+F0/F1'deki tek tahta (`tahtalar` deposu, `f0-deneme`) "İlk proje" adlı projenin "Tahta" panosuna taşınır, eski depo silinir. Taşıma tek işlemdir: yarıda hata olursa eski veri olduğu gibi kalır. Biçimi bozuk kayıt `karantina`'ya gider.
+
+Eski sürümün açık bir sekmesi varsa yeni sürüm o sekme kapanana kadar "Yükleniyor…" der; tüm Pafta pencerelerini kapatıp yeniden açmak yeter.

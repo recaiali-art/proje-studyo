@@ -1,0 +1,195 @@
+// Çekirdek komutları (F2): ekle, güncelle, oku, listele, geçmiş.
+// Kurallar:
+//  - Her yazma tek IndexedDB işlemidir; kayıt ve geçmiş satırı birlikte yazılır
+//    ya da hiçbiri yazılmaz (F2-T02).
+//  - Güncelleme beklenen rev ile yapılır; başka sekme kaydı değiştirdiyse
+//    'cakisma' hatası döner, sessiz ezme yok (F2-T04).
+//  - Yazılan her kayıt şemadan geçer (F2-T06).
+//  - Projeye bağlı kayıt yalnız var olan projeye yazılır ve projesi değiştirilemez.
+import { DepoHatasi, hataCevir } from './hatalar';
+import { dogrula, TUR_ADI, type KayitTuru, type Kayitlar, type Olay, type Ortak } from './sema';
+import { OLAYLAR, vtAc } from './vt';
+
+type Alanlar<T extends KayitTuru> = Omit<Kayitlar[T], keyof Ortak>;
+
+function istek<T>(r: IDBRequest<T>): Promise<T> {
+  return new Promise((coz, reddet) => {
+    r.onsuccess = () => coz(r.result);
+    r.onerror = () => reddet(r.error);
+  });
+}
+
+/** Birden çok depoda tek işlem. `is` hata atarsa işlem geri alınır. */
+async function islem<R>(depolar: string[], kip: IDBTransactionMode, is: (tx: IDBTransaction) => Promise<R>): Promise<R> {
+  const db = await vtAc();
+  let tx: IDBTransaction;
+  try {
+    tx = db.transaction(depolar, kip);
+  } catch (hata) {
+    throw hataCevir(hata);
+  }
+  const bitti = new Promise<void>((coz, reddet) => {
+    tx.oncomplete = () => coz();
+    tx.onabort = () => reddet(tx.error);
+    tx.onerror = (o) => o.preventDefault(); // Ayrıntı onabort'ta tx.error ile gelir.
+  });
+  let sonuc: R;
+  try {
+    sonuc = await is(tx);
+  } catch (hata) {
+    try {
+      tx.abort();
+    } catch {
+      // İşlem zaten bitmiş/iptal olmuş olabilir.
+    }
+    await bitti.catch(() => undefined);
+    throw hataCevir(hata);
+  }
+  try {
+    await bitti;
+  } catch (hata) {
+    throw hataCevir(hata);
+  }
+  return sonuc;
+}
+
+const simdi = () => new Date().toISOString();
+
+function gecerliMi(tur: KayitTuru, kayit: unknown) {
+  const hatalar = dogrula(tur, kayit);
+  if (hatalar.length) {
+    throw new DepoHatasi('dogrulama', `${TUR_ADI[tur]} kaydedilemedi: ${hatalar[0]}`, hatalar);
+  }
+}
+
+function projeIdOf(kayit: object): string | null {
+  return 'projeId' in kayit ? (kayit as { projeId: string }).projeId : null;
+}
+
+function olayYaz(tx: IDBTransaction, o: Omit<Olay, 'id' | 'zaman'>) {
+  return istek(tx.objectStore(OLAYLAR).add({ id: crypto.randomUUID(), zaman: simdi(), ...o }));
+}
+
+async function projeVarMi(tx: IDBTransaction, projeId: string | null) {
+  if (projeId === null) return;
+  const p = await istek(tx.objectStore('projeler').get(projeId));
+  if (!p) throw new DepoHatasi('bulunamadi', 'Bağlı olduğu proje bulunamadı; kayıt yazılmadı.');
+}
+
+function ozetMetni(kayit: Record<string, unknown>): string {
+  const ad = kayit.ad ?? kayit.baslik ?? kayit.surum ?? '';
+  return String(ad).slice(0, 80);
+}
+
+/** `id` verilmezse üretilir; aynı işlemde birbirine bağlı kayıtlar için önceden verilebilir. */
+export type YeniKayit = { [T in KayitTuru]: { tur: T; alanlar: Alanlar<T>; id?: string } }[KayitTuru];
+
+/**
+ * Birden çok kaydı tek işlemde ekler (ör. yeni proje + ilk tahtası).
+ * Sıra önemlidir: proje, ona bağlı kayıtlardan önce gelmeli.
+ * Herhangi biri geçersizse ya da yazılamazsa hiçbiri yazılmaz.
+ */
+export async function topluEkle(yeniler: YeniKayit[]): Promise<Ortak[]> {
+  const zaman = simdi();
+  const kayitlar = yeniler.map(({ tur, alanlar, id }) => {
+    const kayit = { id: id ?? crypto.randomUUID(), olusturma: zaman, guncelleme: zaman, rev: 1, ...alanlar };
+    gecerliMi(tur, kayit);
+    return { tur, kayit };
+  });
+  const depolar = [...new Set(['projeler', OLAYLAR, ...kayitlar.map((k) => k.tur)])];
+  return islem(depolar, 'readwrite', async (tx) => {
+    for (const { tur, kayit } of kayitlar) {
+      await projeVarMi(tx, projeIdOf(kayit));
+      await istek(tx.objectStore(tur).add(kayit));
+      await olayYaz(tx, {
+        projeId: tur === 'projeler' ? kayit.id : projeIdOf(kayit),
+        komut: 'ekle',
+        kayitTuru: tur,
+        kayitId: kayit.id,
+        ozet: `${TUR_ADI[tur]} eklendi: ${ozetMetni(kayit)}`,
+      });
+    }
+    return kayitlar.map((k) => k.kayit as Ortak);
+  });
+}
+
+export async function ekle<T extends KayitTuru>(tur: T, alanlar: Alanlar<T>): Promise<Kayitlar[T]> {
+  const [kayit] = await topluEkle([{ tur, alanlar } as YeniKayit]);
+  return kayit as Kayitlar[T];
+}
+
+export type GuncelleSecenek = {
+  /** Geçmişe satır yazılsın mı? Tahta içeriği gibi sık kayıtlarda kapatılır. */
+  gecmis?: boolean;
+};
+
+/**
+ * Kaydı yalnız `beklenenRev` hâlâ güncelse değiştirir ve rev'i bir artırır.
+ * Kimlik, oluşturma tarihi ve proje bağı değiştirilemez.
+ */
+export async function guncelle<T extends KayitTuru>(
+  tur: T,
+  id: string,
+  beklenenRev: number,
+  degisiklik: Partial<Alanlar<T>>,
+  secenek: GuncelleSecenek = {}
+): Promise<Kayitlar[T]> {
+  return islem([tur, OLAYLAR], 'readwrite', async (tx) => {
+    const depo = tx.objectStore(tur);
+    const eski = (await istek(depo.get(id))) as Kayitlar[T] | undefined;
+    if (!eski) throw new DepoHatasi('bulunamadi', `${TUR_ADI[tur]} bulunamadı; silinmiş olabilir.`);
+    if (eski.rev !== beklenenRev) {
+      throw new DepoHatasi(
+        'cakisma',
+        `${TUR_ADI[tur]} başka bir sekmede ya da pencerede değişti. Senin değişikliğin yazılmadı; yeniden yükleyip tekrar dene.`
+      );
+    }
+    const yeni = {
+      ...eski,
+      ...degisiklik,
+      id: eski.id,
+      olusturma: eski.olusturma,
+      guncelleme: simdi(),
+      rev: eski.rev + 1,
+    } as Kayitlar[T];
+    if (projeIdOf(eski) !== projeIdOf(yeni)) {
+      throw new DepoHatasi('dogrulama', 'Bir kaydın projesi değiştirilemez.');
+    }
+    gecerliMi(tur, yeni);
+    await istek(depo.put(yeni));
+    if (secenek.gecmis !== false) {
+      await olayYaz(tx, {
+        projeId: tur === 'projeler' ? id : projeIdOf(yeni),
+        komut: 'guncelle',
+        kayitTuru: tur,
+        kayitId: id,
+        ozet: `${TUR_ADI[tur]} güncellendi: ${ozetMetni(yeni as Record<string, unknown>)}`,
+      });
+    }
+    return yeni;
+  });
+}
+
+export async function oku<T extends KayitTuru>(tur: T, id: string): Promise<Kayitlar[T] | undefined> {
+  return islem([tur], 'readonly', (tx) => istek(tx.objectStore(tur).get(id)));
+}
+
+/** Projeler için tüm projeler; diğer türler için yalnız verilen projenin kayıtları. */
+export async function listele<T extends KayitTuru>(tur: T, projeId?: string): Promise<Kayitlar[T][]> {
+  return islem([tur], 'readonly', (tx) => {
+    const depo = tx.objectStore(tur);
+    if (tur === 'projeler' || projeId === undefined) {
+      if (tur !== 'projeler') throw new DepoHatasi('dogrulama', 'Proje seçilmeden liste alınamaz.');
+      return istek(depo.getAll());
+    }
+    return istek(depo.index('projeId').getAll(projeId));
+  });
+}
+
+/** Projenin işlem geçmişi, en yeni başta. */
+export async function gecmis(projeId: string, enCok = 100): Promise<Olay[]> {
+  const hepsi = await islem([OLAYLAR], 'readonly', (tx) =>
+    istek(tx.objectStore(OLAYLAR).index('projeId').getAll(projeId) as IDBRequest<Olay[]>)
+  );
+  return hepsi.sort((a, b) => b.zaman.localeCompare(a.zaman)).slice(0, enCok);
+}

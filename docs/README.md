@@ -14,6 +14,7 @@ Güncel bilgi tarihsel paketten önce okunur. Öneri, onay ve test sonucu ayrı 
 | [F0 doğrulama](f0-dogrulama.md) | Güncel test/inceleme sonuçları |
 | [Görsel stil](tasarim/stil.md) | K-008 belirteçleri, ilkeler, erişilebilirlik |
 | [Uygulama kabuğu](../app/README.md) | Çalıştırma, yapı, bilinen sınırlar |
+| [Çekirdek veri katmanı](cekirdek.md) | F2: depolar, kurallar, v1→v2 taşıma |
 | [F0 internetsiz açılış kanıtı](kanit/f0-cevrimdisi-2026-12-03.json) | 2026-12-03 PWA testi sonuçları |
 | [Drawnix yamaları](yamalar/README.md) | Kaynağa dokunmadan uygulanan numaralı yamalar |
 | [F0 güvenlik kanıtı](kanit/f0-guvenlik-2026-12-03.json) | 2026-12-03 Node 20 ve yama 0001 sonuçları |
