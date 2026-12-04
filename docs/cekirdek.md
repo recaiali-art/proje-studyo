@@ -17,7 +17,7 @@ Ortak alanlar: `id` (UUID), `olusturma`, `guncelleme` (UTC ISO), `rev` (1'den ba
 | `kararlar` | projeId, baslik, baglam, karar, etkiler, durum | Kararlar (F9) |
 | `olaylar` | zaman, projeId, komut, kayitTuru, kayitId, ozet | İşlem geçmişi |
 | `karantina` | taşımada biçimi bozuk çıkan eski veri (silinmez) | — |
-| `bloblar`, `ayarlar` | F6 ve ayarlar için ayrıldı, henüz boş | — |
+| `bloblar`, `ayarlar` | Dosya içerikleri (SHA-256 anahtarlı) ve uygulama ayarları | — |
 
 Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.ts).
 
@@ -35,7 +35,7 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - Yeni proje ilk tahtasıyla tek işlemde oluşur; tahtasız proje kalmaz.
 - Arşiv `durum: 'arsiv'` ile; geri almak `aktif` yapar, bağlı kayıtlara dokunulmaz.
 - `projeyiKaliciSil` yalnız arşivdeki projeyi, güncel `rev` ile ve bağlı tüm kayıtlar + geçmişiyle tek işlemde siler. Ekran önce `projeEtkisi` ile ne silineceğini gösterir.
-- Son açılan proje `ayarlar` deposunda (`sonProje`).
+- Son açılan proje `ayarlar` deposunda (`sonProje`). Diğer ayar anahtarları: `sonPano:<proje>`, `sonYedek`, `ilkAcilis`, `yedekHatirlatma` (gün, 0 kapalı), `acilis` (`son` / `liste`); liste `app/src/ayarlar/liste.ts`'te.
 
 ## Çöp kutusu (F5)
 

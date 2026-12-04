@@ -198,6 +198,15 @@ export async function listele<T extends KayitTuru>(tur: T, projeId?: string): Pr
   });
 }
 
+/** Tüm kayıtların türe göre sayısı (çöptekiler dahil) ve saklanan dosya içeriği sayısı (ayarlar ekranı için). */
+export async function kayitSayilari(): Promise<Record<KayitTuru | 'bloblar', number>> {
+  return islem([...KAYIT_TURLERI, 'bloblar'], 'readonly', async (tx) => {
+    const sayilar = {} as Record<KayitTuru | 'bloblar', number>;
+    for (const tur of [...KAYIT_TURLERI, 'bloblar'] as const) sayilar[tur] = await istek(tx.objectStore(tur).count());
+    return sayilar;
+  });
+}
+
 /** Projenin işlem geçmişi, en yeni başta. */
 export async function gecmis(projeId: string, enCok = 100): Promise<Olay[]> {
   const hepsi = await islem([OLAYLAR], 'readonly', (tx) =>

@@ -261,6 +261,7 @@ button {
 .filtre,
 .proje-eylemler button,
 .kutu-eylemler button,
+.kutu-eylemler a.dugme,
 .depo-satiri button {
   min-height: 44px;
   padding: 0 16px;
@@ -941,4 +942,32 @@ a.rozet {
   font-size: 13px;
   font-weight: 500;
   color: var(--metin-ikincil);
+}
+
+/* Ayarlar (#/ayarlar) */
+.kutu-eylemler a.dugme {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.ayar-listesi {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.ayar-listesi > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+.ayar-listesi dt {
+  color: var(--metin-ikincil);
+}
+.ayar-listesi dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
 }

@@ -55,6 +55,8 @@ self.addEventListener('fetch', (o) => {
 export default defineConfig({
   base: './',
   plugins: [react(), servisCalisani()],
+  // Ayarlar ekranındaki derleme bilgisi: CI'da commit'in kısa kodu, yerelde 'yerel'.
+  define: { __DERLEME__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? 'yerel') },
   resolve: {
     alias: {
       '@drawnix/drawnix': join(drawnix, 'packages/drawnix/src/index.ts'),

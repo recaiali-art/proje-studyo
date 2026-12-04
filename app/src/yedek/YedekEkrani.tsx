@@ -4,6 +4,7 @@
 // ön yedeği indirilir (veri sözleşmesi). Yazma tek işlemdir; hata olursa hiçbir şey değişmez.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ayarOku, ayarYaz, listele } from '../cekirdek/komutlar';
+import { AYAR, ayarDegisti } from '../ayarlar/liste';
 import { hataCevir } from '../cekirdek/hatalar';
 import type { Proje } from '../cekirdek/sema';
 import {
@@ -64,7 +65,7 @@ export function YedekEkrani() {
     listele('projeler')
       .then((p) => setProjeler(p.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'))))
       .catch((h) => setHata(hataCevir(h).message));
-    ayarOku<string>('sonYedek')
+    ayarOku<string>(AYAR.sonYedek)
       .then((t) => setSonYedek(t ?? null))
       .catch(() => undefined);
   }, []);
@@ -85,8 +86,9 @@ export function YedekEkrani() {
       const { veri, manifest } = await yedekOlustur(kapsam);
       indir(veri, yedekDosyaAdi(manifest));
       if (kapsam.tur === 'tumu') {
-        await ayarYaz('sonYedek', manifest.createdAt);
+        await ayarYaz(AYAR.sonYedek, manifest.createdAt);
         setSonYedek(manifest.createdAt);
+        ayarDegisti();
       }
       setBilgi(`Yedek indirildi: ${manifest.sayilar.projeler} proje, ${manifest.sayilar.dosyalar} dosya.`);
     } catch (h) {
