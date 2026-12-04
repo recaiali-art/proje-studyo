@@ -30,6 +30,13 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - Tahta içeriği kaydı geçmişe satır yazmaz (her 400 ms'de bir satır olmasın diye). Değişmeyen içerik yazılmaz.
 - Aynı tahta iki sekmede açıksa, kaydeden sekme diğerlerine haber verir (BroadcastChannel); boşta olan sekme yeni sürümü yükler, kaydedilmemiş değişikliği olan sekme çakışma uyarısı görür.
 
+## Projeler (F3)
+
+- Yeni proje ilk tahtasıyla tek işlemde oluşur; tahtasız proje kalmaz.
+- Arşiv `durum: 'arsiv'` ile; geri almak `aktif` yapar, bağlı kayıtlara dokunulmaz.
+- `projeyiKaliciSil` yalnız arşivdeki projeyi, güncel `rev` ile ve bağlı tüm kayıtlar + geçmişiyle tek işlemde siler. Ekran önce `projeEtkisi` ile ne silineceğini gösterir.
+- Son açılan proje `ayarlar` deposunda (`sonProje`).
+
 ## Taşıma (v1 → v2)
 
 F0/F1'deki tek tahta (`tahtalar` deposu, `f0-deneme`) "İlk proje" adlı projenin "Tahta" panosuna taşınır, eski depo silinir. Taşıma tek işlemdir: yarıda hata olursa eski veri olduğu gibi kalır. Biçimi bozuk kayıt `karantina`'ya gider.

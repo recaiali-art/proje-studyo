@@ -61,6 +61,9 @@ jobs:
       - name: İnternetsiz yeniden açılış testi (F0-T06)
         run: python -I scripts/cevrimdisi_test.py app/dist cevrimdisi-sonuc
 
+      - name: Proje listesi testi (F3-T01–T05)
+        run: python -I scripts/projeler_test.py app/dist cevrimdisi-sonuc/projeler
+
       - name: Test çıktısını sakla
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

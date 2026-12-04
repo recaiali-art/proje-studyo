@@ -29,6 +29,7 @@ Kaynak: [app/src/belirtecler.css](../../app/src/belirtecler.css). Değişiklik o
 | `--secili-golge` | `rgba(255,190,40,.30)` | Seçili filtre gölgesi |
 | `--golge-kart` | `0 4px 14px rgba(30,30,60,.05)` | Sakin kart |
 | `--golge-yukselmis` | `0 14px 30px rgba(30,30,60,.12)` | Öne çıkan kart |
+| `--ortu` | `rgba(30,30,36,.35)` | Açılır pencere (form, onay) arkasındaki örtü |
 | `--yaricap-kucuk / orta / buyuk / pencere` | `12 / 16 / 18 / 28 px` | Köşeler |
 | Yazı tipi | Outfit 300/400/500/600 | Yerel paket `@fontsource/outfit` (OFL-1.1); uzak font yok (K-007) |
 
@@ -44,6 +45,14 @@ Yumuşak renk çiftleri (zemin / metin): pembe `#FFE3E9 / #C4163F`, sarı `#FFF3
 
 - Koyu tema yok; ileride ayrı karar.
 - Tuvaldeki çizim renkleri (seçim çerçevesi, zihin haritası temaları) Drawnix/Plait'in kendi renkleridir; belirteçlere bağlanmadı.
+
+## Proje listesi (F3)
+
+- Kartlar ızgarada (en az 280 px), çerçevesiz `--golge-kart`; üzerine gelince ya da içinde odak varken `--golge-yukselmis`.
+- Filtreler (Etkin / Arşiv / Tümü) seçiliyken `--secili` sarı dolgu + gölge ve `aria-pressed`.
+- "+ Yeni proje" tek ana eylem: `--vurgu` dolgu, renkli gölge. Kalıcı silme `--vurgu-metin` yazılı, onay penceresinde dolu vurgu.
+- Durum rozetleri yumuşak çiftlerle: aktif yeşil, beklemede sarı, tamamlandı mavi, arşiv gri; etiketler mavi.
+- Form ve onaylar `<dialog>` ile; tarayıcının alert/confirm pencereleri kullanılmaz.
 
 ## Drawnix araç çubukları
 

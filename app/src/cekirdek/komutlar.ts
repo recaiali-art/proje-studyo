@@ -7,7 +7,7 @@
 //  - Yazılan her kayıt şemadan geçer (F2-T06).
 //  - Projeye bağlı kayıt yalnız var olan projeye yazılır ve projesi değiştirilemez.
 import { DepoHatasi, hataCevir } from './hatalar';
-import { dogrula, TUR_ADI, type KayitTuru, type Kayitlar, type Olay, type Ortak } from './sema';
+import { dogrula, KAYIT_TURLERI, TUR_ADI, type KayitTuru, type Kayitlar, type Olay, type Ortak } from './sema';
 import { OLAYLAR, vtAc } from './vt';
 
 type Alanlar<T extends KayitTuru> = Omit<Kayitlar[T], keyof Ortak>;
@@ -192,4 +192,49 @@ export async function gecmis(projeId: string, enCok = 100): Promise<Olay[]> {
     istek(tx.objectStore(OLAYLAR).index('projeId').getAll(projeId) as IDBRequest<Olay[]>)
   );
   return hepsi.sort((a, b) => b.zaman.localeCompare(a.zaman)).slice(0, enCok);
+}
+
+/** Projeye bağlı kayıtların türe göre sayısı (kalıcı silme öncesi etkiyi göstermek için). */
+export async function projeEtkisi(projeId: string): Promise<Record<Exclude<KayitTuru, 'projeler'>, number>> {
+  const turler = KAYIT_TURLERI.filter((t): t is Exclude<KayitTuru, 'projeler'> => t !== 'projeler');
+  return islem(turler, 'readonly', async (tx) => {
+    const sayilar = {} as Record<Exclude<KayitTuru, 'projeler'>, number>;
+    for (const tur of turler) sayilar[tur] = await istek(tx.objectStore(tur).index('projeId').count(projeId));
+    return sayilar;
+  });
+}
+
+/**
+ * Arşivdeki projeyi ve ona bağlı tüm kayıtları (geçmiş dahil) tek işlemde siler.
+ * Geri alınamaz; ekran önce projeEtkisi ile ne silineceğini gösterip onay almalıdır.
+ * Dosya baytları ('bloblar') projeler arasında paylaşılabildiği için burada silinmez (F6).
+ */
+export async function projeyiKaliciSil(projeId: string, beklenenRev: number): Promise<void> {
+  await islem([...KAYIT_TURLERI, OLAYLAR], 'readwrite', async (tx) => {
+    const proje = (await istek(tx.objectStore('projeler').get(projeId))) as Kayitlar['projeler'] | undefined;
+    if (!proje) throw new DepoHatasi('bulunamadi', 'Proje bulunamadı; zaten silinmiş olabilir.');
+    if (proje.rev !== beklenenRev) {
+      throw new DepoHatasi('cakisma', 'Proje başka bir sekmede değişti; silinmedi. Yeniden yükleyip tekrar dene.');
+    }
+    if (proje.durum !== 'arsiv') {
+      throw new DepoHatasi('dogrulama', 'Yalnız arşivdeki proje kalıcı olarak silinebilir.');
+    }
+    for (const depo of [...KAYIT_TURLERI.filter((t) => t !== 'projeler'), OLAYLAR]) {
+      const anahtarlar = await istek(tx.objectStore(depo).index('projeId').getAllKeys(projeId));
+      for (const a of anahtarlar) await istek(tx.objectStore(depo).delete(a));
+    }
+    await istek(tx.objectStore('projeler').delete(projeId));
+  });
+}
+
+/** Küçük uygulama ayarları (ör. son açılan proje). */
+export async function ayarOku<T>(anahtar: string): Promise<T | undefined> {
+  const kayit = await islem(['ayarlar'], 'readonly', (tx) =>
+    istek(tx.objectStore('ayarlar').get(anahtar) as IDBRequest<{ anahtar: string; deger: T } | undefined>)
+  );
+  return kayit?.deger;
+}
+
+export async function ayarYaz<T>(anahtar: string, deger: T): Promise<void> {
+  await islem(['ayarlar'], 'readwrite', (tx) => istek(tx.objectStore('ayarlar').put({ anahtar, deger })));
 }

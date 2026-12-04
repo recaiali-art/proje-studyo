@@ -4,6 +4,8 @@ Pafta'nın (eski adıyla Proje Stüdyosu) ilk çalışan kabuğu: tek tahta, Ind
 
 ## Yapı
 
+- `src/projeler/`: proje listesi ekranı ve saf yardımcıları (arama, etiket, başlık).
+- `src/tahta/TahtaEkrani.tsx`: bir projenin tahtasını yükler ve sıralı kaydeder; proje değişince bekleyen değişiklik kendi panosuna yazılır.
 - `src/tahta/DrawnixTahta.tsx`: Drawnix adapter'ı ([K-004](../docs/kararlar.md)). Uygulama Drawnix'e yalnız buradan dokunur. Araç çubuklarının görünümü ve dar ekran düzeni yanındaki `drawnix-tema.css` dosyasında.
 - `src/cekirdek/`: ek paketsiz IndexedDB çekirdeği: kayıt türleri ve doğrulama, rev ile çakışma koruması, işlem geçmişi, v1→v2 taşıma, kalıcı depolama isteği ([K-005](../docs/kararlar.md), [çekirdek](../docs/cekirdek.md)). Testleri `test/` altında (`npm test`).
 - `vite.config.ts`: Drawnix kaynağını `../vendor/drawnix` içinden derler; derleme sonunda tüm dosyaları önbelleğe alan `sw.js` üretir ([K-006](../docs/kararlar.md)).
@@ -30,6 +32,7 @@ npm test                           # çekirdek birim testleri (F2)
 npm run build                      # dist/ üretir
 npm run preview                    # derlenmiş sürüm: http://127.0.0.1:4310
 python -I ../scripts/cevrimdisi_test.py dist cevrimdisi-sonuc
+python -I ../scripts/projeler_test.py dist projeler-sonuc
 ```
 
 Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir. `vendor/` ve `app/dist/` git'e girmez.
@@ -38,6 +41,6 @@ Servis çalışanı yalnız derlenmiş sürümde (`build` / `preview`) etkindir.
 
 - Drawnix araç çubukları belirteçlere bağlı ve dar ekranda iki satıra iner (`src/tahta/drawnix-tema.css`); yalnız otomatik ekran görüntüsüyle denendi, gerçek tablette doğrulanmadı.
 - Menüde yalnız Tahta etkin; diğerleri ilgili aşamaya kadar devre dışı.
-- Ekranda şimdilik ilk projenin ilk tahtası açılır. Çekirdek tüm bölümlerin kayıtlarını tutabilir; proje listesi F3'te, bölüm ekranları F5–F9'da gelir.
+- Proje listesi (F3): oluştur, düzenle, ara, Etkin/Arşiv/Tümü, arşivle, geri al, kalıcı sil (yalnız arşivden, etkiyi gösteren onayla). Adres `#/projeler` ya da `#/p/<proje>`; boş adres son açılan projenin tahtasını açar. Her projenin şimdilik bir tahtası var; çoklu tahta F4'te. Bölüm ekranları (fikir/not, karar, sürüm, prompt, dosya) sonraki PR'larda.
 - Paket büyük (yaklaşık 4,5 MB, çoğu Mermaid); bölme ve performans bütçesi F1+ işi.
 - Tarayıcı kalıcı depolama izni vermezse arayüz uyarır; dışa yedek F11'de.
