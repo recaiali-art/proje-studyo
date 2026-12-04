@@ -1,6 +1,6 @@
 # Proje kaydı
 
-Güncelleme: 2026-12-03. Kalıcı durum kaynağı bu depodur.
+Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 ## Mevcut durum
 
@@ -15,14 +15,15 @@ Güncelleme: 2026-12-03. Kalıcı durum kaynağı bu depodur.
 - Mimari kararlar verildi: adapter + sabit Drawnix, IndexedDB, kurulabilir PWA (tek HTML bırakıldı), otomatik ağ yok. [Kararlar](docs/kararlar.md) K-004–K-007.
 - İlk uygulama kodu [app/](app/README.md): Drawnix adapter'ı, IndexedDB kaydı ve kurulabilir PWA. [Hazırlama betiği](scripts/drawnix-hazirla.mjs) sabit Drawnix commit'ini yama 0001 ve depodaki kilitle kurar. İnternetsiz yeniden açılış testi (F0-T06) geçti: sunucu kapalı ve çevrimdışıyken yeniden yükleme ve yeni sekmede tahta verisi geri geldi, dış istek yok. CI'da `uygulama` işi aynı testi çalıştırır.
 - Yama 0001'de katex 0.18.11 (npm'de kullanımdan kaldırılmış) ^0.19.1 ile değiştirildi; tüm kontroller yeniden geçti.
-- F1 başladı: görsel stil kararı [K-008](docs/kararlar.md) "D · Referanstan" (kullanıcının paylaştığı dashboard görselinden uyarlandı). Belirteçler [tasarım/stil](docs/tasarim/stil.md); kabuğa giydirildi (ikonlu sol menü, iki kalınlıklı başlık, rozetler, gölgeli tahta kartı, yerel Outfit fontu). İnternetsiz açılış testi yeniden geçti. F0 kabulü kullanıcı cihazındaki tekrarı bekliyor.
+- F1 başladı: görsel stil kararı [K-008](docs/kararlar.md) "D · Referanstan" (kullanıcının paylaştığı dashboard görselinden uyarlandı). Belirteçler [tasarım/stil](docs/tasarim/stil.md); kabuğa giydirildi (ikonlu sol menü, iki kalınlıklı başlık, rozetler, gölgeli tahta kartı, yerel Outfit fontu). İnternetsiz açılış testi yeniden geçti.
 - Kolay açılış, kullanıcı seçimi (2026-12-03, İCON yöntemi): GitHub Pages yayını (elle başlatılır, lisans incelemesi bitene kadar otomatik değil) + çift tık `proje-studyo-baslat.bat`. Pages'in depo ayarlarında açılması (Source: GitHub Actions) kullanıcı işi.
 - F1: Drawnix arayüzü Türkçe, [yama 0002](docs/yamalar/README.md) ile (Drawnix'in kendi çeviri sistemine `tr` dili; adapter `initialLanguage: 'tr'`). Hazırlama betiği yamaları sırayla uygular ve Windows'ta CRLF sorununu önler. İnternetsiz test Türkçe arayüzü de doğrular.
 - F1: Drawnix araç çubukları belirteçlere bağlandı ve dar ekran/tablet düzeni düzeltildi; yalnız uygulama CSS'i ([drawnix-tema.css](app/src/tahta/drawnix-tema.css)), yeni yama yok. Kabuğun `.menu` sınıfı Drawnix menüsüne sızdığı için `.ana-menu` oldu. Masaüstü, dar pencere, iPad dikey/yatay ve telefon ekran görüntüleriyle bulutta denendi; internetsiz test geçti. Gerçek tablette deneme kullanıcıda.
 - Üretim lisans/SBOM incelemesi tamamlandı (2026-12-03, [lisans/README](docs/lisans/README.md)): derlemeye giren 125 bileşen, GPL/LGPL/AGPL yok, uyumsuz lisans yok. elkjs 0.9.3 (EPL-2.0) bildirimle dağıtılır ([K-015](docs/kararlar.md)). Lisans metinleri `app/public/ucuncu-taraf-lisanslari.txt` ile dağıtıma girer; `scripts/sbom-uret.mjs --denetle` güncelliği kontrol eder (CI'a eklenmesi önerildi). F0-T02 başarılı.
 - Açık kararlar seçenek kartlarıyla verildi (2026-12-03, [K-009–K-013](docs/kararlar.md)): Windows Chrome/Edge + Android tablet Chrome; dosya limitleri 25/20/250 MiB; performans bütçesi 6 MB paket, tablette 3 sn ilk açılış; SVG/PDF şimdilik yok; özgün kod MIT ([LICENSE](LICENSE)). Kalıcı ad "Pafta" (K-014); başlık/manifest güncellemesi ayrı PR, depo adı ve Pages adresi şimdilik aynı.
+- **F0 kabul edildi (2026-12-04).** Kullanıcı Windows bilgisayarında Chrome ile Pages adresinden ([recaiali-art.github.io/proje-studyo](https://recaiali-art.github.io/proje-studyo/)) Pafta'yı PWA olarak kurdu, tahtaya not ekledi; internet kesikken uygulamayı iki kez kapatıp açtı: uygulama açıldı, notlar duruyordu, hata görülmedi. F0-T06 kullanıcı cihazında da başarılı ([F0 kaydı](docs/f0-dogrulama.md)).
 - K-010/K-011 koda bağlandı (2026-12-03): dosya limitleri uygulamada Türkçe uyarıyla, dist ≤ 6 MB CI'da denetleniyor (bugün 4,79 MB). Açılış süresi CI'da 4x yavaş işlemciyle vekil olarak ölçülür (bilgi; ilk açılış ~1 sn, internetsiz ~0,4 sn); gerçek tablet ölçümü kullanıcıda.
 
 ## Sıradaki iş
 
-F0 kabulü için: kullanıcının Windows bilgisayarında kabuğu kurup internetsiz açılışı kendisinin denemesi. F1'de sırada: araç çubuğu düzeninin kullanıcının tabletinde denenmesi; `uygulama` CI kontrolünün zorunlu yapılması.
+F1'de sırada: araç çubuğu düzeninin kullanıcının tabletinde denenmesi; `uygulama` CI kontrolünün zorunlu yapılması.

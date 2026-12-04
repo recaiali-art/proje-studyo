@@ -1,6 +1,6 @@
 # F0 doğrulama kaydı
 
-Güncelleme: 2026-12-01. Referans: Drawnix `b138ff867943ddff6c4c79560e10ab6ee3b5600e`. **F0 kabul edilmedi.**
+Güncelleme: 2026-12-04. Referans: Drawnix `b138ff867943ddff6c4c79560e10ab6ee3b5600e`. **F0 kabul edildi (2026-12-04).**
 
 ## Kurulum, derleme ve test
 
@@ -66,11 +66,12 @@ Kalan: tüm bağımlılık audit'i 69 kayıt; 6 kritik kaydın hepsi geliştirme
 | F0-T03 | BAŞARILI | Node 26 (Windows) ve 2026-12-03 Node 20.20.2 (Linux) ile scripts kapalı kurulum/build/test |
 | F0-T04 | BAŞARILI | Lint, format, 29 birim testi; tüm e2e tarayıcı matrisi çalıştırılmadı |
 | F0-T05 | BAŞARILI (prototip) | 2026-12-03 [app/](../app/README.md) adapter'ı; Drawnix kaynağı değiştirilmeden derlendi |
-| F0-T06 | BAŞARILI (bulut, Chromium) | PWA: sunucu kapalı + çevrimdışı yeniden yükleme ve yeni sekme; dış istek yok. Tek HTML K-006 ile kapsam dışı. Kullanıcı cihazında tekrar bekliyor |
+| F0-T06 | BAŞARILI (bulut, Chromium) | PWA: sunucu kapalı + çevrimdışı yeniden yükleme ve yeni sekme; dış istek yok. Tek HTML K-006 ile kapsam dışı |
+| F0-T06 (kullanıcı) | BAŞARILI | 2026-12-04, Windows + Chrome: Pages adresinden kurulu PWA; internet kesikken iki kez kapatıp açma, tahta notları geri geldi, hata yok. Kullanıcının elle gözlemi; dış istek sayımı bu denemede yapılmadı (bulut testinde yapıldı) |
 
 ## Düzeltme sırası
 
 1. ~~Güvenlik açıklarını gider~~ — 2026-12-03 yama 0001 ile üretim kapsamı 0; geliştirme araçlarındaki kayıtlar ürün kabuğunda ele alınacak.
 2. ~~Sabit Node sürümüyle temiz tekrar üretim, üretim bundle/SBOM ve lisans bildirimlerini tamamla.~~ — 2026-12-03 [lisans/SBOM](lisans/README.md).
 3. Analitiksiz küçük ürün kabuğu ve adapter ile pano kaydı/proje izolasyonunu doğrula.
-4. Offline yeniden açılış ve tek HTML fizibilitesini test et; F0 kabulünü sonuçlandır. F1–F12 başlamadı.
+4. ~~Offline yeniden açılış ve tek HTML fizibilitesini test et; F0 kabulünü sonuçlandır.~~ — 2026-12-04 kullanıcı cihazında PWA ile geçti; tek HTML K-006 ile kapsam dışı. F0 kabul edildi.
