@@ -27,6 +27,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F3 proje listesi** (2026-12-04, PR): projeler ekranı, proje başına tahta, arşiv/geri al, onaylı kalıcı silme, son proje hatırlanır. 23 birim testi ve tarayıcı testi `scripts/projeler_test.py` (F3-T01–T05, masaüstü + tablet dikey) bulutta geçti; internetsiz test geçti.
 
+- **F5 fikir ve notlar** (2026-12-04, PR; kullanıcı bölümler arasında önce bunu seçti): projede Notlar bölümü, arama, filtre, çöp kutusu. 30 birim testi ve `scripts/notlar_test.py` (15 adım, masaüstü + tablet dikey) bulutta geçti.
+
 ## Sıradaki iş
 
-F3 PR'ının birleşmesi; kullanıcı uygulamada Minik Sofra, Kese ve K&B projelerini oluşturur. Ardından bölümler tek tek: fikir/not, karar, sürüm, prompt, dosya (sırası kullanıcıya sorulur).
+F5 PR'ının birleşmesi; kullanıcı uygulamada Minik Sofra, Kese ve K&B projelerini oluşturur. Sonraki bölüm kullanıcıya sorulur: kararlar, promptlar ya da sürümler/dosyalar.

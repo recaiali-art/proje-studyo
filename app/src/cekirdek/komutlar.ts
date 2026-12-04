@@ -82,6 +82,12 @@ function ozetMetni(kayit: Record<string, unknown>): string {
 }
 
 /** `id` verilmezse üretilir; aynı işlemde birbirine bağlı kayıtlar için önceden verilebilir. */
+function eylemAdi(d: { copte?: boolean }): string {
+  if (d.copte === true) return 'çöpe atıldı';
+  if (d.copte === false) return 'çöpten çıkarıldı';
+  return 'güncellendi';
+}
+
 export type YeniKayit = { [T in KayitTuru]: { tur: T; alanlar: Alanlar<T>; id?: string } }[KayitTuru];
 
 /**
@@ -163,7 +169,7 @@ export async function guncelle<T extends KayitTuru>(
         komut: 'guncelle',
         kayitTuru: tur,
         kayitId: id,
-        ozet: `${TUR_ADI[tur]} güncellendi: ${ozetMetni(yeni as Record<string, unknown>)}`,
+        ozet: `${TUR_ADI[tur]} ${eylemAdi(degisiklik as { copte?: boolean })}: ${ozetMetni(yeni as Record<string, unknown>)}`,
       });
     }
     return yeni;
@@ -237,4 +243,27 @@ export async function ayarOku<T>(anahtar: string): Promise<T | undefined> {
 
 export async function ayarYaz<T>(anahtar: string, deger: T): Promise<void> {
   await islem(['ayarlar'], 'readwrite', (tx) => istek(tx.objectStore('ayarlar').put({ anahtar, deger })));
+}
+
+/**
+ * Çöpteki bir kaydı kalıcı olarak siler (projeler için projeyiKaliciSil kullanılır).
+ * Silme önce çöpe: çöpte olmayan kayıt silinmez. Geçmişe bir satır yazılır.
+ */
+export async function kaliciSil(tur: Exclude<KayitTuru, 'projeler'>, id: string, beklenenRev: number): Promise<void> {
+  await islem([tur, OLAYLAR], 'readwrite', async (tx) => {
+    const kayit = (await istek(tx.objectStore(tur).get(id))) as (Kayitlar[typeof tur] & { copte?: boolean }) | undefined;
+    if (!kayit) throw new DepoHatasi('bulunamadi', `${TUR_ADI[tur]} bulunamadı; zaten silinmiş olabilir.`);
+    if (kayit.rev !== beklenenRev) {
+      throw new DepoHatasi('cakisma', `${TUR_ADI[tur]} başka bir sekmede değişti; silinmedi. Yeniden yükleyip tekrar dene.`);
+    }
+    if (!kayit.copte) throw new DepoHatasi('dogrulama', 'Önce çöpe at; yalnız çöpteki kayıt kalıcı olarak silinir.');
+    await istek(tx.objectStore(tur).delete(id));
+    await olayYaz(tx, {
+      projeId: kayit.projeId,
+      komut: 'sil',
+      kayitTuru: tur,
+      kayitId: id,
+      ozet: `${TUR_ADI[tur]} kalıcı olarak silindi: ${ozetMetni(kayit as Record<string, unknown>)}`,
+    });
+  });
 }

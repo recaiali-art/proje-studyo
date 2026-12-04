@@ -37,6 +37,12 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - `projeyiKaliciSil` yalnız arşivdeki projeyi, güncel `rev` ile ve bağlı tüm kayıtlar + geçmişiyle tek işlemde siler. Ekran önce `projeEtkisi` ile ne silineceğini gösterir.
 - Son açılan proje `ayarlar` deposunda (`sonProje`).
 
+## Çöp kutusu (F5)
+
+- Projeye bağlı kayıtlarda isteğe bağlı `copte` alanı: silme önce çöpe. Çöpe atma ve geri alma `guncelle` ile yapılır; geçmişe "çöpe atıldı / çöpten çıkarıldı" yazılır.
+- `kaliciSil(tur, id, rev)` yalnız çöpteki kaydı, güncel `rev` ile siler ve geçmişe `sil` satırı yazar.
+- Şema sürümü değişmedi (alan isteğe bağlı); eski kayıtlar olduğu gibi geçerli.
+
 ## Taşıma (v1 → v2)
 
 F0/F1'deki tek tahta (`tahtalar` deposu, `f0-deneme`) "İlk proje" adlı projenin "Tahta" panosuna taşınır, eski depo silinir. Taşıma tek işlemdir: yarıda hata olursa eski veri olduğu gibi kalır. Biçimi bozuk kayıt `karantina`'ya gider.

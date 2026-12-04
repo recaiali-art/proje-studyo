@@ -5,20 +5,23 @@ import { hataCevir } from './cekirdek/hatalar';
 import type { Proje } from './cekirdek/sema';
 import { TahtaEkrani, KAYIT_METNI, type Kayit } from './tahta/TahtaEkrani';
 import { ProjelerEkrani } from './projeler/ProjelerEkrani';
+import { NotlarEkrani } from './notlar/NotlarEkrani';
 import { baslikBol } from './projeler/liste';
 import * as I from './ikonlar';
 
-// Kabuk ve gezinme. Adres: #/projeler (liste) ya da #/p/<projeId> (projenin tahtası).
+// Kabuk ve gezinme. Adres: #/projeler (liste), #/p/<projeId> (projenin tahtası),
+// #/p/<projeId>/notlar (fikir ve notlar).
 // Adres boşsa son açılan proje (yoksa ilk proje) açılır.
 // Görsel dil K-008 (D · Referanstan).
 
-type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'tahta'; projeId: string };
+type ProjeEkrani = 'tahta' | 'notlar';
+type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: ProjeEkrani; projeId: string };
 
 function rotaOku(): Rota {
   const h = window.location.hash;
   if (h === '#/projeler') return { ekran: 'projeler' };
-  const m = /^#\/p\/([0-9a-f-]{36})$/i.exec(h);
-  if (m) return { ekran: 'tahta', projeId: m[1] };
+  const m = /^#\/p\/([0-9a-f-]{36})(\/notlar)?$/i.exec(h);
+  if (m) return { ekran: m[2] ? 'notlar' : 'tahta', projeId: m[1] };
   return { ekran: 'baslangic' };
 }
 
@@ -102,7 +105,7 @@ export function App() {
   }, [rota]);
 
   // Tahta ekranı: projeyi yükle; yoksa ya da arşivdeyse listeye dön.
-  const projeId = rota.ekran === 'tahta' ? rota.projeId : null;
+  const projeId = rota.ekran === 'tahta' || rota.ekran === 'notlar' ? rota.projeId : null;
   useEffect(() => {
     if (!projeId) {
       setProje(null);
@@ -136,13 +139,21 @@ export function App() {
 
   const projeAc = useCallback((id: string) => git(`#/p/${id}`), []);
 
+  const etkinProje = projeId ?? sonProjeId;
   const menu: MenuOgesi[] = [
     { ad: 'Projeler', ikon: <I.Projeler />, adres: '#/projeler', secili: rota.ekran === 'projeler' },
     {
       ad: 'Tahta',
       ikon: <I.Tahta />,
-      adres: projeId ? `#/p/${projeId}` : sonProjeId ? `#/p/${sonProjeId}` : undefined,
+      adres: etkinProje ? `#/p/${etkinProje}` : undefined,
       secili: rota.ekran === 'tahta',
+      ne_zaman: 'önce bir proje aç',
+    },
+    {
+      ad: 'Notlar',
+      ikon: <I.Notlar />,
+      adres: etkinProje ? `#/p/${etkinProje}/notlar` : undefined,
+      secili: rota.ekran === 'notlar',
       ne_zaman: 'önce bir proje aç',
     },
     { ad: 'Kararlar', ikon: <I.Kararlar />, ne_zaman: 'sonraki aşamada gelecek' },
@@ -150,8 +161,9 @@ export function App() {
     { ad: 'Ayarlar', ikon: <I.Ayarlar />, ne_zaman: 'sonraki aşamada gelecek' },
   ];
 
-  const tahtaAcik = rota.ekran === 'tahta' && proje?.id === projeId;
-  const [kalin, ince] = tahtaAcik && proje ? baslikBol(proje.ad) : ['Proje', 'Listesi'];
+  const projeAcik = projeId !== null && proje?.id === projeId;
+  const tahtaAcik = projeAcik && rota.ekran === 'tahta';
+  const [kalin, ince] = projeAcik && proje ? baslikBol(proje.ad) : ['Proje', 'Listesi'];
 
   return (
     <div className="dis">
@@ -171,7 +183,7 @@ export function App() {
 
         <main className="calisma">
           <header className="ust">
-            {rota.ekran === 'tahta' && (
+            {projeId && (
               <a className="geri" href="#/projeler" aria-label="Projelere dön">
                 ‹
               </a>
@@ -179,7 +191,7 @@ export function App() {
             <h1>
               {kalin} {ince && <span className="ince">{ince}</span>}
             </h1>
-            <span className="rozet sari">Pafta · F3</span>
+            <span className="rozet sari">Pafta · F5</span>
             <div className="durumlar">
               {tahtaAcik && (
                 <span className="rozet" role="status" data-kayit={kayit}>
@@ -207,6 +219,7 @@ export function App() {
 
           {rota.ekran === 'projeler' && <ProjelerEkrani onAc={projeAc} />}
           {tahtaAcik && proje && <TahtaEkrani key={proje.id} projeId={proje.id} onKayit={setKayit} />}
+          {projeAcik && proje && rota.ekran === 'notlar' && <NotlarEkrani key={proje.id} projeId={proje.id} />}
         </main>
       </div>
     </div>

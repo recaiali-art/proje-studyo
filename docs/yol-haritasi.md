@@ -1,6 +1,6 @@
 # Güncel yol haritası
 
-Belge başlangıcı: PR #1 ile birleştirildi. F0: kabul edildi (2026-12-04; [F0 kaydı](f0-dogrulama.md)). F1: sürüyor. F2: çekirdek birleşti (PR #17, 2026-12-04; [çekirdek](cekirdek.md)). F3: proje listesi PR'ı açıldı (2026-12-04). F4–F12: başlamadı.
+Belge başlangıcı: PR #1 ile birleştirildi. F0: kabul edildi (2026-12-04; [F0 kaydı](f0-dogrulama.md)). F1: sürüyor. F2: çekirdek birleşti (PR #17, 2026-12-04; [çekirdek](cekirdek.md)). F3: proje listesi birleşti (PR #18, 2026-12-04). F5: fikir ve notlar PR'ı açıldı (2026-12-04; F4'ten önce, kullanıcı seçimi). F4, F6–F12: başlamadı.
 
 F0'da kalanlar: tüm üretim lisans/SBOM incelemesi ve internetsiz açılışın kullanıcı cihazında tekrarı. Adapter kabuğu ve bulutta internetsiz açılış 2026-12-03'te geçti; tek HTML K-006 ile kapsamdan çıktı. [Kanıt ve durum](f0-dogrulama.md).
 
