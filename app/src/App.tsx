@@ -1,61 +1,69 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { DrawnixTahta, type TahtaVerisi } from './tahta/DrawnixTahta';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { kaliciDepolamaIste } from './cekirdek/vt';
-import { guncelle, listele, oku, topluEkle } from './cekirdek/komutlar';
+import { ayarOku, ayarYaz, listele, oku, topluEkle } from './cekirdek/komutlar';
 import { hataCevir } from './cekirdek/hatalar';
-import type { Pano } from './cekirdek/sema';
-import { SINIR, boyutYaz, tahtaBoyutu } from './dosya-siniri';
+import type { Proje } from './cekirdek/sema';
+import { TahtaEkrani, KAYIT_METNI, type Kayit } from './tahta/TahtaEkrani';
+import { ProjelerEkrani } from './projeler/ProjelerEkrani';
+import { baslikBol } from './projeler/liste';
 import * as I from './ikonlar';
 
-// Kabuk: şimdilik ilk projenin ilk tahtası. Proje listesi F3'te gelir.
+// Kabuk ve gezinme. Adres: #/projeler (liste) ya da #/p/<projeId> (projenin tahtası).
+// Adres boşsa son açılan proje (yoksa ilk proje) açılır.
 // Görsel dil K-008 (D · Referanstan).
-type Kayit = 'yukleniyor' | 'kaydedildi' | 'kaydediliyor' | 'hata' | 'cakisma';
 
-const KAYIT_METNI: Record<Kayit, string> = {
-  yukleniyor: 'Yükleniyor…',
-  kaydediliyor: 'Kaydediliyor…',
-  kaydedildi: 'Kaydedildi',
-  hata: 'Kaydedilemedi',
-  cakisma: 'Başka sekmede değişti',
+type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'tahta'; projeId: string };
+
+function rotaOku(): Rota {
+  const h = window.location.hash;
+  if (h === '#/projeler') return { ekran: 'projeler' };
+  const m = /^#\/p\/([0-9a-f-]{36})$/i.exec(h);
+  if (m) return { ekran: 'tahta', projeId: m[1] };
+  return { ekran: 'baslangic' };
+}
+
+const git = (adres: string, yerine = false) => {
+  if (yerine) {
+    history.replaceState(null, '', adres);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  } else {
+    window.location.hash = adres.slice(1);
+  }
 };
 
-/** İlk açılışta (hiç proje yoksa) boş bir proje ve tahtası oluşturur. */
-async function ilkTahtayiAc(): Promise<Pano> {
-  const projeler = (await listele('projeler'))
+/** Açılışta gidilecek proje: son açılan, yoksa en eski etkin proje, o da yoksa yeni "İlk proje". */
+async function baslangicProjesi(): Promise<string> {
+  const etkin = (await listele('projeler'))
     .filter((p) => p.durum !== 'arsiv')
     .sort((a, b) => a.olusturma.localeCompare(b.olusturma));
-  for (const proje of projeler) {
-    const panolar = (await listele('panolar', proje.id)).sort((a, b) => a.olusturma.localeCompare(b.olusturma));
-    if (panolar[0]) return panolar[0];
-  }
+  const son = await ayarOku<string>('sonProje');
+  if (son && etkin.some((p) => p.id === son)) return son;
+  if (etkin[0]) return etkin[0].id;
   const projeId = crypto.randomUUID();
-  const [, pano] = await topluEkle([
+  await topluEkle([
     { tur: 'projeler', id: projeId, alanlar: { ad: 'İlk proje', aciklama: '', durum: 'aktif', etiketler: [] } },
     { tur: 'panolar', alanlar: { projeId, ad: 'Tahta', motor: 'drawnix', icerik: { children: [] } } },
   ]);
-  return pano as Pano;
+  return projeId;
 }
 
-type MenuOgesi = { ad: string; ikon: ReactNode; etkin?: boolean; ne_zaman?: string };
-const MENU: MenuOgesi[] = [
-  { ad: 'Projeler', ikon: <I.Projeler />, ne_zaman: 'F2' },
-  { ad: 'Tahta', ikon: <I.Tahta />, etkin: true },
-  { ad: 'Kararlar', ikon: <I.Kararlar />, ne_zaman: 'F2' },
-  { ad: 'Promptlar', ikon: <I.Promptlar />, ne_zaman: 'F2' },
-  { ad: 'Ayarlar', ikon: <I.Ayarlar />, ne_zaman: 'F1' },
-];
+type MenuOgesi = { ad: string; ikon: ReactNode; adres?: string; secili?: boolean; ne_zaman?: string };
 
 function MenuDugmesi({ oge }: { oge: MenuOgesi }) {
-  if (oge.etkin) {
+  if (oge.adres) {
     return (
-      <a className="menu-ogesi secili" href="./" aria-current="page">
+      <a
+        className={`menu-ogesi${oge.secili ? ' secili' : ''}`}
+        href={oge.adres}
+        aria-current={oge.secili ? 'page' : undefined}
+      >
         {oge.ikon}
         <span>{oge.ad}</span>
       </a>
     );
   }
   return (
-    <button className="menu-ogesi" type="button" disabled title={`${oge.ad}: ${oge.ne_zaman} aşamasında gelecek`}>
+    <button className="menu-ogesi" type="button" disabled title={`${oge.ad}: ${oge.ne_zaman}`}>
       {oge.ikon}
       <span>{oge.ad}</span>
     </button>
@@ -63,125 +71,87 @@ function MenuDugmesi({ oge }: { oge: MenuOgesi }) {
 }
 
 export function App() {
-  const [deger, setDeger] = useState<TahtaVerisi | null>(null);
+  const [rota, setRota] = useState<Rota>(rotaOku);
+  const [proje, setProje] = useState<Proje | null>(null);
+  const [sonProjeId, setSonProjeId] = useState<string | null>(null);
   const [kayit, setKayit] = useState<Kayit>('yukleniyor');
-  const [kayitHatasi, setKayitHatasi] = useState<string | null>(null);
+  const [acilisHatasi, setAcilisHatasi] = useState<string | null>(null);
   const [cevrimdisiHazir, setCevrimdisiHazir] = useState(false);
   const [kalici, setKalici] = useState<boolean | null>(null);
-  const [uyari, setUyari] = useState<string | null>(null);
-  const [tahtaBuyuk, setTahtaBuyuk] = useState<number | null>(null);
-  const zamanlayici = useRef<number | undefined>(undefined);
-  // Kayıt sırası: aynı anda tek yazma; yazarken gelen son değişiklik bekletilir.
-  // Böylece her yazma bir öncekinin rev'iyle yapılır ve yanlış çakışma oluşmaz.
-  const pano = useRef<{ id: string; rev: number; json: string } | null>(null);
-  // Başka sekmeden gelen yeni sürüm tahtayı yeniden kurar.
-  const [tahtaAnahtari, setTahtaAnahtari] = useState(0);
-  const bekleyen = useRef<TahtaVerisi | null>(null);
-  const yaziliyor = useRef(false);
-  const kanal = useRef<BroadcastChannel | null>(null);
-
-  // Aynı tahta birden çok sekmede açıksa: bir sekme kaydedince boştaki diğerleri
-  // yeni sürümü yükler. Kaydedilmemiş değişikliği olan sekme yüklemez; onun
-  // yazması çakışma olarak görünür (F2-T04), sessizce ezilmez.
-  useEffect(() => {
-    if (typeof BroadcastChannel === 'undefined') return;
-    const k = new BroadcastChannel('pafta-kayit');
-    kanal.current = k;
-    k.onmessage = (o: MessageEvent<{ panoId: string; rev: number }>) => {
-      const p = pano.current;
-      if (!p || o.data.panoId !== p.id || o.data.rev <= p.rev) return;
-      if (bekleyen.current || yaziliyor.current) return;
-      oku('panolar', p.id)
-        .then((yeni) => {
-          if (!yeni || yeni.rev <= p.rev || bekleyen.current || yaziliyor.current) return;
-          pano.current = { id: yeni.id, rev: yeni.rev, json: JSON.stringify(yeni.icerik) };
-          setDeger(yeni.icerik);
-          setTahtaAnahtari((n) => n + 1);
-          setKayit('kaydedildi');
-          setKayitHatasi(null);
-        })
-        .catch(() => undefined);
-    };
-    return () => {
-      k.close();
-      kanal.current = null;
-    };
-  }, []);
 
   useEffect(() => {
-    ilkTahtayiAc()
-      .then((p) => {
-        pano.current = { id: p.id, rev: p.rev, json: JSON.stringify(p.icerik) };
-        setDeger(p.icerik);
-        setKayit('kaydedildi');
-      })
-      .catch((h) => {
-        setKayitHatasi(hataCevir(h).message);
-        setKayit('hata');
-      });
+    const degisti = () => setRota(rotaOku());
+    window.addEventListener('hashchange', degisti);
     kaliciDepolamaIste().then(setKalici).catch(() => setKalici(false));
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.ready.then(() => setCevrimdisiHazir(true)).catch(() => undefined);
     }
+    return () => window.removeEventListener('hashchange', degisti);
   }, []);
 
-  const yaz = useCallback(async () => {
-    if (yaziliyor.current || !pano.current) return;
-    yaziliyor.current = true;
-    try {
-      while (bekleyen.current && pano.current) {
-        const icerik = bekleyen.current;
-        bekleyen.current = null;
-        // Değişmemiş içeriği yazma (Drawnix seçim gibi olaylarda da haber verir).
-        const json = JSON.stringify(icerik);
-        if (json === pano.current.json) {
-          setKayit('kaydedildi');
-          continue;
-        }
-        // K-010: pano 20 MiB'ı aşarsa veri kaybolmasın diye yine kaydedilir, ama uyarılır.
-        const boyut = tahtaBoyutu(icerik);
-        setTahtaBuyuk(boyut > SINIR.panoJson ? boyut : null);
-        try {
-          const yeni = await guncelle('panolar', pano.current.id, pano.current.rev, { icerik }, { gecmis: false });
-          pano.current.rev = yeni.rev;
-          pano.current.json = json;
-          kanal.current?.postMessage({ panoId: yeni.id, rev: yeni.rev });
-          if (!bekleyen.current) {
-            setKayit('kaydedildi');
-            setKayitHatasi(null);
-          }
-        } catch (h) {
-          const hata = hataCevir(h);
-          // Yazılamayan değişiklik kaybolmasın: daha yenisi yoksa yeniden denemek için geri koy.
-          if (!bekleyen.current) bekleyen.current = icerik;
-          setKayit(hata.tur === 'cakisma' ? 'cakisma' : 'hata');
-          setKayitHatasi(hata.message);
+  // Boş adres: başlangıç projesine yönlendir.
+  useEffect(() => {
+    if (rota.ekran !== 'baslangic') return;
+    let iptal = false;
+    baslangicProjesi()
+      .then((id) => !iptal && git(`#/p/${id}`, true))
+      .catch((h) => !iptal && setAcilisHatasi(hataCevir(h).message));
+    return () => {
+      iptal = true;
+    };
+  }, [rota]);
+
+  // Tahta ekranı: projeyi yükle; yoksa ya da arşivdeyse listeye dön.
+  const projeId = rota.ekran === 'tahta' ? rota.projeId : null;
+  useEffect(() => {
+    if (!projeId) {
+      setProje(null);
+      return;
+    }
+    let iptal = false;
+    setKayit('yukleniyor');
+    oku('projeler', projeId)
+      .then((p) => {
+        if (iptal) return;
+        if (!p || p.durum === 'arsiv') {
+          git('#/projeler', true);
           return;
         }
-      }
-    } finally {
-      yaziliyor.current = false;
-    }
-  }, []);
-
-  const degisti = useCallback(
-    (yeni: TahtaVerisi) => {
-      bekleyen.current = yeni;
-      setKayit((k) => (k === 'cakisma' ? k : 'kaydediliyor'));
-      window.clearTimeout(zamanlayici.current);
-      zamanlayici.current = window.setTimeout(() => void yaz(), 400);
-    },
-    [yaz]
-  );
-
-  // Kaydedilmemiş değişiklik varken sayfa kapanırsa tarayıcı uyarsın.
-  useEffect(() => {
-    const kapanis = (o: BeforeUnloadEvent) => {
-      if (bekleyen.current) o.preventDefault();
+        setProje(p);
+        setSonProjeId(p.id);
+        void ayarYaz('sonProje', p.id).catch(() => undefined);
+      })
+      .catch((h) => !iptal && setAcilisHatasi(hataCevir(h).message));
+    return () => {
+      iptal = true;
     };
-    window.addEventListener('beforeunload', kapanis);
-    return () => window.removeEventListener('beforeunload', kapanis);
-  }, []);
+  }, [projeId]);
+
+  useEffect(() => {
+    if (sonProjeId) return;
+    ayarOku<string>('sonProje')
+      .then((id) => id && setSonProjeId(id))
+      .catch(() => undefined);
+  }, [sonProjeId]);
+
+  const projeAc = useCallback((id: string) => git(`#/p/${id}`), []);
+
+  const menu: MenuOgesi[] = [
+    { ad: 'Projeler', ikon: <I.Projeler />, adres: '#/projeler', secili: rota.ekran === 'projeler' },
+    {
+      ad: 'Tahta',
+      ikon: <I.Tahta />,
+      adres: projeId ? `#/p/${projeId}` : sonProjeId ? `#/p/${sonProjeId}` : undefined,
+      secili: rota.ekran === 'tahta',
+      ne_zaman: 'önce bir proje aç',
+    },
+    { ad: 'Kararlar', ikon: <I.Kararlar />, ne_zaman: 'sonraki aşamada gelecek' },
+    { ad: 'Promptlar', ikon: <I.Promptlar />, ne_zaman: 'sonraki aşamada gelecek' },
+    { ad: 'Ayarlar', ikon: <I.Ayarlar />, ne_zaman: 'sonraki aşamada gelecek' },
+  ];
+
+  const tahtaAcik = rota.ekran === 'tahta' && proje?.id === projeId;
+  const [kalin, ince] = tahtaAcik && proje ? baslikBol(proje.ad) : ['Proje', 'Listesi'];
 
   return (
     <div className="dis">
@@ -190,15 +160,10 @@ export function App() {
           <div className="logo" aria-hidden="true">
             <I.Logo />
           </div>
-          {MENU.map((oge) => (
+          {menu.map((oge) => (
             <MenuDugmesi key={oge.ad} oge={oge} />
           ))}
-          <button
-            className="menu-ogesi alt"
-            type="button"
-            disabled
-            title="Yedek al: F11 aşamasında gelecek"
-          >
+          <button className="menu-ogesi alt" type="button" disabled title="Yedek al: F11 aşamasında gelecek">
             <I.Yedek />
             <span>Yedek al</span>
           </button>
@@ -206,15 +171,22 @@ export function App() {
 
         <main className="calisma">
           <header className="ust">
+            {rota.ekran === 'tahta' && (
+              <a className="geri" href="#/projeler" aria-label="Projelere dön">
+                ‹
+              </a>
+            )}
             <h1>
-              Pafta <span className="ince">Proje Defteri</span>
+              {kalin} {ince && <span className="ince">{ince}</span>}
             </h1>
-            <span className="rozet sari">F2 · Çekirdek</span>
+            <span className="rozet sari">Pafta · F3</span>
             <div className="durumlar">
-              <span className="rozet" role="status" data-kayit={kayit}>
-                <span className="nokta" />
-                {KAYIT_METNI[kayit]}
-              </span>
+              {tahtaAcik && (
+                <span className="rozet" role="status" data-kayit={kayit}>
+                  <span className="nokta" />
+                  {KAYIT_METNI[kayit]}
+                </span>
+              )}
               <span className="rozet" data-cevrimdisi={cevrimdisiHazir ? 'hazir' : 'yok'}>
                 {cevrimdisiHazir ? 'İnternetsiz açılışa hazır' : 'İnternetsiz açılış hazırlanıyor'}
               </span>
@@ -224,44 +196,17 @@ export function App() {
             </div>
           </header>
 
-          {uyari && (
-            <div className="uyari-seridi" role="alert" data-uyari="dosya-siniri">
-              <span>{uyari}</span>
-              <button type="button" onClick={() => setUyari(null)} aria-label="Uyarıyı kapat">
-                Tamam
+          {acilisHatasi && (
+            <div className="uyari-seridi" role="alert" data-uyari="acilis">
+              <span>{acilisHatasi}</span>
+              <button type="button" onClick={() => window.location.reload()}>
+                Yeniden yükle
               </button>
             </div>
           )}
-          {kayitHatasi && (
-            <div className="uyari-seridi" role="alert" data-uyari={kayit === 'cakisma' ? 'cakisma' : 'kayit'}>
-              <span>{kayitHatasi}</span>
-              {kayit === 'cakisma' ? (
-                <button type="button" onClick={() => window.location.reload()}>
-                  Yeniden yükle
-                </button>
-              ) : (
-                bekleyen.current && (
-                  <button type="button" onClick={() => void yaz()}>
-                    Yeniden dene
-                  </button>
-                )
-              )}
-            </div>
-          )}
-          {tahtaBuyuk !== null && (
-            <div className="uyari-seridi" role="status" data-uyari="tahta-boyutu">
-              <span>
-                Bu tahta {boyutYaz(tahtaBuyuk)} oldu; önerilen en çok {boyutYaz(SINIR.panoJson)}. Kaydedildi,
-                ama açılış yavaşlayabilir. Büyük görselleri küçültmeyi düşün.
-              </span>
-            </div>
-          )}
 
-          <section className="tahta-kart" aria-label="Tahta">
-            <div className="tahta">
-              {deger && <DrawnixTahta key={tahtaAnahtari} deger={deger} onDegis={degisti} onUyari={setUyari} />}
-            </div>
-          </section>
+          {rota.ekran === 'projeler' && <ProjelerEkrani onAc={projeAc} />}
+          {tahtaAcik && proje && <TahtaEkrani key={proje.id} projeId={proje.id} onKayit={setKayit} />}
         </main>
       </div>
     </div>

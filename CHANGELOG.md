@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-04
 
+- F3 proje listesi: projeler ekranı (oluştur, düzenle, ara, Etkin/Arşiv/Tümü filtresi, arşivle, geri al, etkiyi gösteren onayla kalıcı sil), her projeye ayrı tahta, projeler arası geçiş, son açılan projenin hatırlanması. Hızlı geçişte bekleyen kayıt kendi projesine yazılır. Yeni tarayıcı testi `scripts/projeler_test.py` (F3-T01–T05) CI'da. Yeni belirteç `--ortu`.
+
 - F2 çekirdek: IndexedDB sürüm 2 ile proje, tahta, not/fikir, karar, sürüm, prompt ve dosya kayıt türleri; şema doğrulama (Türkçe hata), rev ile çakışma koruması, tek işlemde kayıt + işlem geçmişi, kota uyarısı ve "Yeniden dene". Eski tek tahta "İlk proje"ye kayıpsız taşınır. Açık sekmeler birbirine haber verir. F2-T01–T06 birim testleri (`npm test`) CI'da. Ayrıntı: `docs/cekirdek.md`.
 
 - F0 kabul edildi: kullanıcı Windows + Chrome'da Pages adresinden PWA'yı kurdu, internetsiz yeniden açılışta tahta verisi korundu (F0-T06 kullanıcı cihazında başarılı).

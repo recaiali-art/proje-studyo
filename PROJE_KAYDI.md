@@ -25,6 +25,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 - K-010/K-011 koda bağlandı (2026-12-03): dosya limitleri uygulamada Türkçe uyarıyla, dist ≤ 6 MB CI'da denetleniyor (bugün 4,79 MB). Açılış süresi CI'da 4x yavaş işlemciyle vekil olarak ölçülür (bilgi; ilk açılış ~1 sn, internetsiz ~0,4 sn); gerçek tablet ölçümü kullanıcıda.
 - **F2 çekirdek** (2026-12-04, PR): kullanıcı sırayı seçti: önce çekirdek, sonra proje listesi (F3), sonra bölümler tek tek. IndexedDB sürüm 2, tüm bölüm kayıt türleri, doğrulama, rev çakışması, işlem geçmişi, v1→v2 taşıma ([çekirdek](docs/cekirdek.md)). F2-T01–T06 birim testleri geçti (vitest + fake-indexeddb, CI'da); taşıma gerçek Chromium'da da denendi; internetsiz test yeni yapıyla geçti. Gerçek proje kayıtları (Minik Sofra, Kese, K&B) depoya konmaz, kullanıcı uygulamada oluşturur.
 
+- **F3 proje listesi** (2026-12-04, PR): projeler ekranı, proje başına tahta, arşiv/geri al, onaylı kalıcı silme, son proje hatırlanır. 23 birim testi ve tarayıcı testi `scripts/projeler_test.py` (F3-T01–T05, masaüstü + tablet dikey) bulutta geçti; internetsiz test geçti.
+
 ## Sıradaki iş
 
-F2 çekirdek PR'ının birleşmesi ve kullanıcının kurulu PWA'da eski tahtasının "İlk proje"ye taşındığını görmesi. Ardından F3: proje listesi (oluştur, yeniden adlandır, arşivle) ve proje başına tahta; sonra bölümler (fikir/not, karar, sürüm, prompt, dosya).
+F3 PR'ının birleşmesi; kullanıcı uygulamada Minik Sofra, Kese ve K&B projelerini oluşturur. Ardından bölümler tek tek: fikir/not, karar, sürüm, prompt, dosya (sırası kullanıcıya sorulur).
