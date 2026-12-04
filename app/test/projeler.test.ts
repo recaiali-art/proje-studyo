@@ -83,7 +83,7 @@ describe('F3-T02 başlık değiştir ve filtrele', () => {
 describe('F3-T03 arşivle ve geri al', () => {
   it('veri ve ilişkiler korunur', async () => {
     const proje = await projeVeTahta('Arşivlik');
-    await ekle('kararlar', { projeId: proje.id, baslik: 'K', baglam: '', karar: '', etkiler: '', durum: 'kabul' });
+    await ekle('kararlar', { projeId: proje.id, no: 1, baslik: 'K', baglam: '', karar: '', etkiler: '', durum: 'kabul' });
     const arsiv = await guncelle('projeler', proje.id, proje.rev, { durum: 'arsiv' });
     const geri = await guncelle('projeler', proje.id, arsiv.rev, { durum: 'aktif' });
     expect(geri.rev).toBe(proje.rev + 2);

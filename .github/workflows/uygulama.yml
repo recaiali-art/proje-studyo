@@ -67,6 +67,9 @@ jobs:
       - name: Fikir ve not testi (F5)
         run: python -I scripts/notlar_test.py app/dist cevrimdisi-sonuc/notlar
 
+      - name: Karar kaydı testi (F9)
+        run: python -I scripts/kararlar_test.py app/dist cevrimdisi-sonuc/kararlar
+
       - name: Test çıktısını sakla
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

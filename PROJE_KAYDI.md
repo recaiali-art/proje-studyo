@@ -29,6 +29,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F5 fikir ve notlar** (2026-12-04, PR; kullanıcı bölümler arasında önce bunu seçti): projede Notlar bölümü, arama, filtre, çöp kutusu. 30 birim testi ve `scripts/notlar_test.py` (15 adım, masaüstü + tablet dikey) bulutta geçti.
 
+- **F9 karar kaydı** (2026-12-04, PR; kullanıcı seçimi): projede Kararlar bölümü, K-n numarası, durumlar, arama, çöp. 36 birim testi ve `scripts/kararlar_test.py` (13 adım) bulutta geçti.
+
 ## Sıradaki iş
 
-F5 PR'ının birleşmesi; kullanıcı uygulamada Minik Sofra, Kese ve K&B projelerini oluşturur. Sonraki bölüm kullanıcıya sorulur: kararlar, promptlar ya da sürümler/dosyalar.
+F9 karar PR'ının birleşmesi. Sonraki iş kullanıcıya sorulur: promptlar (F7), sürümler/dosyalar (F8/F6) ya da Pages yayınını otomatiğe alma.

@@ -1,9 +1,9 @@
 // Fikir ve not listesinin saf yardımcıları (birim testli).
+import { kucult } from '../projeler/liste';
 import type { Not } from '../cekirdek/sema';
 
 export type NotFiltresi = 'tumu' | 'fikir' | 'not' | 'cop';
 
-const kucult = (s: string) => s.toLocaleLowerCase('tr-TR');
 
 /** Başlık, metin ve etiketlerde arama; çöp yalnız 'cop' filtresinde görünür; en son güncellenen başta. */
 export function notSuz(notlar: Not[], arama: string, filtre: NotFiltresi): Not[] {

@@ -42,6 +42,8 @@ export type Not = Bagli & {
 
 export type KararDurumu = 'onerildi' | 'kabul' | 'red' | 'yerine-gecti';
 export type Karar = Bagli & {
+  /** Projede sıra numarası (K-1, K-2…); oluşturulurken verilir, değişmez. */
+  no: number;
   baslik: string;
   baglam: string;
   karar: string;
@@ -197,6 +199,7 @@ const KURALLAR: Record<KayitTuru, Record<string, Kural>> = {
   },
   kararlar: {
     ...PROJEYE_BAGLI,
+    no: tamSayi(1),
     baslik: metin(200, true),
     baglam: metin(20_000),
     karar: metin(20_000),
@@ -251,6 +254,7 @@ const ALAN_ADI: Record<string, string> = {
   commit: 'Commit',
   notlar: 'Notlar',
   surumNo: 'Sürüm no',
+  no: 'Numara',
   oncekiId: 'Önceki sürüm',
   mime: 'Dosya türü',
   boyut: 'Boyut',
