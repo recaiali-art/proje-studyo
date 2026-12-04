@@ -723,3 +723,43 @@ button {
   background: var(--yumusak-pembe);
   color: var(--vurgu-metin);
 }
+
+/* Dosyalar (F6) */
+.dosyalar.surukleniyor {
+  outline: 2px dashed var(--vurgu);
+  outline-offset: 6px;
+  border-radius: var(--yaricap-kucuk);
+}
+.dosya-toplam {
+  align-self: center;
+  margin-left: auto;
+  font-size: 13px;
+}
+.dosya-kart h2,
+.dosya-onizleme-baslik {
+  overflow-wrap: anywhere;
+}
+.dosya-onizleme-gorsel {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto;
+  border-radius: var(--yaricap-kucuk);
+  object-fit: contain;
+}
+.dosya-onizleme-metin {
+  max-height: 60vh;
+  overflow: auto;
+}
+.rozet.dosya-gorsel {
+  background: var(--yumusak-mavi);
+  color: var(--yumusak-mavi-metin);
+}
+.rozet.dosya-metin {
+  background: var(--yumusak-yesil);
+  color: var(--yumusak-yesil-metin);
+}
+.rozet.dosya-diger {
+  background: var(--cizgi);
+  color: var(--metin);
+}

@@ -143,6 +143,9 @@ export async function guncelle<T extends KayitTuru>(
   if (tur === 'promptlar' && Object.keys(degisiklik).some((a) => a !== 'copte')) {
     throw new DepoHatasi('dogrulama', 'Prompt sürümleri değiştirilmez; düzenleme yeni sürüm olarak kaydedilir.');
   }
+  if (tur === 'dosyalar' && Object.keys(degisiklik).some((a) => a !== 'copte' && a !== 'ad')) {
+    throw new DepoHatasi('dogrulama', 'Dosyanın içeriği değiştirilmez; yalnız adı değişir. Yeni içerik için dosyayı yeniden ekle.');
+  }
   return islem([tur, OLAYLAR], 'readwrite', async (tx) => {
     const depo = tx.objectStore(tur);
     const eski = (await istek(depo.get(id))) as Kayitlar[T] | undefined;
@@ -216,10 +219,10 @@ export async function projeEtkisi(projeId: string): Promise<Record<Exclude<Kayit
 /**
  * Arşivdeki projeyi ve ona bağlı tüm kayıtları (geçmiş dahil) tek işlemde siler.
  * Geri alınamaz; ekran önce projeEtkisi ile ne silineceğini gösterip onay almalıdır.
- * Dosya baytları ('bloblar') projeler arasında paylaşılabildiği için burada silinmez (F6).
+ * Dosya baytları ('bloblar') yalnız başka projede aynı içerik yoksa silinir (F6).
  */
 export async function projeyiKaliciSil(projeId: string, beklenenRev: number): Promise<void> {
-  await islem([...KAYIT_TURLERI, OLAYLAR], 'readwrite', async (tx) => {
+  await islem([...KAYIT_TURLERI, OLAYLAR, 'bloblar'], 'readwrite', async (tx) => {
     const proje = (await istek(tx.objectStore('projeler').get(projeId))) as Kayitlar['projeler'] | undefined;
     if (!proje) throw new DepoHatasi('bulunamadi', 'Proje bulunamadı; zaten silinmiş olabilir.');
     if (proje.rev !== beklenenRev) {
@@ -228,10 +231,12 @@ export async function projeyiKaliciSil(projeId: string, beklenenRev: number): Pr
     if (proje.durum !== 'arsiv') {
       throw new DepoHatasi('dogrulama', 'Yalnız arşivdeki proje kalıcı olarak silinebilir.');
     }
+    const dosyalar = (await istek(tx.objectStore('dosyalar').index('projeId').getAll(projeId))) as Kayitlar['dosyalar'][];
     for (const depo of [...KAYIT_TURLERI.filter((t) => t !== 'projeler'), OLAYLAR]) {
       const anahtarlar = await istek(tx.objectStore(depo).index('projeId').getAllKeys(projeId));
       for (const a of anahtarlar) await istek(tx.objectStore(depo).delete(a));
     }
+    await sahipsizBloblariSil(tx, dosyalar.map((d) => d.sha256));
     await istek(tx.objectStore('projeler').delete(projeId));
   });
 }
@@ -253,6 +258,10 @@ export async function ayarYaz<T>(anahtar: string, deger: T): Promise<void> {
  * Silme önce çöpe: çöpte olmayan kayıt silinmez. Geçmişe bir satır yazılır.
  */
 export async function kaliciSil(tur: Exclude<KayitTuru, 'projeler'>, id: string, beklenenRev: number): Promise<void> {
+  if (tur === 'dosyalar') {
+    await dosyaKaliciSil(id, beklenenRev);
+    return;
+  }
   await islem([tur, OLAYLAR], 'readwrite', async (tx) => {
     const kayit = (await istek(tx.objectStore(tur).get(id))) as (Kayitlar[typeof tur] & { copte?: boolean }) | undefined;
     if (!kayit) throw new DepoHatasi('bulunamadi', `${TUR_ADI[tur]} bulunamadı; zaten silinmiş olabilir.`);
@@ -395,4 +404,126 @@ export function promptZinciri(
 export function sonSurumler(hepsi: Kayitlar['promptlar'][]): Kayitlar['promptlar'][] {
   const onceller = new Set(hepsi.map((p) => p.oncekiId).filter(Boolean));
   return hepsi.filter((p) => !onceller.has(p.id));
+}
+
+// ---- Dosyalar (F6) ----------------------------------------------------------
+// Künye 'dosyalar' deposunda, baytlar 'bloblar' deposunda SHA-256 anahtarıyla
+// bir kez durur. Aynı içerik ikinci kez eklenirse baytlar yeniden yazılmaz,
+// yalnız yeni künye eklenir (F6-T02). Baytlar, ona bağlı son künye silinince silinir.
+
+/** Tek dosya en çok 25 MiB (K-010). dosya-siniri.ts ile aynı değer. */
+export const DOSYA_SINIRI = 25 * 1024 * 1024;
+
+export type Blob_ = { sha256: string; veri: ArrayBuffer; boyut: number };
+
+/** ArrayBuffer'ın SHA-256 özeti (küçük harf, 64 hane). */
+export async function sha256Hesapla(veri: ArrayBuffer): Promise<string> {
+  const ozet = await crypto.subtle.digest('SHA-256', veri);
+  return Array.from(new Uint8Array(ozet), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+const mibYaz = (bayt: number) => {
+  const mib = bayt / (1024 * 1024);
+  return `${mib.toLocaleString('tr-TR', { maximumFractionDigits: mib < 10 ? 1 : 0 })} MiB`;
+};
+
+/**
+ * Dosyayı ekler. Sınırı aşan dosya hiçbir şey yazılmadan reddedilir (F6-T03).
+ * Özet, işlem açılmadan önce hesaplanır (IndexedDB işlemi beklemede kapanmasın diye).
+ */
+export async function dosyaEkle(
+  projeId: string,
+  dosya: { ad: string; mime: string; veri: ArrayBuffer }
+): Promise<Kayitlar['dosyalar']> {
+  const boyut = dosya.veri.byteLength;
+  if (boyut > DOSYA_SINIRI) {
+    const sinir = mibYaz(DOSYA_SINIRI);
+    const olcu = mibYaz(boyut) === sinir ? `${sinir}'tan biraz büyük` : mibYaz(boyut);
+    throw new DepoHatasi(
+      'dogrulama',
+      `“${dosya.ad}” çok büyük (${olcu}). Dosya en çok ${sinir} olabilir; dosya eklenmedi.`
+    );
+  }
+  const sha256 = await sha256Hesapla(dosya.veri);
+  const zaman = simdi();
+  const kayit = {
+    id: crypto.randomUUID(),
+    olusturma: zaman,
+    guncelleme: zaman,
+    rev: 1,
+    projeId,
+    ad: dosya.ad,
+    mime: dosya.mime,
+    boyut,
+    sha256,
+  };
+  gecerliMi('dosyalar', kayit);
+  return islem(['projeler', 'dosyalar', 'bloblar', OLAYLAR], 'readwrite', async (tx) => {
+    await projeVarMi(tx, projeId);
+    const varolan = await istek(tx.objectStore('bloblar').getKey(sha256));
+    if (varolan === undefined) {
+      await istek(tx.objectStore('bloblar').add({ sha256, veri: dosya.veri, boyut } satisfies Blob_));
+    }
+    await istek(tx.objectStore('dosyalar').add(kayit));
+    await olayYaz(tx, {
+      projeId,
+      komut: 'ekle',
+      kayitTuru: 'dosyalar',
+      kayitId: kayit.id,
+      ozet: `Dosya eklendi: ${ozetMetni(kayit)}`,
+    });
+    return kayit;
+  });
+}
+
+/** Dosyanın baytları; bulunamazsa 'bulunamadi' hatası. */
+export async function dosyaBaytlari(sha256: string): Promise<ArrayBuffer> {
+  const b = await islem(['bloblar'], 'readonly', (tx) =>
+    istek(tx.objectStore('bloblar').get(sha256) as IDBRequest<Blob_ | undefined>)
+  );
+  if (!b) throw new DepoHatasi('bulunamadi', 'Dosyanın içeriği bulunamadı; yedekten geri yüklemek gerekebilir.');
+  return b.veri;
+}
+
+/** Aynı baytları kullanan başka künyelerin sayısı (tüm projelerde; silme uyarısı için). */
+export async function ayniIcerikSayisi(dosya: Kayitlar['dosyalar']): Promise<number> {
+  const hepsi = await islem(['dosyalar'], 'readonly', (tx) =>
+    istek(tx.objectStore('dosyalar').getAll() as IDBRequest<Kayitlar['dosyalar'][]>)
+  );
+  return hepsi.filter((d) => d.sha256 === dosya.sha256 && d.id !== dosya.id).length;
+}
+
+/** Künyesi kalmamış baytları siler (aynı işlem içinde). */
+async function sahipsizBloblariSil(tx: IDBTransaction, ozetler: Iterable<string>) {
+  const kalan = (await istek(tx.objectStore('dosyalar').getAll())) as Kayitlar['dosyalar'][];
+  const kullanilan = new Set(kalan.map((d) => d.sha256));
+  for (const s of new Set(ozetler)) {
+    if (!kullanilan.has(s)) await istek(tx.objectStore('bloblar').delete(s));
+  }
+}
+
+/**
+ * Çöpteki dosyayı kalıcı olarak siler; baytlar başka künye kullanmıyorsa onlar da silinir.
+ * Döner: baytlar silindi mi (false: başka kayıt aynı içeriği kullanıyor).
+ */
+export async function dosyaKaliciSil(id: string, beklenenRev: number): Promise<boolean> {
+  return islem(['dosyalar', 'bloblar', OLAYLAR], 'readwrite', async (tx) => {
+    const d = (await istek(tx.objectStore('dosyalar').get(id))) as Kayitlar['dosyalar'] | undefined;
+    if (!d) throw new DepoHatasi('bulunamadi', 'Dosya bulunamadı; zaten silinmiş olabilir.');
+    if (d.rev !== beklenenRev) {
+      throw new DepoHatasi('cakisma', 'Dosya başka bir sekmede değişti; silinmedi. Yeniden yükleyip tekrar dene.');
+    }
+    if (!d.copte) throw new DepoHatasi('dogrulama', 'Önce çöpe at; yalnız çöpteki kayıt kalıcı olarak silinir.');
+    await istek(tx.objectStore('dosyalar').delete(id));
+    await sahipsizBloblariSil(tx, [d.sha256]);
+    const silindi = (await istek(tx.objectStore('bloblar').getKey(d.sha256))) === undefined;
+    await olayYaz(tx, {
+      projeId: d.projeId,
+      komut: 'sil',
+      kayitTuru: 'dosyalar',
+      kayitId: id,
+      ozet: `Dosya kalıcı olarak silindi: ${ozetMetni(d)}`,
+    });
+    return silindi;
+  });
 }

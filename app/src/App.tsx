@@ -9,22 +9,23 @@ import { NotlarEkrani } from './notlar/NotlarEkrani';
 import { KararlarEkrani } from './kararlar/KararlarEkrani';
 import { PromptlarEkrani } from './promptlar/PromptlarEkrani';
 import { SurumlerEkrani } from './surumler/SurumlerEkrani';
+import { DosyalarEkrani } from './dosyalar/DosyalarEkrani';
 import { baslikBol } from './projeler/liste';
 import * as I from './ikonlar';
 
 // Kabuk ve gezinme. Adres: #/projeler (liste), #/p/<projeId> (projenin tahtası),
 // #/p/<projeId>/notlar (fikir ve notlar), #/p/<projeId>/kararlar, #/p/<projeId>/promptlar,
-// #/p/<projeId>/surumler.
+// #/p/<projeId>/surumler, #/p/<projeId>/dosyalar.
 // Adres boşsa son açılan proje (yoksa ilk proje) açılır.
 // Görsel dil K-008 (D · Referanstan).
 
-type ProjeEkrani = 'tahta' | 'notlar' | 'kararlar' | 'promptlar' | 'surumler';
+type ProjeEkrani = 'tahta' | 'notlar' | 'kararlar' | 'promptlar' | 'surumler' | 'dosyalar';
 type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: ProjeEkrani; projeId: string };
 
 function rotaOku(): Rota {
   const h = window.location.hash;
   if (h === '#/projeler') return { ekran: 'projeler' };
-  const m = /^#\/p\/([0-9a-f-]{36})(?:\/(notlar|kararlar|promptlar|surumler))?$/i.exec(h);
+  const m = /^#\/p\/([0-9a-f-]{36})(?:\/(notlar|kararlar|promptlar|surumler|dosyalar))?$/i.exec(h);
   if (m) return { ekran: (m[2] as ProjeEkrani | undefined) ?? 'tahta', projeId: m[1] };
   return { ekran: 'baslangic' };
 }
@@ -181,6 +182,13 @@ export function App() {
       secili: rota.ekran === 'surumler',
       ne_zaman: 'önce bir proje aç',
     },
+    {
+      ad: 'Dosyalar',
+      ikon: <I.Dosyalar />,
+      adres: etkinProje ? `#/p/${etkinProje}/dosyalar` : undefined,
+      secili: rota.ekran === 'dosyalar',
+      ne_zaman: 'önce bir proje aç',
+    },
     { ad: 'Ayarlar', ikon: <I.Ayarlar />, ne_zaman: 'sonraki aşamada gelecek' },
   ];
 
@@ -214,7 +222,7 @@ export function App() {
             <h1>
               {kalin} {ince && <span className="ince">{ince}</span>}
             </h1>
-            <span className="rozet sari">Pafta · F8</span>
+            <span className="rozet sari">Pafta · F6</span>
             <div className="durumlar">
               {tahtaAcik && (
                 <span className="rozet" role="status" data-kayit={kayit}>
@@ -246,6 +254,7 @@ export function App() {
           {projeAcik && proje && rota.ekran === 'kararlar' && <KararlarEkrani key={proje.id} projeId={proje.id} />}
           {projeAcik && proje && rota.ekran === 'promptlar' && <PromptlarEkrani key={proje.id} projeId={proje.id} />}
           {projeAcik && proje && rota.ekran === 'surumler' && <SurumlerEkrani key={proje.id} projeId={proje.id} />}
+          {projeAcik && proje && rota.ekran === 'dosyalar' && <DosyalarEkrani key={proje.id} projeId={proje.id} />}
         </main>
       </div>
     </div>

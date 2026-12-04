@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-04
 
+- F6 dosyalar: projede Dosyalar bölümü (`#/p/<proje>/dosyalar`): dosya seç ya da sürükle-bırak (birden çok), indir, önizle (görsel; metin/kod düz metin olarak, hiçbir dosya çalıştırılmaz), ad ve türde arama, Görsel/Metin-kod/Diğer filtreleri, toplam boyut, çöp kutusu. Tek dosya en çok 25 MiB (K-010); aşan dosya Türkçe uyarıyla reddedilir. Aynı içerik bir kez saklanır (SHA-256); kalıcı silmede ortak içerik varsa uyarılır ve korunur. Yeni tarayıcı testi `scripts/dosyalar_test.py` CI'da.
+
 - F8 sürümler: projede Sürümler bölümü (`#/p/<proje>/surumler`): projenin depo adresi (yalnız https, kullanıcı adı/parola yok), sürüm kaydı (numara, durum: plan/geliştirmede/yayında/geri çekildi, özet, commit/etiket). Sürümler sayısal sıralanır (1.10.0 > 1.9.0), aynı sürüm ikinci kez eklenmez, son yayın gösterilir. GitHub depolarında commit ve etiket bağlantıya dönüşür; uygulama bu adreslere kendiliğinden gitmez. Arama, durum filtreleri, çöp kutusu. Yeni tarayıcı testi `scripts/surumler_test.py` CI'da.
 
 - F7 promptlar: projede Promptlar bölümü (`#/p/<proje>/promptlar`): prompt ekle, tek tıkla kopyala, `{{değişken}}` adlarını göster, kullanım notu. Düzenleme yeni sürüm (v2, v3…) oluşturur; eski sürümler değişmez, Geçmiş penceresinden görülüp kopyalanır. Arama son sürümün başlık, metin ve notunda; çöp kutusu tüm zinciri birlikte taşır ve siler. Yeni tarayıcı testi `scripts/promptlar_test.py` CI'da.

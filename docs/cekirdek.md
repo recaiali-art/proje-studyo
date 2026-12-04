@@ -59,6 +59,13 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - Sürüm kaydı genel `ekle`/`guncelle` ile yazılır. Aynı projede aynı sürümün (baştaki "v" yok sayılarak, çöptekiler dahil) ikinci kez eklenmesini ekran engeller; commit/etiket boşluk içeremez.
 - Commit/etiket yalnız metin olarak saklanır; GitHub bağlantısı ekranda üretilir, ağ isteği yapılmaz (K-007).
 
+## Dosyalar (F6)
+
+- Künye `dosyalar` deposunda (ad, mime, boyut, sha256), baytlar `bloblar` deposunda SHA-256 anahtarıyla `{ sha256, veri: ArrayBuffer, boyut }` olarak bir kez durur.
+- `dosyaEkle(projeId, { ad, mime, veri })`: 25 MiB'ı aşan dosya hiçbir şey yazılmadan reddedilir (K-010). Özet işlemden önce hesaplanır; künye, gerekiyorsa baytlar ve geçmiş satırı tek işlemde yazılır. Aynı içerik yeniden eklenirse baytlar yeniden yazılmaz.
+- `guncelle` dosyada yalnız `ad` ve `copte` alanını değiştirir. `dosyaKaliciSil` (ve `kaliciSil('dosyalar', …)`) yalnız çöpteki künyeyi siler; baytları başka künye kullanmıyorsa aynı işlemde onları da siler. `projeyiKaliciSil` de sahipsiz kalan baytları siler.
+- Yedek (F11) `bloblar` deposunu da içermeli; künyesi olup baytı olmayan dosya indirilirken "içerik bulunamadı" uyarısı verir.
+
 ## Taşıma (v1 → v2)
 
 F0/F1'deki tek tahta (`tahtalar` deposu, `f0-deneme`) "İlk proje" adlı projenin "Tahta" panosuna taşınır, eski depo silinir. Taşıma tek işlemdir: yarıda hata olursa eski veri olduğu gibi kalır. Biçimi bozuk kayıt `karantina`'ya gider.
