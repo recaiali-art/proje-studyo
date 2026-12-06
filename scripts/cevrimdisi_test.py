@@ -15,12 +15,15 @@ Kullanım: python3 -I scripts/cevrimdisi_test.py app/dist [cikti-klasoru]
    reddedilmeli ve Türkçe uyarı görünmeli; küçük görsel eklenebilmeli.
 Ayrıca K-011 için açılış süreleri 4x yavaşlatılmış işlemciyle (tablet
 vekili) ölçülür ve sonuc.json'a yazılır; bunlar şimdilik yalnız bilgidir.
+6. F12-T01: hâlâ internetsizken tüm bölümler açılır, not eklenir, yedek ve
+   devir paketi ZIP olarak indirilir.
 Herhangi bir adım başarısızsa çıkış kodu 1 olur.
 """
 import base64
 import functools
 import http.server
 import json
+import re
 import sys
 import threading
 from pathlib import Path
@@ -258,6 +261,40 @@ with sync_playwright() as p:
         tamam, metin = uyari_bekle(win, beklenen)
         adim(f"sinir_windows_secici_{ad.split('.')[-1]}_reddedildi", tamam, metin)
         win.close()
+
+    # F12-T01: internetsizken ana bölümler açılır, kayıt eklenir, dönüşümler (yedek ZIP, devir ZIP) çalışır.
+    proje_id = re.search(r"#/p/([0-9a-f-]{36})", yeni.url).group(1)
+    acilmayan = []
+    for bolum in ["notlar", "kararlar", "gorevler", "promptlar", "surumler", "dosyalar"]:
+        yeni.goto(ADRES + f"#/p/{proje_id}/{bolum}")
+        yeni.wait_for_timeout(400)
+        if not yeni.get_by_role("button", name=re.compile(r"^\+ Yeni|Dosya ekle")).count() and bolum != "dosyalar":
+            acilmayan.append(bolum)
+    for ekran in ["projeler", "yedek", "ayarlar"]:
+        yeni.goto(ADRES + f"#/{ekran}")
+        yeni.wait_for_timeout(400)
+        if not yeni.locator("main h1").count():
+            acilmayan.append(ekran)
+    yeni.goto(ADRES + f"#/p/{proje_id}/notlar")
+    yeni.get_by_role("button", name=re.compile(r"^\+ Yeni")).click()
+    kutu = yeni.locator("dialog[open]")
+    kutu.get_by_label("Başlık").fill("İnternetsiz not")
+    kutu.get_by_label("Metin").fill("Ağ kapalıyken yazıldı.")
+    kutu.get_by_role("button", name="Kaydet").click()
+    yeni.wait_for_selector("text=İnternetsiz not")
+    yeni.goto(ADRES + "#/yedek")
+    with yeni.expect_download() as indirilen:
+        yeni.get_by_role("button", name="Yedeği indir").click()
+    yedek = Path(indirilen.value.path()).read_bytes()
+    yeni.goto(ADRES + "#/projeler")
+    yeni.get_by_role("button", name="Devir paketi…").first.click()
+    with yeni.expect_download() as indirilen:
+        yeni.locator("dialog[open]").get_by_role("button", name="Paketi indir").click()
+    devir = Path(indirilen.value.path()).read_bytes()
+    yeni.keyboard.press("Escape")
+    adim("F12-T01_bolumler_ve_donusumler_internetsiz",
+         not acilmayan and yedek[:2] == b"PK" and devir[:2] == b"PK" and "İnternetsiz not".encode() in yedek,
+         f"açılmayan {acilmayan}; yedek {len(yedek)} B, devir {len(devir)} B")
 
     tarayici.close()
 

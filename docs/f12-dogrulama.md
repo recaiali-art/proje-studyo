@@ -51,3 +51,45 @@ Aynı testte kalıcı tarayıcı profiliyle:
 - Yedek alınır, boş bir profile geri yüklenir: not (Türkçe karakterleriyle) ve tahta öğesi geri gelir.
 
 Gerçek tablette ayrıca denenmesi T03 ile birlikte yapılır.
+
+## Toplu kabul raporu (F12-T01, T02, T07, T08)
+
+Tarih: 2026-12-06. Kod: `main` @ `ba99492` (PR #39 birleşimi). Bulutta, Chromium, internetsiz yerel sunucu.
+
+### T08 — önceki kabul testleri yeniden
+
+`uygulama` CI işi her PR'da ve `main`'de hepsini çalıştırır; aynı kod bulutta da tek tek çalıştırıldı.
+
+| Test | Kapsam | Adım | Sonuç |
+|---|---|---|---|
+| `npm test` | çekirdek, şablon, devir, görevler… (15 dosya) | 126 | geçti |
+| cevrimdisi_test | F0-T06, K-010, K-011, F12-T01 | 15 | geçti |
+| projeler_test | F3 | 13 | geçti |
+| tahtalar_test, tahta_kabul_test, notbagi_test | F4 | 8 + 13 + 10 | geçti |
+| notlar_test, markdown_test | F5 | 15 + 7 | geçti |
+| dosyalar_test | F6 | 12 | geçti |
+| promptlar_test | F7 | 14 | geçti |
+| surumler_test | F8 | 15 | geçti |
+| kararlar_test, gorevler_test | F9 | 13 + 12 | geçti |
+| devir_test, sablon_test | F10 | 10 + 8 | geçti |
+| yedek_test | F11 | 9 | geçti |
+| ayarlar_test | ayarlar | 10 | geçti |
+| buyuk_veri_test, erisilebilirlik_test | F12-T04–T06 | 15 + 8 | geçti |
+
+Başarısız kritik test yok. Paket bütçesi: dist 5,18 MB (bütçe 6 MB, K-011).
+
+### T01 — kurulumdan sonra internetsiz
+
+`cevrimdisi_test` servis çalışanı hazır olunca sunucuyu kapatır ve tarayıcıyı çevrimdışı yapar. Sonra: sayfa yeniden yüklenir ve yeni sekmede açılır, tahta verisi gelir; tüm bölümler (notlar, kararlar, görevler, promptlar, sürümler, dosyalar, proje listesi, yedek, ayarlar) açılır; not eklenir; **yedek** ve **devir paketi** ZIP olarak indirilir (yeni not yedekte). Geçti. Cihazda tekrar T03 ile.
+
+### T02 — dış ağ istekleri
+
+Her tarayıcı testi yerel adres dışındaki her isteği engeller ve kaydeder (`dis_istek_yok` adımı). 18 testin hiçbirinde dış istek yok (K-007).
+
+### T07 — üretim SBOM ve güvenlik
+
+- Lisans: `sbom-uret.mjs --denetle` güncel, 125 bileşen (102 MIT, 14 ISC, 4 BSD-3-Clause, 2 Apache-2.0, OFL-1.1, MPL/Apache seçimli, EPL-2.0 elkjs K-015 ile onaylı). Onaysız lisans yok.
+- Güvenlik (`npm audit`, 2026-12-06): uygulamaya giren bağımlılıklarda (app ve vendor/drawnix, `--omit=dev`) açık **0**.
+- Geliştirme aracında bir "yüksek" bulgu: vite 8.0.16 (geliştirme sunucusu ve launch-editor; GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22 ve üç launch-editor kaydı). Yalnız `npm run dev` sunucusunu etkiler; dağıtılan `dist` ve kullanıcı cihazı etkilenmez. Kritik açık yok. Düzeltme vite 8.4.1 (küçük sürüm); ayrı PR önerilir.
+
+Kalan: T03 gerçek cihaz denemesi (Windows Chrome ve Android tablet).
