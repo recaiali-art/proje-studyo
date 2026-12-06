@@ -191,6 +191,11 @@ export function App() {
       .catch(() => undefined);
   }, [sonProjeId]);
 
+  // Dar ekranda alt menü yana kayar; seçili öğe görünür alana getirilir (F1-T05).
+  useEffect(() => {
+    document.querySelector('.ana-menu .secili')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [rota.ekran]);
+
   const projeAc = useCallback((id: string) => git(`#/p/${id}`), []);
 
   const etkinProje = projeId ?? sonProjeId;
@@ -291,7 +296,6 @@ export function App() {
             <h1>
               {kalin} {ince && <span className="ince">{ince}</span>}
             </h1>
-            <span className="rozet sari">Pafta · F4</span>
             <div className="durumlar">
               {tahtaAcik && (
                 <span className="rozet" role="status" data-kayit={kayit}>

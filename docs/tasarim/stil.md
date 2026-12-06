@@ -44,7 +44,7 @@ Yumuşak renk çiftleri (zemin / metin): pembe `#FFE3E9 / #C4163F`, sarı `#FFF3
 
 ## Açık
 
-- Koyu tema yok; ileride ayrı karar.
+- Koyu tema V1'de yok ([K-016](../kararlar.md)); V1 sonrasına yazıldı.
 - Tuvaldeki çizim renkleri (seçim çerçevesi, zihin haritası temaları) Drawnix/Plait'in kendi renkleridir; belirteçlere bağlanmadı.
 
 ## Proje listesi (F3)
