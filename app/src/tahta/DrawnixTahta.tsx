@@ -8,10 +8,23 @@ import {
   clearSelectedElement,
   getElementById,
   getSelectedElements,
+  Path,
   PlaitBoard,
   Transforms,
+  WritableClipboardOperationType,
   type PlaitBoard as Pano,
+  type PlaitElement,
 } from '@plait/core';
+import {
+  copyNewNode,
+  getFirstLevelElement,
+  insertElementHandleAbstract,
+  insertElementHandleRightNodeCount,
+  isInRightBranchOfStandardLayout,
+  MindElement,
+  MindTransforms,
+  PlaitMind,
+} from '@plait/mind';
 import { NOT_ALANI, ogeMetni } from './liste';
 import { dosyaSiniriKur } from '../dosya-siniri';
 // K-008 görünümü ve dar ekran düzeni; Drawnix kaynağına dokunmadan.
@@ -50,6 +63,52 @@ export type TahtaKomutlari = {
   /** Öğeyi seçer ve tahtayı ona göre sığdırır; öğe yoksa false. */
   ogeyiSec: (ogeId: string) => boolean;
 };
+
+// Plait, zihin haritasında bir dalı "Çoğalt" (Ctrl+D) ile kopyalayınca onu ayrı bir zihin haritası
+// kökü yapar ve aslının tam üstüne koyar; dal boşsa köke Çince "思维导图" yazar. Kopya araç çubuğunun
+// altında kalır, seçilemez ve silinemez görünür. Burada dal, aslının hemen altına kardeş olarak
+// çoğaltılır (Enter'la kardeş eklemenin kopyalı hâli). Kök, özet düğümü veya başka öğe içeren
+// seçimlerde Plait'in kendi davranışı sürer. Tek geçmiş adımıdır; Geri al ile döner.
+const ozetMi = (e: PlaitElement) => typeof e.start === 'number' && typeof e.end === 'number';
+
+function dallariKardesOlarakCogalt(b: Pano): boolean {
+  const secili = getSelectedElements(b);
+  if (!secili.length || !secili.every((e) => MindElement.isMindElement(b, e) && !PlaitMind.isMind(e) && !ozetMi(e))) {
+    return false;
+  }
+  // Sondan başa eklenir; böylece öndeki dalların yolları kaymaz.
+  const dallar = getFirstLevelElement(secili)
+    .map((e) => ({ e, yol: PlaitBoard.findPath(b, e) }))
+    .sort((x, y) => Path.compare(y.yol, x.yol));
+  // Sağ/sol dal sayısı ve özet aralıkları eklemeden önce hesaplanır (Plait insertSiblingNode gibi).
+  let sagSayilari: unknown[] = [];
+  let ozetler = new Map<PlaitElement, unknown>();
+  for (const { e, yol } of dallar) {
+    if (isInRightBranchOfStandardLayout(e)) sagSayilari = insertElementHandleRightNodeCount(b, yol.slice(0, 1), 1, sagSayilari);
+    ozetler = insertElementHandleAbstract(b, Path.next(yol), 1, true, ozetler);
+  }
+  MindTransforms.setRightNodeCountByRefs(b, sagSayilari);
+  MindTransforms.setAbstractsByRefs(b, ozetler);
+  const kopyalar: PlaitElement[] = [];
+  for (const { e, yol } of dallar) {
+    const kopya = copyNewNode(e);
+    Transforms.insertNode(b, kopya, Path.next(yol));
+    kopyalar.unshift(kopya);
+  }
+  Transforms.addSelectionWithTemporaryElements(b, kopyalar);
+  return true;
+}
+
+type Ekleyen = (veri: unknown, nokta: unknown, islem?: string) => void;
+
+function cogaltmayiDuzelt(b: Pano) {
+  const pano = b as Pano & { insertFragment: Ekleyen };
+  const asil = pano.insertFragment;
+  pano.insertFragment = (veri, nokta, islem) => {
+    if (islem === WritableClipboardOperationType.duplicate && dallariKardesOlarakCogalt(b)) return;
+    asil(veri, nokta, islem);
+  };
+}
 
 export function DrawnixTahta({ deger, onDegis, onUyari, onSecim, komutRef, ilkSecim }: Ozellikler) {
   // Dosya boyutu sınırları Drawnix'e dosya ulaşmadan önce uygulanır.
@@ -175,6 +234,7 @@ export function DrawnixTahta({ deger, onDegis, onUyari, onSecim, komutRef, ilkSe
     onSelectionChange: () => secimBildir(),
     afterInit: (b: Pano) => {
       tahta.current = b;
+      cogaltmayiDuzelt(b);
       // Tahta ilk kez çizildikten sonra seçilir; öncesinde seçim görünmez.
       if (ilkSecim) window.setTimeout(() => ogeyiSec(ilkSecim), 0);
     },

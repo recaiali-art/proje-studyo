@@ -15,6 +15,7 @@ Derlenmiş uygulama yerel sunucudan Chromium'da açılır, dış istekler engell
 | F4-T05 | Tahta A ve B arasında geç | Başarılı (tahtalar testi) |
 | F4-T06 | Zihin haritası düğümünü seç → Nota bağla → yeni not; başka düğümü aramayla var olan nota bağla; yenile; Notu aç; nottaki "Tahtada" bağlantısı; düğümü sil + Ctrl+Z; Bağı kaldır + Ctrl+Z | Başarılı (2026-12-06); bağ öğede `paftaNot` alanında, yenilemede kalır, not açılır, tahtada öğe seçilir, silme ve kaldırma geri alınır. Yedekte kopya geri yüklemede bağın kopyadaki nota gittiği birim testinde |
 | F4-T07 | Zihin haritası düğümünü sil, Ctrl+Z, Ctrl+Shift+Z | Başarılı; düğüm ve dalları geri gelir |
+| Çoğalt | Zihin haritasında dalı (boş ve alt düğümlü) "Diğer seçenekler → Çoğalt" ve Ctrl+D ile çoğalt; kopyayı sil, Geri al; kökü çoğalt | Başarılı (2026-12-06, [scripts/cogalt_test.py](../scripts/cogalt_test.py)); dal aslının altına kardeş olarak, alt düğümleriyle kopyalanır, Çince metin çıkmaz, kopya silinir ve geri alınır. Kök çoğaltılınca Drawnix'teki gibi ayrı harita olur |
 | F4-T09 | Türkçe metin (ğüşıöç İĞÜŞÖÇ), düzenlerken m/t/p tuşları, IME bileşimi | Başarılı; metin birebir, araç değişmedi, yeni öğe oluşmadı |
 | F4-T10 | Ctrl+tekerlek (dokunmatik yüzey kıstırma) | Başarılı; tuval %100 → %169, sayfa kaymadı |
 | F4-T11 | Öğe seçiliyken başlığa tıkla ya da ad kutusunda Delete / Backspace | Başarılı; tahta öğesi silinmedi |
