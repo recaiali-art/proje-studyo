@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-06
 
+- F12 kararlılık kabul edildi: cihaz denemesi (T03) Windows Chrome ve Android tablette geçti (`docs/f12-dogrulama.md`). Uygulama kodu değişmedi.
+
 - Geliştirme aracı vite 8.0.16 → 8.4.1: `npm audit`'in bulduğu geliştirme sunucusu açıklarını kapatır (GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22, launch-editor). Dağıtılan uygulama ve SBOM değişmedi; `npm audit` artık 0.
 - F12 toplu kabul raporu (T01, T02, T07, T08): `docs/f12-dogrulama.md`. İnternetsiz testi genişledi: ağ kapalıyken tüm bölümler açılır, not eklenir, yedek ve devir paketi indirilir. Önceki tüm kabul testleri geçti; dış istek yok; onaysız lisans ve uygulamada güvenlik açığı yok (geliştirme aracı vite'ta bir yüksek bulgu, dağıtıma girmez). Uygulama kodu değişmedi.
 
