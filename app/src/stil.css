@@ -82,7 +82,31 @@ button {
   margin-top: auto;
 }
 
+/* Menüyü atla: yalnız klavye odağında görünür. */
+.icerige-gec {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--yaricap-kucuk);
+  background: var(--metin);
+  color: var(--yuzey);
+  font: inherit;
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+.icerige-gec:focus-visible {
+  transform: none;
+  outline: 3px solid var(--secili);
+  outline-offset: 2px;
+}
+
 /* Çalışma alanı */
+.calisma:focus {
+  outline: none;
+}
 .calisma {
   flex: 1;
   min-width: 0;

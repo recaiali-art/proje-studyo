@@ -76,7 +76,8 @@
 .ps-tahta .drawnix .tool-icon_type_button.tool-icon--selected svg {
   color: var(--metin);
 }
-.ps-tahta .drawnix .tool-icon_type_button:focus-visible {
+.ps-tahta .drawnix .tool-icon_type_button:focus-visible,
+.ps-tahta .drawnix .theme-toolbar select:focus-visible {
   box-shadow: 0 0 0 3px var(--secili);
 }
 

@@ -67,8 +67,9 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F10 kabul edildi (2026-12-06).** Şablon PR #36 birleşti. Kullanıcı kendi cihazında devir paketini indirdi ve şablondan proje açtı: kararlar ve görevler (Yapılacak) yeni projede göründü, yeni projede yapılan değişiklik şablonu değiştirmedi.
 
-- **F12 büyük veri ve kurtarma** (2026-12-06, PR; kullanıcı F12'yi ve önce bu parçayı seçti): `scripts/buyuk_veri_test.py` (T05, T06), arka plana geçişte tahta kaydı, tarih biçimleyici önbelleği. Ölçümler [F12 doğrulama](docs/f12-dogrulama.md). Bilinen sınır: 1000 öğeli tahtadan çıkış 1,5–2,5 sn (Drawnix, K-004).
+- **F12 büyük veri ve kurtarma** (2026-12-06, PR #38 birleşti; kullanıcı F12'yi ve önce bu parçayı seçti): `scripts/buyuk_veri_test.py` (T05, T06), arka plana geçişte tahta kaydı, tarih biçimleyici önbelleği. Ölçümler [F12 doğrulama](docs/f12-dogrulama.md). Bilinen sınır: 1000 öğeli tahtadan çıkış 1,5–2,5 sn (Drawnix, K-004).
+- **F12 erişilebilirlik** (2026-12-06, PR): `scripts/erisilebilirlik_test.py` (T04, F1-T04), axe-core yalnız testte; axe bulgusu 0. "İçeriğe geç" düğmesi; Drawnix araç çubuğu sarmalayıcıda klavyeye açıldı (K-004 korunur). Bilinen sınırlar [F12 doğrulama](docs/f12-dogrulama.md).
 
 ## Sıradaki iş
 
-F12 büyük veri PR'ının birleşmesi; sonra F12 erişilebilirlik (T04), en son toplu kabul raporu (T01, T02, T07, T08) ve cihaz denemesi (T03).
+F12 erişilebilirlik PR'ının birleşmesi; sonra toplu kabul raporu (T01, T02, T07, T08) ve cihaz denemesi (T03).

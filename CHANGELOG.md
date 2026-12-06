@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-06
 
+- F12 erişilebilirlik (T04): yeni tarayıcı testi `scripts/erisilebilirlik_test.py` CI'da; axe-core (yalnız test, uygulamaya girmez) 24 görünümü tarar, klavye gezinmesini ve pencere odağını (F1-T04) denetler. Sonuç: axe bulgusu 0. Yeni **İçeriğe geç** düğmesi (klavyede ilk durak, menüyü atlar). Tahta sekmelerinden yanlış "liste" rolü kaldırıldı. Drawnix'e dokunmadan sarmalayıcıda: tema seçicisi ve çizim alanı adlandı, yakınlaştırma yüzdesi düğme oldu ve Tab ile ulaşılır, araç çubuğu düğmeleri ve araçlar artık Enter/Boşluk ile çalışır, tema seçicisinde odak halkası. Ayrıntı ve bilinen sınırlar: `docs/f12-dogrulama.md`.
+
 - F12 büyük veri ve kurtarma (T05, T06): yeni tarayıcı testi `scripts/buyuk_veri_test.py` CI'da. 100 proje, 2700 kayıt ve 1000 öğeli tahtayla, 4x yavaş işlemcide süre ve bellek bütçeleri denetlenir; yeniden açılışta ve yedekte kayıp yok. Tahta artık uygulama arka plana geçince (tablette başka uygulamaya geçiş) beklemeden kaydedilir. Tarih biçimleyicileri bir kez kurulur (büyük listelerde hız). Ölçümler ve bilinen sınır: `docs/f12-dogrulama.md`.
 
 - F10 şablon ve devir kabul edildi: devir paketi ve şablondan proje kullanıcı tarafından kendi cihazında doğrulandı (`PROJE_KAYDI.md`). Uygulama kodu değişmedi.
