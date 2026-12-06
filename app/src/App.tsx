@@ -191,6 +191,17 @@ export function App() {
       .catch(() => undefined);
   }, [sonProjeId]);
 
+  // Dar ekranda alt menü yana kayar; seçili öğe görünür alana getirilir (F1-T05). scrollIntoView
+  // kullanılmaz: Chrome'da klavyenin Tab başlangıç noktasını da taşır ve "İçeriğe geç" atlanır.
+  useEffect(() => {
+    const menu = document.querySelector<HTMLElement>('.ana-menu');
+    const secili = menu?.querySelector<HTMLElement>('.secili');
+    if (!menu || !secili || menu.scrollWidth <= menu.clientWidth) return;
+    const m = menu.getBoundingClientRect();
+    const o = secili.getBoundingClientRect();
+    menu.scrollLeft += o.left - m.left - (m.width - o.width) / 2;
+  }, [rota.ekran]);
+
   const projeAc = useCallback((id: string) => git(`#/p/${id}`), []);
 
   const etkinProje = projeId ?? sonProjeId;
@@ -291,7 +302,6 @@ export function App() {
             <h1>
               {kalin} {ince && <span className="ince">{ince}</span>}
             </h1>
-            <span className="rozet sari">Pafta · F4</span>
             <div className="durumlar">
               {tahtaAcik && (
                 <span className="rozet" role="status" data-kayit={kayit}>

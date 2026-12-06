@@ -760,18 +760,23 @@ button {
     flex-direction: column-reverse;
     border-radius: 0;
   }
+  /* Telefonda (360 px) on öğe sığmaz: alt çubuk yana kaydırılır, seçili öğe görünür tutulur (F1-T05). */
   .ana-menu {
     flex: 0 0 auto;
     flex-direction: row;
-    justify-content: space-around;
+    justify-content: space-between;
     padding: 6px;
     gap: 4px;
     border-top: 1px solid var(--cizgi);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
   .logo {
     display: none;
   }
   .menu-ogesi {
+    flex: 0 0 auto;
     width: 64px;
     height: 60px;
   }

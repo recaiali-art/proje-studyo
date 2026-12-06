@@ -3,6 +3,9 @@
 ## Yayımlanmamış — 2026-12-06
 
 - Tahta düzeltmesi: zihin haritasında bir dal **Çoğalt** (ya da Ctrl+D) ile çoğaltılınca Drawnix kopyayı ayrı bir harita kökü yapıp aslının üstüne koyuyordu; dal boşsa köke Çince "思维导图" yazıyordu, kopya araç penceresinin altında kalıp silinemiyordu. Artık dal aslının hemen altına, alt düğümleriyle kardeş olarak çoğaltılır; tek Geri al ile döner. Kökü çoğaltmak eskisi gibi ayrı harita açar. Drawnix kaynağına dokunulmadı (K-004, `DrawnixTahta.tsx`). Yeni tarayıcı testi `scripts/cogalt_test.py` CI'da.
+
+- F1 tasarım ve Türkçe kapanışı: yeni tarayıcı testi `scripts/tasarim_test.py` CI'da (Drawnix Türkçe anahtarları ve ekranda İngilizce/Çince kalmaması, açık temada AA karşıtlık, 768×1024, 1024×768, 360 ve 1440 genişlikte taşma). Telefonda (360 px) alt menü artık yana kayar ve açık ekranın öğesini gösterir; önce son üç öğeye ulaşılamıyordu. Başlıktaki eski "Pafta · F4" rozeti kaldırıldı. Karar K-016: V1'de koyu tema yok. Ayrıntı: `docs/f1-dogrulama.md`.
+
 - F12 kararlılık kabul edildi: cihaz denemesi (T03) Windows Chrome ve Android tablette geçti (`docs/f12-dogrulama.md`). Uygulama kodu değişmedi.
 
 - Geliştirme aracı vite 8.0.16 → 8.4.1: `npm audit`'in bulduğu geliştirme sunucusu açıklarını kapatır (GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22, launch-editor). Dağıtılan uygulama ve SBOM değişmedi; `npm audit` artık 0.

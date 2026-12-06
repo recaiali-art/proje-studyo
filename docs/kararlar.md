@@ -2,6 +2,10 @@
 
 Aşağıdaki K-004–K-014 kararları kullanıcı tarafından 2026-12-03'te seçenek kartlarıyla onaylandı (onay kanıtı: oturum içi kullanıcı seçimi; ham sohbet yayımlanmaz). V1.0'daki ADR-001, 002, 003, 005 ve 006 önerilerinin yerine geçer.
 
+## K-016 — V1'de koyu tema yok — 2026-12-06
+
+Durum: kullanıcı onaylı (seçim kartı). Bağlam: F1 kapanışında "açık/koyu tema" testi (F1-T02) bekliyordu; tuvaldeki çizim renkleri Drawnix/Plait'indir ve belirteçlere bağlı değildir (K-004). Karar: V1 yalnız açık temayla çıkar; F1-T02 açık temada AA karşıtlık denetimiyle kapanır. Gerekçe: yarım bir koyu tema (koyu kabuk, açık tuval) göze batar; F1 daha hızlı kapanır. Etkiler: koyu tema V1 sonrasına yazılır; eklenirse `belirtecler.css`'e ikinci bir belirteç seti ve Drawnix'in kendi koyu temasıyla eşleşme gerekir.
+
 ## K-015 — elkjs (EPL-2.0) bildirimle dağıtılır — 2026-12-03
 
 Durum: kullanıcı onaylı (seçim kartı). Bağlam: lisans/SBOM incelemesinde derlemeye giren tek izinli olmayan lisans, Mermaid 10.9.8'in `flowchart-elk` düzeni için tembel yüklenen elkjs 0.9.3 (EPL-2.0, yaklaşık 1,4 MB). Karar: elkjs derlemede kalır, değiştirilmeden dağıtılır; EPL-2.0 metni ve kaynak adresleri [üçüncü taraf lisans dosyasında](../app/public/ucuncu-taraf-lisanslari.txt) verilir. Gerekçe: EPL-2.0 değiştirilmemiş nesne kodunun bildirim ve kaynak adresiyle dağıtımına izin verir; kod değişikliği gerekmez. Etkiler: elkjs değiştirilirse veya kaynağı kopyalanırsa EPL-2.0 yükümlülükleri yeniden incelenir. Paket boyutu (K-011) için kaldırma ayrıca değerlendirilebilir. Ayrıntı: [lisans incelemesi](lisans/README.md).
