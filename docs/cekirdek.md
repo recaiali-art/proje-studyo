@@ -2,7 +2,7 @@
 
 Kod: [app/src/cekirdek/](../app/src/cekirdek/). Testler: [app/test/cekirdek.test.ts](../app/test/cekirdek.test.ts) (`cd app && npm test`, CI'da `uygulama` işinde). Ek çalışma zamanı paketi yok; testler için yalnız geliştirme bağımlılığı `vitest` ve `fake-indexeddb`.
 
-## Depolar (IndexedDB `proje-studyo`, sürüm 2)
+## Depolar (IndexedDB `proje-studyo`, sürüm 3)
 
 Ortak alanlar: `id` (UUID), `olusturma`, `guncelleme` (UTC ISO), `rev` (1'den başlar).
 
@@ -15,6 +15,7 @@ Ortak alanlar: `id` (UUID), `olusturma`, `guncelleme` (UTC ISO), `rev` (1'den ba
 | `promptlar` | projeId, baslik, govde, notlar, surumNo, oncekiId | Prompt (F7) |
 | `surumler` | projeId, surum, durum, ozet, commit (yalnız metin, ağ yok) | Sürümler (F8) |
 | `kararlar` | projeId, baslik, baglam, karar, etkiler, durum | Kararlar (F9) |
+| `gorevler` | projeId, baslik, aciklama, durum (yapilacak/suruyor/bitti), asama, kanit, dosyaIdler, bitis | Görevler (F9) |
 | `olaylar` | zaman, projeId, komut, kayitTuru, kayitId, ozet | İşlem geçmişi |
 | `karantina` | taşımada biçimi bozuk çıkan eski veri (silinmez) | — |
 | `bloblar`, `ayarlar` | Dosya içerikleri (SHA-256 anahtarlı) ve uygulama ayarları | — |
@@ -69,14 +70,18 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 ## Yedek (F11)
 
 - Biçim: ZIP (sıkıştırmasız yazılır; okurken DEFLATE de açılır, ek paket yok). Girişler yalnız `manifest.json`, `kayitlar.json` ve `bloblar/<sha256>` olabilir; başka yol (`../`, mutlak yol) reddedilir.
-- `manifest.json`: `format: "project-studio-backup"`, `schemaVersion: 1`, `createdAt`, `uygulama`, `vtSurumu`, `kapsam` (`tumu` ya da `secili` + proje kimlikleri), kayıt sayıları ve her girişin SHA-256'sı ile boyutu.
+- `manifest.json`: `format: "project-studio-backup"`, `schemaVersion: 2` (biçim 1 yedekler de okunur; içlerinde görev yoksa boş sayılır), `createdAt`, `uygulama`, `vtSurumu`, `kapsam` (`tumu` ya da `secili` + proje kimlikleri), kayıt sayıları ve her girişin SHA-256'sı ile boyutu.
 - `kayitlar.json`: her kayıt türü ve `olaylar` (geçmiş) için dizi. Seçili kapsamda yalnız o projeler, bağlı kayıtları, geçmişleri ve kullandıkları dosya baytları girer. Ayarlar ve karantina yedeğe girmez.
 - `yedekCoz` hiçbir şey yazmadan sırayla denetler: ZIP yolları, giriş sayısı ve bildirilen açılmış boyut (toplam 250 MiB, dosya 25 MiB, K-010) → açılan boyut ve CRC → manifest biçimi ve sürümü → her girişin SHA-256'sı (blob adı içeriğinin özeti olmalı) → şema → ilişkiler (proje, önceki prompt sürümü, dosya baytı) → bu cihazdaki aynı kimlikli projeler.
-- `yedekUygula(plan, secimler)` tek işlemde yazar: yeni proje eklenir; çakışan projede `atla` (varsayılan), `kopya` (tüm kimlikler yenilenir, iç bağlar yeni kimliklere çevrilir, ada "(kopya)" eklenir) ya da `uzerine` (cihazdaki proje ve bağlı kayıtları silinip yedektekiler yazılır; sahipsiz kalan baytlar silinir). Her projeye `gec` geçmiş satırı yazılır. Üzerine yazmadan önce ekran tüm verinin ön yedeğini indirir.
+- `yedekUygula(plan, secimler)` tek işlemde yazar: yeni proje eklenir; çakışan projede `atla` (varsayılan), `kopya` (tüm kimlikler yenilenir, iç bağlar (görevin bağlı dosyaları dahil) yeni kimliklere çevrilir, ada "(kopya)" eklenir) ya da `uzerine` (cihazdaki proje ve bağlı kayıtları silinip yedektekiler yazılır; sahipsiz kalan baytlar silinir). Her projeye `gec` geçmiş satırı yazılır. Üzerine yazmadan önce ekran tüm verinin ön yedeğini indirir.
 - Yedek şifreli değildir; SHA-256 yalnız bütünlüğü denetler, kimlik doğrulamaz.
 
 ## Taşıma (v1 → v2)
 
 F0/F1'deki tek tahta (`tahtalar` deposu, `f0-deneme`) "İlk proje" adlı projenin "Tahta" panosuna taşınır, eski depo silinir. Taşıma tek işlemdir: yarıda hata olursa eski veri olduğu gibi kalır. Biçimi bozuk kayıt `karantina`'ya gider.
+
+## Taşıma (v2 → v3)
+
+Yalnız boş `gorevler` deposu eklenir; var olan veri değişmez.
 
 Eski sürümün açık bir sekmesi varsa yeni sürüm o sekme kapanana kadar "Yükleniyor…" der; tüm Pafta pencerelerini kapatıp yeniden açmak yeter.

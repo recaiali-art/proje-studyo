@@ -42,6 +42,7 @@ const sayiMetni = (s: YedekPlani['projeler'][number]['sayilar']) =>
     [s.surumler, 'sürüm'],
     [s.promptlar, 'prompt sürümü'],
     [s.dosyalar, 'dosya'],
+    [s.gorevler, 'görev'],
   ]
     .filter(([n]) => (n as number) > 0)
     .map(([n, ad]) => `${n} ${ad}`)

@@ -50,6 +50,12 @@ export const Kararlar = () => (
     <rect x="4" y="4" width="16" height="16" rx="3" />
   </Ikon>
 );
+export const Gorevler = () => (
+  <Ikon>
+    <path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17" />
+    <path d="M11 6h9M11 12h9M11 18h9" />
+  </Ikon>
+);
 export const Promptlar = () => (
   <Ikon>
     <path d="M4 5h16v11H9l-5 4z" />
