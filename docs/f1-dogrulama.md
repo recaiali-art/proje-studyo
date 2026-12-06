@@ -16,3 +16,5 @@ Düzeltmeler:
 - Kabuk başlığındaki eski "Pafta · F4" aşama rozeti kaldırıldı.
 
 Bilinen sınır: tuvaldeki çizim renkleri (seçim çerçevesi, zihin haritası temaları) Drawnix'in kendi renkleridir; belirteçlere bağlı değildir.
+
+**F1 kabul edildi (2026-12-06)**, kullanıcı onayıyla.
