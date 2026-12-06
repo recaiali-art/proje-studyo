@@ -71,6 +71,7 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 - **F12 erişilebilirlik** (2026-12-06, PR #39 birleşti): `scripts/erisilebilirlik_test.py` (T04, F1-T04), axe-core yalnız testte; axe bulgusu 0. "İçeriğe geç" düğmesi; Drawnix araç çubuğu sarmalayıcıda klavyeye açıldı (K-004 korunur). Bilinen sınırlar [F12 doğrulama](docs/f12-dogrulama.md).
 - **F12 toplu kabul raporu** (2026-12-06, PR #40 birleşti): T01, T02, T07, T08 geçti ([F12 doğrulama](docs/f12-dogrulama.md)); `cevrimdisi_test.py` internetsiz bölüm ve dönüşüm adımıyla genişledi. Uygulamada güvenlik açığı 0; vite (yalnız geliştirme) yüksek bulgu. vite 8.4.1'e yükseltildi (PR #41 birleşti).
 - **F12 kabul edildi (2026-12-06).** Kullanıcı Windows Chrome ve Android tablette cihaz denemesini (T03) yaptı, hepsi tamam: İçeriğe geç ve klavyeyle şekil menüsü, internetsiz açılış + not + yedek indirme, tablette dik/yatay taşma yok, dokunmayla çizim ve iki parmakla yakınlaştırma, Türkçe klavye, başka uygulamaya geçip kapatınca tahta öğesi korundu, uçak modunda açılış ve yedek.
+- **Tahtada dal çoğaltma düzeltmesi** (2026-12-06, PR; Ali hatayı bildirdi): Drawnix/Plait dalı ayrı kök yapıp üstüne koyuyor, boş dalda Çince "思维导图" yazıyordu. Adapter (`DrawnixTahta.tsx`) çoğaltmayı kardeş dal olarak yapar; yama yok (K-004). `scripts/cogalt_test.py` (port 4338) bulutta geçti; eski kodda başarısız.
 
 ## Sıradaki iş
 
