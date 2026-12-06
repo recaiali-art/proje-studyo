@@ -73,4 +73,4 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 ## Sıradaki iş
 
-F12 kabul raporu PR'ının birleşmesi; sonra Ali'nin cihaz denemesi (T03) ve F12 kabulü. Önerilen ayrı iş: vite 8.4.1 güncellemesi (geliştirme sunucusu açığı).
+F12 kabul raporu PR'ının birleşmesi; sonra Ali'nin cihaz denemesi (T03) ve F12 kabulü. vite 8.4.1 güncelleme PR'ı (Ali seçti) birleşmeyi bekliyor.

@@ -90,6 +90,6 @@ Her tarayıcı testi yerel adres dışındaki her isteği engeller ve kaydeder (
 
 - Lisans: `sbom-uret.mjs --denetle` güncel, 125 bileşen (102 MIT, 14 ISC, 4 BSD-3-Clause, 2 Apache-2.0, OFL-1.1, MPL/Apache seçimli, EPL-2.0 elkjs K-015 ile onaylı). Onaysız lisans yok.
 - Güvenlik (`npm audit`, 2026-12-06): uygulamaya giren bağımlılıklarda (app ve vendor/drawnix, `--omit=dev`) açık **0**.
-- Geliştirme aracında bir "yüksek" bulgu: vite 8.0.16 (geliştirme sunucusu ve launch-editor; GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22 ve üç launch-editor kaydı). Yalnız `npm run dev` sunucusunu etkiler; dağıtılan `dist` ve kullanıcı cihazı etkilenmez. Kritik açık yok. Düzeltme vite 8.4.1 (küçük sürüm); ayrı PR önerilir.
+- Geliştirme aracında bir "yüksek" bulgu: vite 8.0.16 (geliştirme sunucusu ve launch-editor; GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22 ve üç launch-editor kaydı). Yalnız `npm run dev` sunucusunu etkiler; dağıtılan `dist` ve kullanıcı cihazı etkilenmez. Kritik açık yok. Düzeltme: vite 8.4.1'e yükseltildi (ayrı PR, kullanıcı seçimi); ardından `npm audit` tüm bağımlılıklarda 0, SBOM değişmedi, tüm testler geçti.
 
 Kalan: T03 gerçek cihaz denemesi (Windows Chrome ve Android tablet).
