@@ -15,11 +15,11 @@ import {
   hatirlatmaGunu,
   type Acilis,
 } from './liste';
+import { tarihSaatYaz } from '../tarih';
 
 declare const __DERLEME__: string;
 
-const tarihSaat = (iso: string) =>
-  new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const tarihSaat = tarihSaatYaz;
 
 const COGUL: Record<KayitTuru | 'bloblar', string> = {
   projeler: 'Proje',

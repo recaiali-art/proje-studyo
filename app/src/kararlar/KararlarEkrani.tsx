@@ -5,6 +5,7 @@ import { guncelle, kaliciSil, kararEkle, listele } from '../cekirdek/komutlar';
 import { hataCevir } from '../cekirdek/hatalar';
 import type { Karar, KararDurumu } from '../cekirdek/sema';
 import { DURUM_ADI, kararSayilari, kararSuz, type KararFiltresi } from './liste';
+import { gunYaz } from '../tarih';
 
 const FILTRELER: { deger: KararFiltresi; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
@@ -17,8 +18,7 @@ const FILTRELER: { deger: KararFiltresi; ad: string }[] = [
 
 const DURUMLAR: KararDurumu[] = ['onerildi', 'kabul', 'red', 'yerine-gecti'];
 
-const tarihYaz = (iso: string) =>
-  new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const tarihYaz = gunYaz;
 
 type Form = { kayit: Karar | null; baslik: string; baglam: string; karar: string; etkiler: string; durum: KararDurumu };
 

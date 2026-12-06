@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-06
 
+- F12 büyük veri ve kurtarma (T05, T06): yeni tarayıcı testi `scripts/buyuk_veri_test.py` CI'da. 100 proje, 2700 kayıt ve 1000 öğeli tahtayla, 4x yavaş işlemcide süre ve bellek bütçeleri denetlenir; yeniden açılışta ve yedekte kayıp yok. Tahta artık uygulama arka plana geçince (tablette başka uygulamaya geçiş) beklemeden kaydedilir. Tarih biçimleyicileri bir kez kurulur (büyük listelerde hız). Ölçümler ve bilinen sınır: `docs/f12-dogrulama.md`.
+
 - F10 şablon ve devir kabul edildi: devir paketi ve şablondan proje kullanıcı tarafından kendi cihazında doğrulandı (`PROJE_KAYDI.md`). Uygulama kodu değişmedi.
 
 - Şablondan proje (F10-T01): "+ Yeni proje" formunda **Başlangıç** seçimi (Boş proje ya da var olan bir proje) ve proje kartında **Şablondan yeni…**. Seçilen parçalar yeni kimliklerle kopyalanır: tahtalar, kararlar (K-1'den yeniden numaralı), promptlar (son sürüm, v1 olarak), görevler (hepsi Yapılacak, kanıt ve bitiş boş), isteğe bağlı notlar ve dosyalar (içerik bir kez saklanır). Tahtadaki not bağı kopyalanan nota gider, kopyalanmayan nota bağ kaldırılır. Sürümler, çöpteki kayıtlar ve geçmiş kopyalanmaz; yeni proje şablondan bağımsızdır. "şablon" etiketli projeler seçicide önce gelir. Veritabanı ve yedek biçimi değişmedi. Yeni birim testi `test/sablon.test.ts`, tarayıcı testi `scripts/sablon_test.py` CI'da.
