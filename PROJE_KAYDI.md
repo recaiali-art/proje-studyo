@@ -61,6 +61,10 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F10 devir paketi** (2026-12-06, PR; kullanıcı F10'u ve önce devir paketini seçti): proje kartında "Devir paketi…", yeni sohbet promptu, Markdown belgeler + seçilen dosyalar + manifest (SHA-256) tek ZIP'te; gizli olabilecek dosyalar varsayılan dışarıda (F10-T02–T04). Birim testleri ve `scripts/devir_test.py` bulutta geçti.
 
+- **F10 devir paketi birleşti** (PR #35, 2026-12-06).
+
+- **F10-T01 şablondan proje** (2026-12-06, PR): ayrı şablon deposu yok; var olan proje şablon olur ("şablon" etiketliler önce). Seçilen parçalar yeni kimliklerle tek işlemde kopyalanır, görevler sıfırlanır, sürüm/çöp/geçmiş gelmez. Birim testleri ve `scripts/sablon_test.py` bulutta geçti.
+
 ## Sıradaki iş
 
-F10 devir PR'ının birleşmesi, sonra F10-T01 şablondan proje. Sonrası kullanıcıya sorulur (F12 kararlılık, F7 yöntem; koyu tema ve Mermaid kararları).
+F10 şablon PR'ının birleşmesi; ardından F10 kabulü (Ali kendi cihazında devir paketi ve şablondan proje dener). Sonrası kullanıcıya sorulur (F12 kararlılık, F7 yöntem; koyu tema ve Mermaid kararları).

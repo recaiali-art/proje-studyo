@@ -68,12 +68,17 @@ export function notBaglari(panolar: Pano[]): Map<string, NotBagi[]> {
   return sonuc;
 }
 
-/** Kopya geri yüklemede not kimlikleri yenilenince tahta içeriğindeki bağları da yeniler. */
-export function notBaglariniYenile<T>(icerik: T, harita: Map<string, string>): T {
+/**
+ * Kopya geri yüklemede not kimlikleri yenilenince tahta içeriğindeki bağları da yeniler.
+ * eslesmeyeniSil: haritada olmayan nota bağ kaldırılır (şablondan projede notlar kopyalanmadıysa).
+ */
+export function notBaglariniYenile<T>(icerik: T, harita: Map<string, string>, eslesmeyeniSil = false): T {
   const kopya = structuredClone(icerik);
   gez((kopya as { children?: unknown }).children, (o) => {
     const notId = o[NOT_ALANI];
-    if (typeof notId === 'string' && harita.has(notId)) o[NOT_ALANI] = harita.get(notId);
+    if (typeof notId !== 'string') return;
+    if (harita.has(notId)) o[NOT_ALANI] = harita.get(notId);
+    else if (eslesmeyeniSil) delete o[NOT_ALANI];
   });
   return kopya;
 }

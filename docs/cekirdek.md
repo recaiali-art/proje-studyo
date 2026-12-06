@@ -76,6 +76,10 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - `yedekUygula(plan, secimler)` tek işlemde yazar: yeni proje eklenir; çakışan projede `atla` (varsayılan), `kopya` (tüm kimlikler yenilenir, iç bağlar (görevin bağlı dosyaları dahil) yeni kimliklere çevrilir, ada "(kopya)" eklenir) ya da `uzerine` (cihazdaki proje ve bağlı kayıtları silinip yedektekiler yazılır; sahipsiz kalan baytlar silinir). Her projeye `gec` geçmiş satırı yazılır. Üzerine yazmadan önce ekran tüm verinin ön yedeğini indirir.
 - Yedek şifreli değildir; SHA-256 yalnız bütünlüğü denetler, kimlik doğrulamaz.
 
+## Şablondan proje (F10-T01)
+
+Kod: [app/src/cekirdek/sablon.ts](../app/src/cekirdek/sablon.ts). Ayrı şablon deposu yoktur; herhangi bir proje şablon olabilir ("şablon" etiketliler seçicide önce). `sablondanProje` seçilen parçaları yeni kimliklerle `topluEkle` ile tek işlemde yazar: kararlar 1'den yeniden numaralanır, promptların yalnız son sürümü v1 olur, görevler Yapılacak'a döner (kanıt, dosya bağı, bitiş boş), dosya künyeleri aynı baytı (`sha256`) paylaşır. Tahtadaki not bağı kopyalanan nota çevrilir, kopyalanmayana bağ silinir. Sürümler, çöpteki kayıtlar ve geçmiş kopyalanmaz.
+
 ## Devir paketi (F10)
 
 Kod: [app/src/devir/paket.ts](../app/src/devir/paket.ts). Geri yüklenmek için değil, okunmak içindir; veritabanına yazmaz.
