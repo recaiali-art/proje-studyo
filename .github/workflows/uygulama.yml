@@ -94,6 +94,9 @@ jobs:
       - name: Tahta kabul testi (F4)
         run: python -I scripts/tahta_kabul_test.py app/dist cevrimdisi-sonuc/tahta-kabul
 
+      - name: Zihin haritası çoğaltma testi (F4)
+        run: python -I scripts/cogalt_test.py app/dist cevrimdisi-sonuc/cogalt
+
       - name: Nota bağlama testi (F4-T06)
         run: python -I scripts/notbagi_test.py app/dist cevrimdisi-sonuc/notbagi
 

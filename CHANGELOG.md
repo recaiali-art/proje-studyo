@@ -2,6 +2,7 @@
 
 ## Yayımlanmamış — 2026-12-06
 
+- Tahta düzeltmesi: zihin haritasında bir dal **Çoğalt** (ya da Ctrl+D) ile çoğaltılınca Drawnix kopyayı ayrı bir harita kökü yapıp aslının üstüne koyuyordu; dal boşsa köke Çince "思维导图" yazıyordu, kopya araç penceresinin altında kalıp silinemiyordu. Artık dal aslının hemen altına, alt düğümleriyle kardeş olarak çoğaltılır; tek Geri al ile döner. Kökü çoğaltmak eskisi gibi ayrı harita açar. Drawnix kaynağına dokunulmadı (K-004, `DrawnixTahta.tsx`). Yeni tarayıcı testi `scripts/cogalt_test.py` CI'da.
 - Geliştirme aracı vite 8.0.16 → 8.4.1: `npm audit`'in bulduğu geliştirme sunucusu açıklarını kapatır (GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22, launch-editor). Dağıtılan uygulama ve SBOM değişmedi; `npm audit` artık 0.
 - F12 toplu kabul raporu (T01, T02, T07, T08): `docs/f12-dogrulama.md`. İnternetsiz testi genişledi: ağ kapalıyken tüm bölümler açılır, not eklenir, yedek ve devir paketi indirilir. Önceki tüm kabul testleri geçti; dış istek yok; onaysız lisans ve uygulamada güvenlik açığı yok (geliştirme aracı vite'ta bir yüksek bulgu, dağıtıma girmez). Uygulama kodu değişmedi.
 

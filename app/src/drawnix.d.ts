@@ -17,6 +17,33 @@ declare module '@plait/core' {
   export const PlaitBoard: { findPath(board: PlaitBoard, element: PlaitElement): number[] };
   export const Transforms: {
     setNode(board: PlaitBoard, props: Record<string, unknown>, path: number[]): void;
+    insertNode(board: PlaitBoard, node: PlaitElement, path: number[]): void;
+    addSelectionWithTemporaryElements(board: PlaitBoard, elements: PlaitElement[]): void;
   };
+  export const Path: { next(path: number[]): number[]; compare(a: number[], b: number[]): number };
+  export const WritableClipboardOperationType: { duplicate: string };
   export const BoardTransforms: { fitViewport(board: PlaitBoard): void };
+}
+
+// Zihin haritası dalını kardeş olarak çoğaltmak için gereken @plait/mind parçası (vite.config.ts'te eşlenir).
+declare module '@plait/mind' {
+  import type { PlaitBoard, PlaitElement } from '@plait/core';
+  type Ref = unknown;
+  export const MindElement: { isMindElement(board: PlaitBoard, element: PlaitElement): boolean };
+  export const PlaitMind: { isMind(element: PlaitElement): boolean };
+  export const MindTransforms: {
+    setRightNodeCountByRefs(board: PlaitBoard, refs: Ref[]): void;
+    setAbstractsByRefs(board: PlaitBoard, refs: Map<PlaitElement, Ref>): void;
+  };
+  export function copyNewNode(element: PlaitElement): PlaitElement;
+  export function getFirstLevelElement(elements: PlaitElement[]): PlaitElement[];
+  export function isInRightBranchOfStandardLayout(element: PlaitElement): boolean;
+  export function insertElementHandleRightNodeCount(board: PlaitBoard, path: number[], count: number, refs?: Ref[]): Ref[];
+  export function insertElementHandleAbstract(
+    board: PlaitBoard,
+    path: number[],
+    step?: number,
+    isExtendPreviousNode?: boolean,
+    refs?: Map<PlaitElement, Ref>
+  ): Map<PlaitElement, Ref>;
 }
