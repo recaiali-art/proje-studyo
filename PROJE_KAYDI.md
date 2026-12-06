@@ -51,6 +51,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F4 kabul edildi (2026-12-06).** F4-T06 PR #30 birleşti. Ali Android tablette iki parmakla yakınlaştırma ve Türkçe klavyeyle metin denemesini yaptı, çalışıyor; Windows denemesi önceden geçmişti ([F4 doğrulama](docs/f4-dogrulama.md)). T08 Mermaid ve JPG/SVG kapsam dışı.
 
+- **Markdown not görünümü** (2026-12-06, PR; kullanıcı önerilen işi seçti): ek paketsiz güvenli çözücü (`app/src/notlar/markdown.ts`), kartta ve formdaki önizlemede biçimli gösterim. HTML yorumlanmaz, bağlantı yalnız http(s)/mailto; F5-T03 (script çalışmaz) birim ve tarayıcı testinde geçti. 104 birim testi ve `scripts/markdown_test.py` bulutta geçti.
+
 ## Sıradaki iş
 
-F4 tamam. Sonraki iş kullanıcıya sorulur (Markdown not, F9 görev/aşama, F7 değişken doldurma, F10 şablon/devir, F12 kararlılık; koyu tema ve Mermaid kararları).
+Markdown PR'ının birleşmesi. Sonraki iş kullanıcıya sorulur (F9 görev/aşama, F7 değişken doldurma, F10 şablon/devir, F12 kararlılık; koyu tema ve Mermaid kararları).

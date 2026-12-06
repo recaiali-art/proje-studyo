@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-06
 
+- Notlarda Markdown görünümü: not ve fikir metni kartta ve düzenleme penceresindeki **Önizleme**'de biçimli gösterilir: `#` başlık, **kalın**, *italik*, `- ` ve `1.` listeler, `- [ ]` / `- [x]` yapılacaklar, `>` alıntı, kod, `---` çizgi, `[metin](https://…)` ve çıplak https bağlantıları (yeni sekmede açılır). Ek paket yok; HTML hiçbir zaman yorumlanmaz, `<script>` ve `javascript:` bağlantısı düz metin kalır (F5-T03). Metin olduğu gibi saklanır; uzun not kartta solarak kesilir. Yeni birim testi `test/markdown.test.ts`, tarayıcı testi `scripts/markdown_test.py` CI'da.
+
 - F4 görsel tahta kabul edildi: Android tablette iki parmakla yakınlaştırma ve Türkçe klavye kullanıcı tarafından doğrulandı (`docs/f4-dogrulama.md`). Uygulama kodu değişmedi.
 
 - Tahtada düğümü nota bağlama (F4-T06): tahtada tek öğe (zihin haritası düğümü, şekil, metin) seçilince sol altta şerit çıkar. "Nota bağla…" ile projedeki bir not ya da fikir aranıp seçilir veya öğenin metniyle yeni not oluşturulur. Bağlıysa şerit notun başlığını, "Notu aç" ve "Bağı kaldır" düğmelerini gösterir. Notun kartında "Tahtada: <tahta> · <öğe>" bağlantısı tahtayı açıp öğeyi seçer. Bağ öğenin kendisinde saklanır: silme ve Geri al, kopyala-yapıştır, .drawnix dışa aktarma ve yedekle birlikte taşınır; yedek "kopya olarak" geri yüklenince bağ kopyadaki nota gider. Yeni adresler `#/p/<proje>/notlar/<not>` ve `#/p/<proje>/t/<tahta>/o/<öğe>`. Yeni tarayıcı testi `scripts/notbagi_test.py` CI'da.

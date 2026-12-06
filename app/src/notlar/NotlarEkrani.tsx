@@ -1,6 +1,6 @@
 // Fikir ve notlar (F5): projenin fikir havuzu ve notları.
 // Ekle, düzenle, ara, Fikir/Not filtresi; silme önce çöpe, çöpten geri al ya da kalıcı sil.
-// Metin düz yazı olarak saklanır ve satır sonlarıyla gösterilir (Markdown işlenmez).
+// Metin düz yazı olarak saklanır, kartta ve formdaki önizlemede Markdown olarak biçimlenir (markdown.ts; HTML çalışmaz).
 // Tahtada bir öğeye bağlı notun kartında "Tahtada" bağlantısı çıkar (F4-T06); #/p/<proje>/notlar/<not> notu açar.
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ekle, guncelle, kaliciSil, listele } from '../cekirdek/komutlar';
@@ -9,6 +9,7 @@ import type { Not, NotTuru } from '../cekirdek/sema';
 import { etiketCoz } from '../projeler/liste';
 import { notSayilari, notSuz, type NotFiltresi } from './liste';
 import { notBaglari, type NotBagi } from '../tahta/liste';
+import { Markdown } from './Markdown';
 
 const FILTRELER: { deger: NotFiltresi; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
@@ -22,7 +23,7 @@ const TUR_ADI: Record<NotTuru, string> = { fikir: 'Fikir', not: 'Not' };
 const zamanYaz = (iso: string) =>
   new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
-type Form = { kayit: Not | null; tur: NotTuru; baslik: string; govde: string; etiketler: string };
+type Form = { kayit: Not | null; tur: NotTuru; baslik: string; govde: string; etiketler: string; onizleme: boolean };
 
 export function NotlarEkrani({ projeId, notId }: { projeId: string; notId?: string }) {
   const [notlar, setNotlar] = useState<Not[] | null>(null);
@@ -96,6 +97,7 @@ export function NotlarEkrani({ projeId, notId }: { projeId: string; notId?: stri
       baslik: kayit?.baslik ?? '',
       govde: kayit?.govde ?? '',
       etiketler: kayit?.etiketler.join(', ') ?? '',
+      onizleme: false,
     });
   };
 
@@ -184,7 +186,7 @@ export function NotlarEkrani({ projeId, notId }: { projeId: string; notId?: stri
               <h2>{n.baslik}</h2>
               <span className={`rozet tur-${n.tur}`}>{TUR_ADI[n.tur]}</span>
             </div>
-            {n.govde && <p className="not-govde">{n.govde}</p>}
+            {n.govde && <Markdown metin={n.govde} className="not-govde" />}
             {n.etiketler.length > 0 && (
               <ul className="etiketler" aria-label="Etiketler">
                 {n.etiketler.map((e) => (
@@ -272,15 +274,33 @@ export function NotlarEkrani({ projeId, notId }: { projeId: string; notId?: stri
                 autoFocus
               />
             </label>
-            <label>
-              Metin
-              <textarea
-                rows={10}
-                maxLength={200_000}
-                value={form.govde}
-                onChange={(o) => setForm({ ...form, govde: o.target.value })}
-              />
-            </label>
+            <div className="md-alan">
+              <div className="md-alan-ust">
+                <label htmlFor="not-govde">Metin</label>
+                <span className="ipucu">Markdown: # başlık, **kalın**, - liste, [bağlantı](https://…)</span>
+                <div className="filtreler" role="group" aria-label="Yazma ya da önizleme">
+                  <button type="button" className="filtre" aria-pressed={!form.onizleme} onClick={() => setForm({ ...form, onizleme: false })}>
+                    Yaz
+                  </button>
+                  <button type="button" className="filtre" aria-pressed={form.onizleme} onClick={() => setForm({ ...form, onizleme: true })}>
+                    Önizleme
+                  </button>
+                </div>
+              </div>
+              {form.onizleme ? (
+                <div className="md-onizleme" data-onizleme>
+                  {form.govde.trim() ? <Markdown metin={form.govde} /> : <p className="ipucu">Metin boş.</p>}
+                </div>
+              ) : (
+                <textarea
+                  id="not-govde"
+                  rows={10}
+                  maxLength={200_000}
+                  value={form.govde}
+                  onChange={(o) => setForm({ ...form, govde: o.target.value })}
+                />
+              )}
+            </div>
             <label>
               Etiketler <span className="ipucu">virgülle ayır</span>
               <input value={form.etiketler} onChange={(o) => setForm({ ...form, etiketler: o.target.value })} />
