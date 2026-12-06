@@ -57,6 +57,10 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F9 görevler ve aşamalar** (2026-12-06, PR; kullanıcı önerilen işi seçti): `gorevler` deposu (VT sürüm 3), üç sütunlu görev ekranı, aşama süzgeci ve özeti (F9-T04), bitirmede kanıt metni ve dosya bağı (F9-T02). Yedek biçimi 2 (biçim 1 okunur). 114 birim testi ve `scripts/gorevler_test.py` bulutta geçti.
 
+- **F9 görevler birleşti** (PR #34, 2026-12-06).
+
+- **F10 devir paketi** (2026-12-06, PR; kullanıcı F10'u ve önce devir paketini seçti): proje kartında "Devir paketi…", yeni sohbet promptu, Markdown belgeler + seçilen dosyalar + manifest (SHA-256) tek ZIP'te; gizli olabilecek dosyalar varsayılan dışarıda (F10-T02–T04). Birim testleri ve `scripts/devir_test.py` bulutta geçti.
+
 ## Sıradaki iş
 
-F9 görev PR'ının birleşmesi. Sonraki iş kullanıcıya sorulur (F10 şablon/devir, F12 kararlılık, F7 yöntem; koyu tema ve Mermaid kararları).
+F10 devir PR'ının birleşmesi, sonra F10-T01 şablondan proje. Sonrası kullanıcıya sorulur (F12 kararlılık, F7 yöntem; koyu tema ve Mermaid kararları).

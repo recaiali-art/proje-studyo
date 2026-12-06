@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { guncelle, listele, projeEtkisi, projeyiKaliciSil, topluEkle } from '../cekirdek/komutlar';
 import { hataCevir } from '../cekirdek/hatalar';
 import { TUR_ADI, type KayitTuru, type Proje, type ProjeDurumu } from '../cekirdek/sema';
+import { DevirPenceresi } from '../devir/DevirPenceresi';
 import { DURUM_ADI, baslikBol, etiketCoz, projeSuz, type Gorunum } from './liste';
 
 const GORUNUMLER: { deger: Gorunum; ad: string }[] = [
@@ -24,6 +25,7 @@ export function ProjelerEkrani({ onAc }: { onAc: (projeId: string) => void }) {
   const [hata, setHata] = useState<string | null>(null);
   const [form, setForm] = useState<Form | null>(null);
   const [formHatasi, setFormHatasi] = useState<string | null>(null);
+  const [devir, setDevir] = useState<Proje | null>(null);
   const [silinecek, setSilinecek] = useState<{ proje: Proje; etki: [string, number][] } | null>(null);
   const formPenceresi = useRef<HTMLDialogElement>(null);
   const silPenceresi = useRef<HTMLDialogElement>(null);
@@ -192,6 +194,9 @@ export function ProjelerEkrani({ onAc }: { onAc: (projeId: string) => void }) {
                 <button type="button" onClick={() => formAc(p)}>
                   Düzenle
                 </button>
+                <button type="button" onClick={() => setDevir(p)}>
+                  Devir paketi…
+                </button>
                 {arsivde ? (
                   <>
                     <button
@@ -217,6 +222,8 @@ export function ProjelerEkrani({ onAc }: { onAc: (projeId: string) => void }) {
           );
         })}
       </ul>
+
+      {devir && <DevirPenceresi key={devir.id} proje={devir} onKapat={() => setDevir(null)} />}
 
       <dialog ref={formPenceresi} className="pencere-kutu" onClose={() => setForm(null)} aria-labelledby="form-baslik">
         {form && (
