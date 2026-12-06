@@ -1,11 +1,11 @@
 // Promptlar (F7): sürümlü prompt kaydı. Düzenleme eski sürümü değiştirmez, yeni
 // sürüm (v2, v3…) ekler; geçmiş görülebilir, her sürüm kopyalanabilir.
-// {{değişken}} adları metinden okunup gösterilir.
+// {{değişken}} adları metinden okunup gösterilir; "Doldur" penceresinde değerler girilip hazır metin kopyalanır (F7-T02).
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { guncelle, listele, promptEkle, promptSurumuEkle, promptZinciri, promptZinciriniSil } from '../cekirdek/komutlar';
+import { ayarOku, ayarYaz, guncelle, listele, promptEkle, promptSurumuEkle, promptZinciri, promptZinciriniSil } from '../cekirdek/komutlar';
 import { hataCevir } from '../cekirdek/hatalar';
 import type { Prompt } from '../cekirdek/sema';
-import { degiskenler, promptSuz, type PromptFiltresi } from './liste';
+import { degerAnahtari, degiskenler, doldur, eksikDegiskenler, kayitliDegerler, promptSuz, type PromptFiltresi } from './liste';
 
 const zamanYaz = (iso: string) =>
   new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
@@ -30,6 +30,7 @@ async function kopyala(metin: string): Promise<boolean> {
 }
 
 type Form = { onceki: Prompt | null; baslik: string; govde: string; notlar: string };
+type Doldurma = { prompt: Prompt; degerler: Record<string, string>; eksikOnay: boolean };
 
 export function PromptlarEkrani({ projeId }: { projeId: string }) {
   const [hepsi, setHepsi] = useState<Prompt[] | null>(null);
@@ -41,6 +42,8 @@ export function PromptlarEkrani({ projeId }: { projeId: string }) {
   const [formHatasi, setFormHatasi] = useState<string | null>(null);
   const [gecmisi, setGecmisi] = useState<Prompt | null>(null);
   const [silinecek, setSilinecek] = useState<Prompt | null>(null);
+  const [doldurma, setDoldurma] = useState<Doldurma | null>(null);
+  const doldurPenceresi = useRef<HTMLDialogElement>(null);
   const formPenceresi = useRef<HTMLDialogElement>(null);
   const gecmisPenceresi = useRef<HTMLDialogElement>(null);
   const silPenceresi = useRef<HTMLDialogElement>(null);
@@ -61,6 +64,7 @@ export function PromptlarEkrani({ projeId }: { projeId: string }) {
   useEffect(() => pencere(formPenceresi, !!form), [form]);
   useEffect(() => pencere(gecmisPenceresi, !!gecmisi), [gecmisi]);
   useEffect(() => pencere(silPenceresi, !!silinecek), [silinecek]);
+  useEffect(() => pencere(doldurPenceresi, !!doldurma), [doldurma]);
 
   const islem = async (is: () => Promise<unknown>) => {
     setHata(null);
@@ -74,9 +78,36 @@ export function PromptlarEkrani({ projeId }: { projeId: string }) {
 
   const kopyalaVeBildir = async (p: Prompt) => {
     const tamam = await kopyala(p.govde);
+    bildir(tamam ? `“${p.baslik}” v${p.surumNo} kopyalandı.` : 'Kopyalanamadı; metni elle seç.');
+  };
+
+  const bildir = (metin: string) => {
     window.clearTimeout(bilgiZamani.current);
-    setBilgi(tamam ? `“${p.baslik}” v${p.surumNo} kopyalandı.` : 'Kopyalanamadı; metni elle seç.');
+    setBilgi(metin);
     bilgiZamani.current = window.setTimeout(() => setBilgi(null), 3000);
+  };
+
+  // Projede son girilen değerler önceden doldurulur (aynı {{marka}} her prompt'ta tekrar yazılmasın).
+  const doldurAc = async (p: Prompt) => {
+    const kayitli = kayitliDegerler(await ayarOku<unknown>(degerAnahtari(projeId)).catch(() => undefined));
+    const degerler = Object.fromEntries(degiskenler(p.govde).map((a) => [a, Object.hasOwn(kayitli, a) ? kayitli[a] : '']));
+    setDoldurma({ prompt: p, degerler, eksikOnay: false });
+  };
+
+  const doldurKopyala = async (o: FormEvent) => {
+    o.preventDefault();
+    if (!doldurma) return;
+    const { prompt, degerler, eksikOnay } = doldurma;
+    if (eksikDegiskenler(prompt.govde, degerler).length && !eksikOnay) {
+      setDoldurma({ ...doldurma, eksikOnay: true });
+      return;
+    }
+    const tamam = await kopyala(doldur(prompt.govde, degerler));
+    const kayitli = kayitliDegerler(await ayarOku<unknown>(degerAnahtari(projeId)).catch(() => undefined));
+    const dolu = Object.fromEntries(Object.entries(degerler).filter(([, d]) => d.trim()));
+    void ayarYaz(degerAnahtari(projeId), { ...kayitli, ...dolu }).catch(() => undefined);
+    setDoldurma(null);
+    bildir(tamam ? `“${prompt.baslik}” doldurulup kopyalandı.` : 'Kopyalanamadı; metni elle seç.');
   };
 
   const formAc = (onceki: Prompt | null) => {
@@ -195,8 +226,17 @@ export function PromptlarEkrani({ projeId }: { projeId: string }) {
                   </>
                 ) : (
                   <>
-                    <button type="button" className="ana-eylem kucuk" onClick={() => void kopyalaVeBildir(p)}>
-                      Kopyala
+                    {adlar.length > 0 && (
+                      <button type="button" className="ana-eylem kucuk" onClick={() => void doldurAc(p)}>
+                        Doldur ve kopyala
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className={adlar.length > 0 ? undefined : 'ana-eylem kucuk'}
+                      onClick={() => void kopyalaVeBildir(p)}
+                    >
+                      {adlar.length > 0 ? 'Şablonu kopyala' : 'Kopyala'}
                     </button>
                     <button type="button" onClick={() => formAc(p)}>
                       Yeni sürüm
@@ -216,6 +256,55 @@ export function PromptlarEkrani({ projeId }: { projeId: string }) {
           );
         })}
       </ul>
+
+      <dialog
+        ref={doldurPenceresi}
+        className="pencere-kutu genis"
+        onClose={() => setDoldurma(null)}
+        aria-labelledby="prompt-doldur-baslik"
+      >
+        {doldurma && (
+          <form onSubmit={(o) => void doldurKopyala(o)} data-doldur>
+            <h2 id="prompt-doldur-baslik">
+              {doldurma.prompt.baslik} <span className="ince">doldur</span>
+            </h2>
+            {Object.keys(doldurma.degerler).map((a, i) => (
+              <label key={a}>
+                {a}
+                <textarea
+                  rows={1}
+                  className="degisken-alani"
+                  value={doldurma.degerler[a]}
+                  autoFocus={i === 0}
+                  onChange={(o) =>
+                    setDoldurma({ ...doldurma, eksikOnay: false, degerler: { ...doldurma.degerler, [a]: o.target.value } })
+                  }
+                />
+              </label>
+            ))}
+            <div>
+              <p className="ipucu onizleme-baslik">Önizleme</p>
+              <pre className="prompt-govde" data-doldurulmus>
+                {doldur(doldurma.prompt.govde, doldurma.degerler)}
+              </pre>
+            </div>
+            {doldurma.eksikOnay && (
+              <p className="form-hatasi" role="alert" data-eksik>
+                Boş kalan: {eksikDegiskenler(doldurma.prompt.govde, doldurma.degerler).map((a) => `{{${a}}}`).join(', ')}. Bunlar metinde
+                olduğu gibi kalır.
+              </p>
+            )}
+            <div className="kutu-eylemler">
+              <button type="button" onClick={() => setDoldurma(null)}>
+                Vazgeç
+              </button>
+              <button type="submit" className="ana-eylem">
+                {doldurma.eksikOnay ? 'Yine de kopyala' : 'Kopyala'}
+              </button>
+            </div>
+          </form>
+        )}
+      </dialog>
 
       <dialog ref={formPenceresi} className="pencere-kutu genis" onClose={() => setForm(null)} aria-labelledby="prompt-form-baslik">
         {form && (

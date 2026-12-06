@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-06
 
+- Promptlarda değişken doldurma (F7-T02): `{{değişken}}` içeren prompt'ta **Doldur ve kopyala** her değişken için alan açar, hazır metni canlı önizler ve kopyalar. Boş kalan değişken uyarılır; "Yine de kopyala" ile olduğu gibi bırakılır. Girilen değerler projede hatırlanır (yalnız bu tarayıcıda, yedeğe girmez); kayıtlı prompt değişmez. Şablonun kendisi **Şablonu kopyala** ile kopyalanır. `scripts/promptlar_test.py` genişletildi.
+
 - Notlarda Markdown görünümü: not ve fikir metni kartta ve düzenleme penceresindeki **Önizleme**'de biçimli gösterilir: `#` başlık, **kalın**, *italik*, `- ` ve `1.` listeler, `- [ ]` / `- [x]` yapılacaklar, `>` alıntı, kod, `---` çizgi, `[metin](https://…)` ve çıplak https bağlantıları (yeni sekmede açılır). Ek paket yok; HTML hiçbir zaman yorumlanmaz, `<script>` ve `javascript:` bağlantısı düz metin kalır (F5-T03). Metin olduğu gibi saklanır; uzun not kartta solarak kesilir. Yeni birim testi `test/markdown.test.ts`, tarayıcı testi `scripts/markdown_test.py` CI'da.
 
 - F4 görsel tahta kabul edildi: Android tablette iki parmakla yakınlaştırma ve Türkçe klavye kullanıcı tarafından doğrulandı (`docs/f4-dogrulama.md`). Uygulama kodu değişmedi.

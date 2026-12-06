@@ -7,7 +7,9 @@ Derlenmiş uygulama yerel sunucudan açılır, dış istekler engellenir.
 Prompt eklenir ({{değişken}} adları görünür), panoya kopyalanır, yeni sürüm
 eklenir (eski sürüm değişmez), geçmişte iki sürüm görünür ve eski sürüm
 kopyalanır, aramada yalnız son sürüm bulunur, çöpe atılır / geri alınır,
-kalıcı silmede vazgeçilir ve tüm sürümleriyle silinir.
+kalıcı silmede vazgeçilir ve tüm sürümleriyle silinir. F7-T02: "Doldur ve kopyala"
+penceresinde boş değişken uyarılır, onaylanırsa yerinde kalır; girilen değer
+sonraki doldurmada hazır gelir.
 Masaüstü, geçmiş penceresi ve tablet dikey ekran görüntüleri yazılır.
 Herhangi bir adım başarısızsa çıkış kodu 1 olur.
 """
@@ -145,7 +147,7 @@ with sync_playwright() as p:
     degiskenler = prompt_kart("Tarif").locator(".degisken").all_inner_texts()
     adim("degiskenler_gorunur", degiskenler == ["{{yemek}}", "{{kişi}}"], str(degiskenler))
 
-    prompt_kart("Tarif").get_by_role("button", name="Kopyala").click()
+    prompt_kart("Tarif").get_by_role("button", name="Şablonu kopyala").click()
     sayfa.wait_for_timeout(300)
     adim("kopyalandi_v1", pano() == V1 and "kopyalandı" in sayfa.locator('[data-uyari="kopya"]').inner_text())
 
@@ -166,6 +168,43 @@ with sync_playwright() as p:
     rozet = prompt_kart("Tarif").locator(".karar-no").inner_text()
     adim("listede_yalniz_son_surum", kartlar == 1 and rozet == "v2", f"{kartlar} kart, {rozet}")
     sayfa.screenshot(path=str(CIKTI / "1-promptlar-masaustu.png"))
+
+    # F7-T02: değişken doldur; boş değişken uyarılır, onayla kopyalanır
+    prompt_kart("Tarif").get_by_role("button", name="Doldur ve kopyala").click()
+    kutu = sayfa.locator("dialog[open]")
+    kutu.locator("[data-doldur]").wait_for()
+    alanlar = kutu.locator("label").all_inner_texts()
+    kutu.get_by_label("yemek").fill("Mercimek çorbası")
+    onizleme = kutu.locator("[data-doldurulmus]").inner_text()
+    kutu.get_by_role("button", name="Kopyala", exact=True).click()
+    uyari = kutu.locator("[data-eksik]").inner_text()
+    hala_acik = sayfa.locator("dialog[open]").count() == 1
+    pano_once = pano()
+    sayfa.screenshot(path=str(CIKTI / "4-doldur-eksik.png"))
+    kutu.get_by_role("button", name="Yine de kopyala").click()
+    sayfa.locator("dialog[open]").wait_for(state="detached")
+    yarim = V2.replace("{{yemek}}", "Mercimek çorbası")
+    adim(
+        "F7-T02_eksik_degisken_uyarilir",
+        [a.strip() for a in alanlar] == ["yemek", "kişi"] and onizleme == yarim and "{{kişi}}" in uyari and hala_acik
+        and pano_once == V1 and pano() == yarim,
+        json.dumps({"alanlar": alanlar, "uyari": uyari}, ensure_ascii=False),
+    )
+
+    # Girilen değer hatırlanır; tümü dolunca uyarısız kopyalanır
+    prompt_kart("Tarif").get_by_role("button", name="Doldur ve kopyala").click()
+    kutu = sayfa.locator("dialog[open]")
+    hatirlanan = kutu.get_by_label("yemek").input_value()
+    kutu.get_by_label("kişi").fill("4")
+    kutu.get_by_role("button", name="Kopyala", exact=True).click()
+    sayfa.locator("dialog[open]").wait_for(state="detached")
+    tam = yarim.replace("{{kişi}}", "4")
+    adim(
+        "doldur_tam_ve_hatirlanir",
+        hatirlanan == "Mercimek çorbası" and pano() == tam and "doldurulup kopyalandı" in sayfa.locator('[data-uyari="kopya"]').inner_text()
+        and sayfa.evaluate(DURUM_OKU)["İlk proje"]["promptlar"][1][2] == V2,
+        repr(pano()[:50]),
+    )
 
     # Geçmiş ve eski sürümü kopyala
     prompt_kart("Tarif").get_by_role("button", name="Geçmiş").click()

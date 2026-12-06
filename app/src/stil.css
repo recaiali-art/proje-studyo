@@ -1180,3 +1180,14 @@ a.rozet {
 .not-secici .arama {
   flex: none;
 }
+
+/* Prompt doldurma (F7-T02) */
+.pencere-kutu textarea.degisken-alani {
+  resize: vertical;
+  field-sizing: content;
+  max-height: 160px;
+}
+.onizleme-baslik {
+  margin: 0 0 6px;
+  font-size: 13px;
+}

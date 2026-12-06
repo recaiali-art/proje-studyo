@@ -13,7 +13,7 @@ import {
   sonSurumler,
 } from '../src/cekirdek/komutlar';
 import { DepoHatasi } from '../src/cekirdek/hatalar';
-import { degiskenler, promptSuz } from '../src/promptlar/liste';
+import { degerAnahtari, degiskenler, doldur, eksikDegiskenler, kayitliDegerler, promptSuz } from '../src/promptlar/liste';
 
 const proje = () => ekle('projeler', { ad: 'P', aciklama: '', durum: 'aktif', etiketler: [] });
 const metin = (govde: string, baslik = 'Tarif') => ({ baslik, govde, notlar: '' });
@@ -91,5 +91,25 @@ describe('F7 arama ve değişkenler', () => {
       'kişi sayısı',
     ]);
     expect(degiskenler('değişken yok')).toEqual([]);
+  });
+});
+
+describe('F7-T02 değişken doldurma', () => {
+  const sablon = '{{yemek}} için {{ kişi }} kişilik {{yemek}} tarifi. {{constructor}}';
+  it('değerleri koyar, boş değişkeni bırakır', () => {
+    expect(doldur(sablon, { yemek: 'Çorba', kişi: '4', constructor: 'x' })).toBe('Çorba için 4 kişilik Çorba tarifi. x');
+    expect(doldur(sablon, { yemek: 'Çorba', kişi: '  ' })).toBe('Çorba için {{ kişi }} kişilik Çorba tarifi. {{constructor}}');
+    expect(doldur('{{a}}', { a: '$& $1 $$' })).toBe('$& $1 $$');
+  });
+  it('eksik değişkenleri sırasıyla verir; nesnenin kendi olmayan alanını değer saymaz', () => {
+    expect(eksikDegiskenler(sablon, { yemek: 'Çorba' })).toEqual(['kişi', 'constructor']);
+    expect(eksikDegiskenler(sablon, { yemek: 'a', kişi: 'b', constructor: 'c' })).toEqual([]);
+    expect(eksikDegiskenler('değişken yok', {})).toEqual([]);
+  });
+  it('kayıtlı değerler yalnız metin alanlarını alır', () => {
+    expect(kayitliDegerler({ a: 'x', b: 3, c: null })).toEqual({ a: 'x' });
+    expect(kayitliDegerler(['a'])).toEqual({});
+    expect(kayitliDegerler(undefined)).toEqual({});
+    expect(degerAnahtari('p1')).toBe('promptDegerleri:p1');
   });
 });
