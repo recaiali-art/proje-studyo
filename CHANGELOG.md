@@ -2,6 +2,7 @@
 
 ## Yayımlanmamış — 2026-12-06
 
+- Geliştirme aracı vite 8.0.16 → 8.4.1: `npm audit`'in bulduğu geliştirme sunucusu açıklarını kapatır (GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22, launch-editor). Dağıtılan uygulama ve SBOM değişmedi; `npm audit` artık 0.
 - F12 toplu kabul raporu (T01, T02, T07, T08): `docs/f12-dogrulama.md`. İnternetsiz testi genişledi: ağ kapalıyken tüm bölümler açılır, not eklenir, yedek ve devir paketi indirilir. Önceki tüm kabul testleri geçti; dış istek yok; onaysız lisans ve uygulamada güvenlik açığı yok (geliştirme aracı vite'ta bir yüksek bulgu, dağıtıma girmez). Uygulama kodu değişmedi.
 
 - F12 erişilebilirlik (T04): yeni tarayıcı testi `scripts/erisilebilirlik_test.py` CI'da; axe-core (yalnız test, uygulamaya girmez) 24 görünümü tarar, klavye gezinmesini ve pencere odağını (F1-T04) denetler. Sonuç: axe bulgusu 0. Yeni **İçeriğe geç** düğmesi (klavyede ilk durak, menüyü atlar). Tahta sekmelerinden yanlış "liste" rolü kaldırıldı. Drawnix'e dokunmadan sarmalayıcıda: tema seçicisi ve çizim alanı adlandı, yakınlaştırma yüzdesi düğme oldu ve Tab ile ulaşılır, araç çubuğu düğmeleri ve araçlar artık Enter/Boşluk ile çalışır, tema seçicisinde odak halkası. Ayrıntı ve bilinen sınırlar: `docs/f12-dogrulama.md`.

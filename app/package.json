@@ -24,7 +24,7 @@
     "fake-indexeddb": "6.2.8",
     "sass": "1.101.0",
     "typescript": "6.0.3",
-    "vite": "8.0.16",
+    "vite": "8.4.1",
     "vitest": "4.1.12"
   }
 }
