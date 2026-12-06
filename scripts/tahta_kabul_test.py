@@ -10,7 +10,8 @@ düğmeleriyle çizilir; her adımda kayıt IndexedDB'den okunur, sayfa yenileni
   F4-T07 düğümü sil ve geri al; F4-T09 Türkçe metin, kısayol çatışması yok;
   F4-T10 Ctrl+tekerlek ile yakınlaştırma, sayfa kaymaz (iki parmak tablette elle);
   F4-T11 tahta dışında Delete / Backspace tahta öğesini silmez;
-  F4-T12 PNG ve .drawnix dışa aktarma, .drawnix'in başka tahtaya geri açılması.
+  F4-T12 PNG ve .drawnix dışa aktarma, .drawnix'in başka tahtaya geri açılması;
+         .drawnix olmayan dosya açılınca tahta değişmez, Türkçe uyarı çıkar.
 F4-T05 scripts/tahtalar_test.py'de; F4-T06 (nota bağlama) ayrı iş; F4-T08 (Mermaid)
 yama 0001 ile kapsam dışı; JPG ve SVG K-012 ile kapsam dışı.
 Herhangi bir adım başarısızsa çıkış kodu 1 olur.
@@ -374,6 +375,21 @@ with sync_playwright() as p:
         json.dumps({"png": [genislik, yukseklik], "dosya": bekleyen.value.suggested_filename, "oge": icerik, "acilan": [e[0] for e in acilan]}),
     )
     sayfa.screenshot(path=str(CIKTI / "4-drawnix-acildi.png"))
+
+    # Menü → Aç ile .drawnix olmayan dosya (dışa aktarılan PNG): tahta değişmez, Türkçe uyarı çıkar
+    once = durum()
+    menu()
+    with sayfa.expect_file_chooser() as secici:
+        sayfa.get_by_role("button", name="Aç", exact=True).click()
+    secici.value.set_files(str(png_yolu))
+    sayfa.wait_for_timeout(800)
+    uyari = sayfa.locator('[data-uyari="dosya-siniri"]')
+    uyari_metni = uyari.inner_text() if uyari.count() else ""
+    adim(
+        "F4-T12_yanlis_dosya_uyarisi",
+        "tahta dosyası değil" in uyari_metni and durum() == once and not sayfa_hatalari,
+        uyari_metni[:80],
+    )
 
     sayfa.set_viewport_size({"width": 800, "height": 1280})
     sayfa.wait_for_timeout(400)

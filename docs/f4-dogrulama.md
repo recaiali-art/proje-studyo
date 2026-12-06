@@ -1,6 +1,6 @@
 # F4 doğrulama kaydı
 
-Güncelleme: 2026-12-04. Referans: Drawnix `b138ff867943ddff6c4c79560e10ab6ee3b5600e` (yamalar 0001, 0002). **F4 henüz kabul edilmedi**; aşağıdaki elle denemeler ve kullanıcı onayı bekleniyor.
+Güncelleme: 2026-12-06. Referans: Drawnix `b138ff867943ddff6c4c79560e10ab6ee3b5600e` (yamalar 0001, 0002). **F4 henüz kabul edilmedi.** Windows denemesi geçti; Android tablet denemesi (iki parmak zoom, Türkçe klavye) ve kullanıcı onayı bekleniyor.
 
 ## Otomatik kabul testleri
 
@@ -17,7 +17,7 @@ Derlenmiş uygulama yerel sunucudan Chromium'da açılır, dış istekler engell
 | F4-T09 | Türkçe metin (ğüşıöç İĞÜŞÖÇ), düzenlerken m/t/p tuşları, IME bileşimi | Başarılı; metin birebir, araç değişmedi, yeni öğe oluşmadı |
 | F4-T10 | Ctrl+tekerlek (dokunmatik yüzey kıstırma) | Başarılı; tuval %100 → %169, sayfa kaymadı |
 | F4-T11 | Öğe seçiliyken başlığa tıkla ya da ad kutusunda Delete / Backspace | Başarılı; tahta öğesi silinmedi |
-| F4-T12 | Menü → Görsel olarak dışa aktar → PNG; Farklı kaydet (.drawnix); yeni tahtada Aç | Başarılı; PNG geçerli, .drawnix aynı altı öğeyi içerir ve yeni tahtaya birebir açılır |
+| F4-T12 | Menü → Görsel olarak dışa aktar → PNG; Farklı kaydet (.drawnix); yeni tahtada Aç; Aç ile PNG seç | Başarılı; PNG geçerli, .drawnix aynı altı öğeyi içerir ve yeni tahtaya birebir açılır; PNG seçilince tahta değişmez, Türkçe uyarı çıkar |
 
 Masaüstü (1280×800) ve tablet dikey (800×1280) ekran görüntüleri CI çıktısında (`cevrimdisi-sonuc/tahta-kabul`) durur.
 
@@ -27,6 +27,15 @@ Masaüstü (1280×800) ve tablet dikey (800×1280) ekran görüntüleri CI çık
 - F4-T08 Mermaid ve Markdown dönüştürme: Mermaid yükseltmesi [yama 0001](yamalar/) ile reddedildi; kapsam dışı.
 - JPG ve SVG dışa aktarma: [K-012](kararlar.md) ile kapsam dışı. Drawnix menüsünde kendi SVG seçeneği durur; JPG yoktur.
 - .drawnix dosyasının adı Drawnix'te zaman damgasıdır (ör. `1796375770358.drawnix`); değiştirmek yama ister, şimdilik böyle.
+
+## Kullanıcı denemesi: Windows (2026-12-04 / 06)
+
+Ali, Windows bilgisayarda Chrome ile Pages adresinden:
+
+- Menü → Farklı kaydet: Windows kaydetme penceresi açıldı, Masaüstüne `.drawnix` kaydedildi. Yeni tahtada Menü → Aç ile seçilince içerik geldi (F4-T12 başarılı).
+- Menü → Görsel olarak dışa aktar → PNG: PNG indi (F4-T12 başarılı).
+- Görsel aracıyla bilgisayardan fotoğraf eklendi; Wi-Fi kapalıyken uygulama kapatılıp açıldı, fotoğraf ve çizimler yerindeydi (F4-T04 başarılı).
+- Bulgu: Menü → Aç ile indirilen PNG seçilince hiçbir şey olmadı, uyarı da çıkmadı. "Aç" yalnız .drawnix açar; Drawnix'in yakaladığı olmayan hata adapter'da Türkçe uyarıya çevrildi ve teste eklendi.
 
 ## Kullanıcının elle denemesi (gerçek cihaz)
 

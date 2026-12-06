@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-04
 
+- Tahta menüsünde "Aç" ile .drawnix olmayan bir dosya (ör. dışa aktarılan PNG) seçilince artık Türkçe uyarı çıkar; önceden sessiz kalıyordu. F11 yedek ve F4 dışa aktarma Windows'ta kullanıcı tarafından doğrulandı (`docs/f4-dogrulama.md`, `PROJE_KAYDI.md`).
+
 - F4 tahta kabul testleri: yeni tarayıcı testi `scripts/tahta_kabul_test.py` CI'da. Şekil/ok/metin, zihin haritası, kalem/silgi ve geri al, yerel görsel, düğüm silme/geri alma, Türkçe metin ve IME, yakınlaştırma, tahta dışında Delete, PNG ve .drawnix dışa aktarma ile yeniden açma internetsiz geçti. Uygulama kodu değişmedi. Sonuçlar ve tablet/Windows elle deneme adımları: `docs/f4-dogrulama.md`.
 
 - Ayarlar ekranı (`#/ayarlar`, menüde artık açık): yedek hatırlatması (kapalı / 7 / 14 / 30 gün, varsayılan 7). Süre dolunca üst çubukta "Son yedek N gün önce" rozeti çıkar ve yedek ekranına götürür; hiç yedek yoksa ilk açılıştan sayılır. Açılışta son açılan proje ya da proje listesi seçilir. Kalıcı depolama durumu ve izin isteme düğmesi, kullanılan alan, kayıt sayıları, derleme kodu, üçüncü taraf lisansları. Ayarlar yalnız bu tarayıcıda durur, yedeğe girmez. Yeni tarayıcı testi `scripts/ayarlar_test.py` CI'da.
