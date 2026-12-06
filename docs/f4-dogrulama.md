@@ -1,6 +1,6 @@
 # F4 doğrulama kaydı
 
-Güncelleme: 2026-12-06. Referans: Drawnix `b138ff867943ddff6c4c79560e10ab6ee3b5600e` (yamalar 0001, 0002). **F4 henüz kabul edilmedi**; aşağıdaki elle denemeler ve kullanıcı onayı bekleniyor.
+Güncelleme: 2026-12-06. Referans: Drawnix `b138ff867943ddff6c4c79560e10ab6ee3b5600e` (yamalar 0001, 0002). **F4 henüz kabul edilmedi.** Windows denemesi geçti; Android tablet denemesi (iki parmak zoom, Türkçe klavye) ve kullanıcı onayı bekleniyor.
 
 ## Otomatik kabul testleri
 
@@ -34,7 +34,7 @@ Ali, Windows bilgisayarda Chrome ile Pages adresinden:
 
 - Menü → Farklı kaydet: Windows kaydetme penceresi açıldı, Masaüstüne `.drawnix` kaydedildi. Yeni tahtada Menü → Aç ile seçilince içerik geldi (F4-T12 başarılı).
 - Menü → Görsel olarak dışa aktar → PNG: PNG indi (F4-T12 başarılı).
-- Görsel aracıyla bilgisayardan fotoğraf eklendi (F4-T04 başarılı; internetsiz yeniden açılış sonucu bekleniyor).
+- Görsel aracıyla bilgisayardan fotoğraf eklendi; Wi-Fi kapalıyken uygulama kapatılıp açıldı, fotoğraf ve çizimler yerindeydi (F4-T04 başarılı).
 - Bulgu: Menü → Aç ile indirilen PNG seçilince hiçbir şey olmadı, uyarı da çıkmadı. "Aç" yalnız .drawnix açar; Drawnix'in yakaladığı olmayan hata adapter'da Türkçe uyarıya çevrildi ve teste eklendi.
 
 ## Kullanıcının elle denemesi (gerçek cihaz)
