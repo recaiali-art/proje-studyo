@@ -25,6 +25,19 @@ export function DrawnixTahta({ deger, onDegis, onUyari }: Ozellikler) {
   uyariRef.current = onUyari;
   useEffect(() => dosyaSiniriKur((metin) => uyariRef.current(metin)), []);
 
+  // Menü → Aç ile .drawnix olmayan bir dosya (ör. dışa aktarılan PNG) seçilince Drawnix
+  // yakalanmamış "invalid file" hatası atar ve sessiz kalır; burada Türkçe uyarıya çevrilir.
+  useEffect(() => {
+    const yakala = (o: PromiseRejectionEvent) => {
+      const mesaj = o.reason instanceof Error ? o.reason.message : String(o.reason);
+      if (mesaj !== 'Error: invalid file') return;
+      o.preventDefault();
+      uyariRef.current('Bu dosya bir tahta dosyası değil. "Aç" yalnız "Farklı kaydet" ile kaydedilen .drawnix dosyalarını açar; görsel eklemek için Görsel aracını kullan.');
+    };
+    window.addEventListener('unhandledrejection', yakala);
+    return () => window.removeEventListener('unhandledrejection', yakala);
+  }, []);
+
   // Drawnix'in kendi türleri (@plait/*) uygulamaya sızdırılmaz.
   const ozellikler: Record<string, unknown> = {
     value: deger.children,
