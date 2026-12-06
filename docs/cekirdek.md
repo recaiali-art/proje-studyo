@@ -76,6 +76,14 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - `yedekUygula(plan, secimler)` tek işlemde yazar: yeni proje eklenir; çakışan projede `atla` (varsayılan), `kopya` (tüm kimlikler yenilenir, iç bağlar (görevin bağlı dosyaları dahil) yeni kimliklere çevrilir, ada "(kopya)" eklenir) ya da `uzerine` (cihazdaki proje ve bağlı kayıtları silinip yedektekiler yazılır; sahipsiz kalan baytlar silinir). Her projeye `gec` geçmiş satırı yazılır. Üzerine yazmadan önce ekran tüm verinin ön yedeğini indirir.
 - Yedek şifreli değildir; SHA-256 yalnız bütünlüğü denetler, kimlik doğrulamaz.
 
+## Devir paketi (F10)
+
+Kod: [app/src/devir/paket.ts](../app/src/devir/paket.ts). Geri yüklenmek için değil, okunmak içindir; veritabanına yazmaz.
+
+- ZIP girişleri: `manifest.json`, `BENIOKU.md`, `yeni-sohbet-promptu.md`, `proje.md`, `kararlar.md`, `gorevler.md`, `promptlar.md` (her zincirin son sürümü), `notlar.md`, `surumler.md` ve seçilen dosyalar `kaynaklar/<ad>` (ad yol ayırıcısız, tekil).
+- `manifest.json`: `format: "pafta-devir"`, `surum: 1`, `createdAt`, `proje` (kimlik, ad), `haricDosya` (dışarıda kalan dosya sayısı; adları yazılmaz), her girişin SHA-256'sı ve boyutu.
+- Çöpteki kayıtlar, işlem geçmişi ve tahta içeriği girmez. Adı gizli bilgi taşıyabilecek dosyalar (`gizliOlabilir`) varsayılan olarak dışarıdadır; kullanıcının seçimi `devirSecimi:<proje>` ayarında durur. Toplam 250 MiB sınırı (K-010).
+
 ## Taşıma (v1 → v2)
 
 F0/F1'deki tek tahta (`tahtalar` deposu, `f0-deneme`) "İlk proje" adlı projenin "Tahta" panosuna taşınır, eski depo silinir. Taşıma tek işlemdir: yarıda hata olursa eski veri olduğu gibi kalır. Biçimi bozuk kayıt `karantina`'ya gider.

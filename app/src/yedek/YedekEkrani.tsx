@@ -21,7 +21,7 @@ import { DURUM_ADI } from '../projeler/liste';
 const tarihSaat = (iso: string) =>
   new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-function indir(veri: Uint8Array, ad: string) {
+export function indir(veri: Uint8Array, ad: string) {
   const adres = URL.createObjectURL(new Blob([veri as BlobPart], { type: 'application/zip' }));
   const a = document.createElement('a');
   a.href = adres;

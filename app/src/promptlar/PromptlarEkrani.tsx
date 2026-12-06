@@ -11,7 +11,7 @@ const zamanYaz = (iso: string) =>
   new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
 /** Panoya kopyalar; izin yoksa gizli metin alanıyla eski yolu dener. */
-async function kopyala(metin: string): Promise<boolean> {
+export async function kopyala(metin: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(metin);
     return true;

@@ -1339,3 +1339,37 @@ a.rozet {
     height: 64px;
   }
 }
+
+/* Devir paketi (F10) */
+.devir .devir-prompt {
+  display: grid;
+  gap: 8px;
+}
+.devir .devir-prompt-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.devir .devir-prompt-ust .filtre {
+  min-height: 36px;
+}
+.devir .devir-prompt textarea {
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.devir .dosya-secimi {
+  margin-top: 12px;
+}
+.devir .rozet.gizli {
+  min-height: 22px;
+  margin-left: 6px;
+  padding: 0 8px;
+  font-size: 12px;
+  background: var(--yumusak-sari);
+  color: var(--yumusak-sari-metin);
+  box-shadow: none;
+}
