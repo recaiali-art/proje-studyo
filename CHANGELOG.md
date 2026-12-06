@@ -1,6 +1,8 @@
 # Değişiklik geçmişi
 
-## Yayımlanmamış — 2026-12-04
+## Yayımlanmamış — 2026-12-06
+
+- Tahtada düğümü nota bağlama (F4-T06): tahtada tek öğe (zihin haritası düğümü, şekil, metin) seçilince sol altta şerit çıkar. "Nota bağla…" ile projedeki bir not ya da fikir aranıp seçilir veya öğenin metniyle yeni not oluşturulur. Bağlıysa şerit notun başlığını, "Notu aç" ve "Bağı kaldır" düğmelerini gösterir. Notun kartında "Tahtada: <tahta> · <öğe>" bağlantısı tahtayı açıp öğeyi seçer. Bağ öğenin kendisinde saklanır: silme ve Geri al, kopyala-yapıştır, .drawnix dışa aktarma ve yedekle birlikte taşınır; yedek "kopya olarak" geri yüklenince bağ kopyadaki nota gider. Yeni adresler `#/p/<proje>/notlar/<not>` ve `#/p/<proje>/t/<tahta>/o/<öğe>`. Yeni tarayıcı testi `scripts/notbagi_test.py` CI'da.
 
 - Tahta menüsünde "Aç" ile .drawnix olmayan bir dosya (ör. dışa aktarılan PNG) seçilince artık Türkçe uyarı çıkar; önceden sessiz kalıyordu. F11 yedek ve F4 dışa aktarma Windows'ta kullanıcı tarafından doğrulandı (`docs/f4-dogrulama.md`, `PROJE_KAYDI.md`).
 

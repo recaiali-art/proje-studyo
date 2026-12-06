@@ -18,22 +18,24 @@ import { baslikBol } from './projeler/liste';
 import * as I from './ikonlar';
 
 // Kabuk ve gezinme. Adres: #/projeler (liste), #/yedek (yedek al / geri yükle), #/ayarlar, #/p/<projeId> (projenin son açılan tahtası),
-// #/p/<projeId>/t/<panoId> (belirli tahta),
-// #/p/<projeId>/notlar (fikir ve notlar), #/p/<projeId>/kararlar, #/p/<projeId>/promptlar,
+// #/p/<projeId>/t/<panoId> (belirli tahta), #/p/<projeId>/t/<panoId>/o/<öğe> (tahtada öğeyi seçer),
+// #/p/<projeId>/notlar (fikir ve notlar), #/p/<projeId>/notlar/<notId> (notu açar), #/p/<projeId>/kararlar, #/p/<projeId>/promptlar,
 // #/p/<projeId>/surumler, #/p/<projeId>/dosyalar.
 // Adres boşsa son açılan proje (yoksa ilk proje) açılır; ayarlarda "Proje listesi" seçiliyse liste açılır.
 // Görsel dil K-008 (D · Referanstan).
 
 type ProjeEkrani = 'tahta' | 'notlar' | 'kararlar' | 'promptlar' | 'surumler' | 'dosyalar';
-type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'yedek' } | { ekran: 'ayarlar' } | { ekran: ProjeEkrani; projeId: string; panoId?: string };
+type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'yedek' } | { ekran: 'ayarlar' } | { ekran: ProjeEkrani; projeId: string; panoId?: string; ogeId?: string; notId?: string };
 
 function rotaOku(): Rota {
   const h = window.location.hash;
   if (h === '#/projeler') return { ekran: 'projeler' };
   if (h === '#/yedek') return { ekran: 'yedek' };
   if (h === '#/ayarlar') return { ekran: 'ayarlar' };
-  const t = /^#\/p\/([0-9a-f-]{36})\/t\/([0-9a-f-]{36})$/i.exec(h);
-  if (t) return { ekran: 'tahta', projeId: t[1], panoId: t[2] };
+  const t = /^#\/p\/([0-9a-f-]{36})\/t\/([0-9a-f-]{36})(?:\/o\/([\w-]{1,64}))?$/i.exec(h);
+  if (t) return { ekran: 'tahta', projeId: t[1], panoId: t[2], ogeId: t[3] };
+  const n = /^#\/p\/([0-9a-f-]{36})\/notlar\/([0-9a-f-]{36})$/i.exec(h);
+  if (n) return { ekran: 'notlar', projeId: n[1], notId: n[2] };
   const m = /^#\/p\/([0-9a-f-]{36})(?:\/(notlar|kararlar|promptlar|surumler|dosyalar))?$/i.exec(h);
   if (m) return { ekran: (m[2] as ProjeEkrani | undefined) ?? 'tahta', projeId: m[1] };
   return { ekran: 'baslangic' };
@@ -318,10 +320,11 @@ export function App() {
               key={proje.id}
               projeId={proje.id}
               panoId={'panoId' in rota ? (rota.panoId ?? null) : null}
+              ogeId={'ogeId' in rota ? rota.ogeId : undefined}
               onKayit={setKayit}
             />
           )}
-          {projeAcik && proje && rota.ekran === 'notlar' && <NotlarEkrani key={proje.id} projeId={proje.id} />}
+          {projeAcik && proje && rota.ekran === 'notlar' && <NotlarEkrani key={proje.id} projeId={proje.id} notId={'notId' in rota ? rota.notId : undefined} />}
           {projeAcik && proje && rota.ekran === 'kararlar' && <KararlarEkrani key={proje.id} projeId={proje.id} />}
           {projeAcik && proje && rota.ekran === 'promptlar' && <PromptlarEkrani key={proje.id} projeId={proje.id} />}
           {projeAcik && proje && rota.ekran === 'surumler' && <SurumlerEkrani key={proje.id} projeId={proje.id} />}

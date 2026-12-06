@@ -7,6 +7,7 @@
 import { DepoHatasi, hataCevir } from './hatalar';
 import { gecerliMi, islem, istek, olayYaz, sahipsizBloblariSil, sha256Hesapla } from './komutlar';
 import { dogrula, KAYIT_TURLERI, type KayitTuru, type Kayitlar, type Olay, type Proje } from './sema';
+import { notBaglariniYenile } from '../tahta/liste';
 import { OLAYLAR, SURUM } from './vt';
 import { ZipHatasi, zipOku, zipYaz } from '../yedek/zip';
 
@@ -273,6 +274,8 @@ function kopyala(kayitlar: YedekKayitlari, projeId: string) {
       .map((r) => ({ ...r, id: yeni(r.id), projeId: yeni(r.projeId) }));
   }
   sonuc.promptlar = sonuc.promptlar.map((p) => ({ ...p, oncekiId: p.oncekiId === null ? null : yeni(p.oncekiId) }));
+  // Tahta öğelerindeki not bağları kopyadaki yeni not kimliklerine bağlanır (F4-T06).
+  sonuc.panolar = sonuc.panolar.map((p) => ({ ...p, icerik: notBaglariniYenile(p.icerik, harita) }));
   sonuc.olaylar = kayitlar.olaylar
     .filter((o) => o.projeId === projeId)
     .map((o) => ({ ...o, id: crypto.randomUUID(), projeId: yeni(projeId), kayitId: harita.get(o.kayitId) ?? o.kayitId }));

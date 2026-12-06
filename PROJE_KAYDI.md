@@ -45,6 +45,10 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F4 tahta kabul testleri** (2026-12-04, PR; kullanıcı seçimi): F4-T01–T04, T07, T09–T12 bulutta otomatik geçti ([F4 doğrulama](docs/f4-dogrulama.md)); uygulama kodu değişmedi. T06 nota bağlama ayrı iş, T08 Mermaid kapsam dışı (yama 0001), JPG/SVG K-012 ile kapsam dışı. F4 kabulü için Ali'nin tablette ve Windows'ta elle denemesi gerekir.
 
+- **F4 Windows denemesi** (2026-12-06, PR #29 birleşti): Farklı kaydet / Aç, PNG dışa aktarma ve internetsiz görsel Ali'nin Windows Chrome'unda geçti; "Aç"ta .drawnix olmayan dosya artık Türkçe uyarı verir ([F4 doğrulama](docs/f4-dogrulama.md)).
+
+- **F4-T06 düğümü nota bağlama** (2026-12-06, PR; kullanıcı önerilen işi seçti): seçili tahta öğesi nota bağlanır (var olan not ya da öğe metninden yeni not), notta "Tahtada" bağlantısı. Bağ öğede `paftaNot` alanında durur, Drawnix'e yama yok; Plait'in seçimi korumak için tanıdığı `plait-board-attached` sınıfı adapter'da adlandırıldı. 96 birim testi ve `scripts/notbagi_test.py` bulutta geçti.
+
 ## Sıradaki iş
 
-F4 kabul testleri PR'ının birleşmesi; Ali'nin Windows'ta yedek alıp geri yükleyerek denemesi (F11) ve F4 elle denemesi. Sonraki iş kullanıcıya sorulur.
+F4-T06 PR'ının birleşmesi; F4 kabulü için Ali'nin Android tablet denemesi (iki parmak zoom, Türkçe klavye). Sonraki iş kullanıcıya sorulur (Markdown not, F9 görev/aşama, F7 değişken doldurma, F10 şablon/devir, F12 kararlılık; koyu tema ve Mermaid kararları).

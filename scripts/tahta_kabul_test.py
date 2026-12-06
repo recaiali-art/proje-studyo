@@ -12,7 +12,7 @@ düğmeleriyle çizilir; her adımda kayıt IndexedDB'den okunur, sayfa yenileni
   F4-T11 tahta dışında Delete / Backspace tahta öğesini silmez;
   F4-T12 PNG ve .drawnix dışa aktarma, .drawnix'in başka tahtaya geri açılması;
          .drawnix olmayan dosya açılınca tahta değişmez, Türkçe uyarı çıkar.
-F4-T05 scripts/tahtalar_test.py'de; F4-T06 (nota bağlama) ayrı iş; F4-T08 (Mermaid)
+F4-T05 scripts/tahtalar_test.py'de; F4-T06 (nota bağlama) scripts/notbagi_test.py'de; F4-T08 (Mermaid)
 yama 0001 ile kapsam dışı; JPG ve SVG K-012 ile kapsam dışı.
 Herhangi bir adım başarısızsa çıkış kodu 1 olur.
 """

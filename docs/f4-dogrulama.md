@@ -1,10 +1,10 @@
 # F4 doğrulama kaydı
 
-Güncelleme: 2026-12-06. Referans: Drawnix `b138ff867943ddff6c4c79560e10ab6ee3b5600e` (yamalar 0001, 0002). **F4 henüz kabul edilmedi.** Windows denemesi geçti; Android tablet denemesi (iki parmak zoom, Türkçe klavye) ve kullanıcı onayı bekleniyor.
+Güncelleme: 2026-12-06 (F4-T06 eklendi). Referans: Drawnix `b138ff867943ddff6c4c79560e10ab6ee3b5600e` (yamalar 0001, 0002). **F4 henüz kabul edilmedi.** Windows denemesi geçti; Android tablet denemesi (iki parmak zoom, Türkçe klavye) ve kullanıcı onayı bekleniyor.
 
 ## Otomatik kabul testleri
 
-Derlenmiş uygulama yerel sunucudan Chromium'da açılır, dış istekler engellenir. Çizim araç çubuğu düğmeleriyle yapılır; her adımda kayıt IndexedDB'den okunur ve sayfa yenilenince korunduğu denetlenir. Betik: [scripts/tahta_kabul_test.py](../scripts/tahta_kabul_test.py) (CI'da `uygulama` kontrolünde). F4-T05 [scripts/tahtalar_test.py](../scripts/tahtalar_test.py)'de.
+Derlenmiş uygulama yerel sunucudan Chromium'da açılır, dış istekler engellenir. Çizim araç çubuğu düğmeleriyle yapılır; her adımda kayıt IndexedDB'den okunur ve sayfa yenilenince korunduğu denetlenir. Betik: [scripts/tahta_kabul_test.py](../scripts/tahta_kabul_test.py) (CI'da `uygulama` kontrolünde). F4-T05 [scripts/tahtalar_test.py](../scripts/tahtalar_test.py)'de, F4-T06 [scripts/notbagi_test.py](../scripts/notbagi_test.py)'de.
 
 | Test | İşlem | Sonuç (bulut, 2026-12-04) |
 |---|---|---|
@@ -13,6 +13,7 @@ Derlenmiş uygulama yerel sunucudan Chromium'da açılır, dış istekler engell
 | F4-T03 | Kalemle çiz, silgiyle sil, Geri al / Yinele düğmeleri | Başarılı; 1 → 0 → 1 → 0 → 1 |
 | F4-T04 | Dosya seçiciden yerel PNG ekle; yenile | Başarılı; görsel tahtada veri adresi (`data:`) olarak saklanır, internetsiz görünür |
 | F4-T05 | Tahta A ve B arasında geç | Başarılı (tahtalar testi) |
+| F4-T06 | Zihin haritası düğümünü seç → Nota bağla → yeni not; başka düğümü aramayla var olan nota bağla; yenile; Notu aç; nottaki "Tahtada" bağlantısı; düğümü sil + Ctrl+Z; Bağı kaldır + Ctrl+Z | Başarılı (2026-12-06); bağ öğede `paftaNot` alanında, yenilemede kalır, not açılır, tahtada öğe seçilir, silme ve kaldırma geri alınır. Yedekte kopya geri yüklemede bağın kopyadaki nota gittiği birim testinde |
 | F4-T07 | Zihin haritası düğümünü sil, Ctrl+Z, Ctrl+Shift+Z | Başarılı; düğüm ve dalları geri gelir |
 | F4-T09 | Türkçe metin (ğüşıöç İĞÜŞÖÇ), düzenlerken m/t/p tuşları, IME bileşimi | Başarılı; metin birebir, araç değişmedi, yeni öğe oluşmadı |
 | F4-T10 | Ctrl+tekerlek (dokunmatik yüzey kıstırma) | Başarılı; tuval %100 → %169, sayfa kaymadı |
@@ -23,7 +24,6 @@ Masaüstü (1280×800) ve tablet dikey (800×1280) ekran görüntüleri CI çık
 
 ## Kapsam dışı ya da ayrı iş
 
-- F4-T06 düğümü nota bağlama: henüz yok, ayrı iş.
 - F4-T08 Mermaid ve Markdown dönüştürme: Mermaid yükseltmesi [yama 0001](yamalar/) ile reddedildi; kapsam dışı.
 - JPG ve SVG dışa aktarma: [K-012](kararlar.md) ile kapsam dışı. Drawnix menüsünde kendi SVG seçeneği durur; JPG yoktur.
 - .drawnix dosyasının adı Drawnix'te zaman damgasıdır (ör. `1796375770358.drawnix`); değiştirmek yama ister, şimdilik böyle.

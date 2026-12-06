@@ -3,7 +3,8 @@
 // panosuna yazar. Tahta listesi ve seçimi TahtaSayfasi'nda (F4). Kapanırken bekleyen değişiklik kendi panosuna yazılır, böylece
 // hızlı proje geçişinde geç kalan kayıt başka projeye düşmez (F3-T05).
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { DrawnixTahta, type TahtaVerisi } from './DrawnixTahta';
+import { DrawnixTahta, type SeciliOge, type TahtaKomutlari, type TahtaVerisi } from './DrawnixTahta';
+import { NotBagi } from './NotBagi';
 import { guncelle, oku } from '../cekirdek/komutlar';
 import { DepoHatasi } from '../cekirdek/hatalar';
 import { hataCevir } from '../cekirdek/hatalar';
@@ -33,9 +34,13 @@ type Ozellikler = {
   projeId: string;
   panoId: string;
   onKayit: (k: Kayit) => void;
+  /** Açılınca seçilecek tahta öğesi (#/p/<proje>/t/<pano>/o/<öğe>). */
+  ogeId?: string;
 };
 
-export function TahtaEkrani({ projeId, panoId, onKayit }: Ozellikler) {
+export function TahtaEkrani({ projeId, panoId, onKayit, ogeId }: Ozellikler) {
+  const [secili, setSecili] = useState<SeciliOge | null>(null);
+  const komut = useRef<TahtaKomutlari>(null);
   const [deger, setDeger] = useState<TahtaVerisi | null>(null);
   const [kayit, setKayitIc] = useState<Kayit>('yukleniyor');
   const [kayitHatasi, setKayitHatasi] = useState<string | null>(null);
@@ -210,8 +215,19 @@ export function TahtaEkrani({ projeId, panoId, onKayit }: Ozellikler) {
       )}
       <section className="tahta-kart" aria-label="Tahta">
         <div className="tahta" data-proje={projeId} data-pano={panoId}>
-          {deger && <DrawnixTahta key={tahtaAnahtari} deger={deger} onDegis={degisti} onUyari={setUyari} />}
+          {deger && (
+            <DrawnixTahta
+              key={tahtaAnahtari}
+              deger={deger}
+              onDegis={degisti}
+              onUyari={setUyari}
+              onSecim={setSecili}
+              komutRef={komut}
+              ilkSecim={ogeId}
+            />
+          )}
         </div>
+        <NotBagi projeId={projeId} secili={secili} komut={komut} />
       </section>
     </>
   );
