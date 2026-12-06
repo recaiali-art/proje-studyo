@@ -76,6 +76,9 @@ jobs:
       - name: Prompt kaydı testi (F7)
         run: python -I scripts/promptlar_test.py app/dist cevrimdisi-sonuc/promptlar
 
+      - name: Yöntem kartları testi (F7-T04)
+        run: python -I scripts/yontemler_test.py app/dist cevrimdisi-sonuc/yontemler
+
       - name: Sürüm kaydı testi (F8)
         run: python -I scripts/surumler_test.py app/dist cevrimdisi-sonuc/surumler
 

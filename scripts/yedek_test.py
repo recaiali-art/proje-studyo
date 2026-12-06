@@ -175,7 +175,7 @@ with sync_playwright() as p:
         "yedek_zip_gecerli",
         re.fullmatch(r"pafta-yedek-\d{4}-\d{2}-\d{2}\.zip", indirilen.suggested_filename)
         and manifest["format"] == "project-studio-backup"
-        and manifest["schemaVersion"] == 2
+        and manifest["schemaVersion"] == 3
         and ozetler_dogru
         and sorted(blob_adlari) == sorted(f"bloblar/{sha(b)}" for b in (NOT, PNG)),
         f"{indirilen.suggested_filename} {adlar}",

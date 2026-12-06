@@ -5,7 +5,7 @@ import { hataCevir } from './hatalar';
 import { KAYIT_TURLERI } from './sema';
 
 export const VERITABANI = 'proje-studyo';
-export const SURUM = 3;
+export const SURUM = 4;
 export const OLAYLAR = 'olaylar';
 export const KARANTINA = 'karantina';
 /** v1'deki tek tahta deposu; v2'de 'panolar'a taşınır. */
@@ -65,6 +65,10 @@ function yukselt(db: IDBDatabase, tx: IDBTransaction, eski: number) {
   // v3 (F9): görevler. Yeni kurulumda yukarıdaki döngü zaten açar; v2'den gelende eklenir, veri değişmez.
   if (eski < 3 && !db.objectStoreNames.contains('gorevler')) {
     db.createObjectStore('gorevler', { keyPath: 'id' }).createIndex('projeId', 'projeId');
+  }
+  // v4 (F7): yöntem kartları. Aynı yol: eski veri değişmez, yalnız depo eklenir.
+  if (eski < 4 && !db.objectStoreNames.contains('yontemler')) {
+    db.createObjectStore('yontemler', { keyPath: 'id' }).createIndex('projeId', 'projeId');
   }
 }
 

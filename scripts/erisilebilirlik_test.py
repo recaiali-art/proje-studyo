@@ -61,13 +61,14 @@ TOHUM = r"""async (projeId) => new Promise((coz, reddet) => {
   const i = indexedDB.open('proje-studyo');
   i.onsuccess = () => {
     const db = i.result;
-    const tx = db.transaction(['kararlar', 'gorevler', 'promptlar', 'surumler', 'notlar'], 'readwrite');
+    const tx = db.transaction(['kararlar', 'gorevler', 'promptlar', 'yontemler', 'surumler', 'notlar'], 'readwrite');
     const z = new Date().toISOString();
     const o = () => ({ id: crypto.randomUUID(), projeId, olusturma: z, guncelleme: z, rev: 1 });
     tx.objectStore('kararlar').put({ ...o(), no: 1, baslik: 'İnternetsiz çalış', baglam: 'b', karar: 'k', etkiler: 'e', durum: 'kabul' });
     tx.objectStore('gorevler').put({ ...o(), baslik: 'Lisans', aciklama: 'a', durum: 'bitti', asama: 'F0', kanit: 'geçti', dosyaIdler: [], bitis: z });
     tx.objectStore('gorevler').put({ ...o(), baslik: 'Kabul testi', aciklama: '', durum: 'yapilacak', asama: 'F1', kanit: '', dosyaIdler: [], bitis: null });
     tx.objectStore('promptlar').put({ ...o(), baslik: 'İncele', govde: '{{dil}} ile incele', notlar: '', surumNo: 1, oncekiId: null });
+    tx.objectStore('yontemler').put({ ...o(), baslik: 'Küçük PR', adimlar: '1. Dal aç\n2. PR aç', kaynak: 'Ali', notlar: 'Her işte', etiketler: ['git'], surumNo: 1, oncekiId: null });
     tx.objectStore('surumler').put({ ...o(), surum: '1.0.0', durum: 'yayinda', ozet: 'ilk', commit: '' });
     const not = { ...o(), tur: 'not', baslik: 'Okunacaklar', govde: '# Başlık\n- [ ] madde\n[bağ](https://ornek.com)', etiketler: ['a'] };
     tx.objectStore('notlar').put(not);
@@ -167,6 +168,7 @@ with sync_playwright() as p:
         ("kararlar", "+ Yeni karar"),
         ("gorevler", "+ Yeni görev"),
         ("promptlar", "+ Yeni prompt"),
+        ("yontemler", "+ Yeni yöntem"),
         ("surumler", "+ Yeni sürüm"),
         ("dosyalar", None),
     ]:
@@ -181,6 +183,9 @@ with sync_playwright() as p:
     sayfa.goto(ADRES + f"#/p/{proje_id}/promptlar")
     sayfa.wait_for_timeout(500)
     pencereyi_tara(sayfa, "doldur-ve-kopyala", "Doldur ve kopyala")
+    sayfa.goto(ADRES + f"#/p/{proje_id}/yontemler")
+    sayfa.wait_for_timeout(500)
+    pencereyi_tara(sayfa, "yontem-baska-projeden", "Başka projeden…")
     sayfa.goto(ADRES + f"#/p/{proje_id}/gorevler")
     sayfa.wait_for_timeout(500)
     pencereyi_tara(sayfa, "gorev-duzenle", "Düzenle")

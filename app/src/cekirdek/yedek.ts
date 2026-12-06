@@ -12,9 +12,9 @@ import { OLAYLAR, SURUM } from './vt';
 import { ZipHatasi, zipOku, zipYaz } from '../yedek/zip';
 
 export const YEDEK_BICIMI = 'project-studio-backup';
-export const YEDEK_SURUMU = 2;
-/** Açılabilen eski biçimler: 1'de görevler (F9) yoktu, boş sayılır. */
-const OKUNAN_SURUMLER = [1, 2];
+export const YEDEK_SURUMU = 3;
+/** Açılabilen eski biçimler: 1'de görevler (F9), 1–2'de yöntemler (F7) yoktu; boş sayılır. */
+const OKUNAN_SURUMLER = [1, 2, 3];
 
 const MiB = 1024 * 1024;
 /** K-010: açılmış yedek en çok 250 MiB, tek dosya 25 MiB. */
@@ -199,6 +199,7 @@ export async function yedekCoz(dosya: Uint8Array): Promise<YedekPlani> {
   const k = jsonOku(girisler.get('kayitlar.json'), 'kayitlar.json') as Record<string, unknown> | null;
   if (!k || typeof k !== 'object') throw red('Yedekteki kayıtlar okunamadı.');
   if (m.schemaVersion === 1 && !('gorevler' in k)) k.gorevler = [];
+  if ((m.schemaVersion as number) < 3 && !('yontemler' in k)) k.yontemler = [];
   const hatalar: string[] = [];
   for (const tur of KAYIT_TURLERI) {
     const liste = k[tur];
@@ -229,6 +230,8 @@ export async function yedekCoz(dosya: Uint8Array): Promise<YedekPlani> {
   for (const o of kayitlar.olaylar) if (o.projeId === null || !projeIdler.has(o.projeId)) hatalar.push('olaylar: projesi yedekte yok');
   const promptIdler = new Set(kayitlar.promptlar.map((p) => p.id));
   for (const p of kayitlar.promptlar) if (p.oncekiId !== null && !promptIdler.has(p.oncekiId)) hatalar.push('promptlar: önceki sürüm yedekte yok');
+  const yontemIdler = new Set(kayitlar.yontemler.map((y) => y.id));
+  for (const y of kayitlar.yontemler) if (y.oncekiId !== null && !yontemIdler.has(y.oncekiId)) hatalar.push('yontemler: önceki sürüm yedekte yok');
   const bloblar = new Map<string, ArrayBuffer>();
   for (const [ad, veri] of girisler) if (ad.startsWith('bloblar/')) bloblar.set(ad.slice(8), bufferOf(veri));
   for (const d of kayitlar.dosyalar) {
@@ -277,6 +280,7 @@ function kopyala(kayitlar: YedekKayitlari, projeId: string) {
       .map((r) => ({ ...r, id: yeni(r.id), projeId: yeni(r.projeId) }));
   }
   sonuc.promptlar = sonuc.promptlar.map((p) => ({ ...p, oncekiId: p.oncekiId === null ? null : yeni(p.oncekiId) }));
+  sonuc.yontemler = sonuc.yontemler.map((y) => ({ ...y, oncekiId: y.oncekiId === null ? null : yeni(y.oncekiId) }));
   // Görevlerin kanıt dosyaları kopyadaki dosyalara bağlanır; projede olmayan (silinmiş) dosya kimliği olduğu gibi kalır.
   sonuc.gorevler = sonuc.gorevler.map((g) => ({ ...g, dosyaIdler: g.dosyaIdler.map((d) => harita.get(d) ?? d) }));
   // Tahta öğelerindeki not bağları kopyadaki yeni not kimliklerine bağlanır (F4-T06).

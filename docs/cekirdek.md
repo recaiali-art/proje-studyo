@@ -2,7 +2,7 @@
 
 Kod: [app/src/cekirdek/](../app/src/cekirdek/). Testler: [app/test/cekirdek.test.ts](../app/test/cekirdek.test.ts) (`cd app && npm test`, CI'da `uygulama` işinde). Ek çalışma zamanı paketi yok; testler için yalnız geliştirme bağımlılığı `vitest` ve `fake-indexeddb`.
 
-## Depolar (IndexedDB `proje-studyo`, sürüm 3)
+## Depolar (IndexedDB `proje-studyo`, sürüm 4)
 
 Ortak alanlar: `id` (UUID), `olusturma`, `guncelleme` (UTC ISO), `rev` (1'den başlar).
 
@@ -13,6 +13,7 @@ Ortak alanlar: `id` (UUID), `olusturma`, `guncelleme` (UTC ISO), `rev` (1'den ba
 | `notlar` | projeId, tur (fikir/not), baslik, govde, etiketler | Fikir ve not (F5) |
 | `dosyalar` | projeId, ad, mime, boyut, sha256 (baytlar `bloblar`'da) | Dosyalar (F6) |
 | `promptlar` | projeId, baslik, govde, notlar, surumNo, oncekiId | Prompt (F7) |
+| `yontemler` | projeId, baslik, adimlar (Markdown), kaynak, notlar (kullanım notu), etiketler, surumNo, oncekiId | Yöntem kartları (F7, VT v4) |
 | `surumler` | projeId, surum, durum, ozet, commit (yalnız metin, ağ yok) | Sürümler (F8) |
 | `kararlar` | projeId, baslik, baglam, karar, etkiler, durum | Kararlar (F9) |
 | `gorevler` | projeId, baslik, aciklama, durum (yapilacak/suruyor/bitti), asama, kanit, dosyaIdler, bitis | Görevler (F9) |
@@ -54,6 +55,12 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 - Prompt sürümleri değişmez: `guncelle` bir prompt kaydında yalnız `copte` alanını değiştirir. `promptEkle` v1'i, `promptSurumuEkle(onceki, alanlar)` aynı işlemde `surumNo + 1` ve `oncekiId` ile yeni sürümü yazar. Önceki sürümün `rev`'i değişmişse ya da ona bağlı daha yeni sürüm varsa çakışma verir; çöpteki prompt'a sürüm eklenmez.
 - Liste yalnız zincirlerin son sürümünü gösterir (`sonSurumler`); çöpe atma son sürüme yazılır. `promptZinciriniSil` yalnız çöpteki zinciri, tüm sürümleriyle tek işlemde siler.
 
+## Yöntem kartları (F7-T04)
+
+- Yöntem kartı projeye bağlıdır ve prompt'la aynı sürüm kurallarına uyar: `yontemEkle`, `yontemSurumuEkle`, `yontemZinciriniSil`; `guncelle` yalnız `copte` alanını değiştirir.
+- Ortak liste (kullanıcı seçti, 2026-12-06): `tumYontemler` tüm projelerin kartlarını okur; ekran başka projelerin son sürümlerini gösterir, "Bu projeye ekle" kartı bu projeye v1 olarak kopyalar (kaynak boşsa geldiği proje adı yazılır). Projeler birbirine kimlikle bağlanmaz; yedek, devir paketi ve şablon her projeyi kendi içinde tam tutar.
+- VT v3 → v4 yükseltmesi yalnız `yontemler` deposunu ekler, eski veri değişmez.
+
 ## Sürümler (F8)
 
 - `projeler` kaydına isteğe bağlı `repo` alanı eklendi: boş ya da `https://` adresi; kullanıcı adı/parola içeren adres reddedilir. Şema sürümü değişmedi.
@@ -70,21 +77,21 @@ Alan kuralları ve Türkçe hata metinleri: [sema.ts](../app/src/cekirdek/sema.t
 ## Yedek (F11)
 
 - Biçim: ZIP (sıkıştırmasız yazılır; okurken DEFLATE de açılır, ek paket yok). Girişler yalnız `manifest.json`, `kayitlar.json` ve `bloblar/<sha256>` olabilir; başka yol (`../`, mutlak yol) reddedilir.
-- `manifest.json`: `format: "project-studio-backup"`, `schemaVersion: 2` (biçim 1 yedekler de okunur; içlerinde görev yoksa boş sayılır), `createdAt`, `uygulama`, `vtSurumu`, `kapsam` (`tumu` ya da `secili` + proje kimlikleri), kayıt sayıları ve her girişin SHA-256'sı ile boyutu.
+- `manifest.json`: `format: "project-studio-backup"`, `schemaVersion: 3` (biçim 1 ve 2 yedekler de okunur; içlerinde görev ya da yöntem yoksa boş sayılır), `createdAt`, `uygulama`, `vtSurumu`, `kapsam` (`tumu` ya da `secili` + proje kimlikleri), kayıt sayıları ve her girişin SHA-256'sı ile boyutu.
 - `kayitlar.json`: her kayıt türü ve `olaylar` (geçmiş) için dizi. Seçili kapsamda yalnız o projeler, bağlı kayıtları, geçmişleri ve kullandıkları dosya baytları girer. Ayarlar ve karantina yedeğe girmez.
-- `yedekCoz` hiçbir şey yazmadan sırayla denetler: ZIP yolları, giriş sayısı ve bildirilen açılmış boyut (toplam 250 MiB, dosya 25 MiB, K-010) → açılan boyut ve CRC → manifest biçimi ve sürümü → her girişin SHA-256'sı (blob adı içeriğinin özeti olmalı) → şema → ilişkiler (proje, önceki prompt sürümü, dosya baytı) → bu cihazdaki aynı kimlikli projeler.
+- `yedekCoz` hiçbir şey yazmadan sırayla denetler: ZIP yolları, giriş sayısı ve bildirilen açılmış boyut (toplam 250 MiB, dosya 25 MiB, K-010) → açılan boyut ve CRC → manifest biçimi ve sürümü → her girişin SHA-256'sı (blob adı içeriğinin özeti olmalı) → şema → ilişkiler (proje, önceki prompt ve yöntem sürümü, dosya baytı) → bu cihazdaki aynı kimlikli projeler.
 - `yedekUygula(plan, secimler)` tek işlemde yazar: yeni proje eklenir; çakışan projede `atla` (varsayılan), `kopya` (tüm kimlikler yenilenir, iç bağlar (görevin bağlı dosyaları dahil) yeni kimliklere çevrilir, ada "(kopya)" eklenir) ya da `uzerine` (cihazdaki proje ve bağlı kayıtları silinip yedektekiler yazılır; sahipsiz kalan baytlar silinir). Her projeye `gec` geçmiş satırı yazılır. Üzerine yazmadan önce ekran tüm verinin ön yedeğini indirir.
 - Yedek şifreli değildir; SHA-256 yalnız bütünlüğü denetler, kimlik doğrulamaz.
 
 ## Şablondan proje (F10-T01)
 
-Kod: [app/src/cekirdek/sablon.ts](../app/src/cekirdek/sablon.ts). Ayrı şablon deposu yoktur; herhangi bir proje şablon olabilir ("şablon" etiketliler seçicide önce). `sablondanProje` seçilen parçaları yeni kimliklerle `topluEkle` ile tek işlemde yazar: kararlar 1'den yeniden numaralanır, promptların yalnız son sürümü v1 olur, görevler Yapılacak'a döner (kanıt, dosya bağı, bitiş boş), dosya künyeleri aynı baytı (`sha256`) paylaşır. Tahtadaki not bağı kopyalanan nota çevrilir, kopyalanmayana bağ silinir. Sürümler, çöpteki kayıtlar ve geçmiş kopyalanmaz.
+Kod: [app/src/cekirdek/sablon.ts](../app/src/cekirdek/sablon.ts). Ayrı şablon deposu yoktur; herhangi bir proje şablon olabilir ("şablon" etiketliler seçicide önce). `sablondanProje` seçilen parçaları yeni kimliklerle `topluEkle` ile tek işlemde yazar: kararlar 1'den yeniden numaralanır, promptların ve yöntem kartlarının yalnız son sürümü v1 olur, görevler Yapılacak'a döner (kanıt, dosya bağı, bitiş boş), dosya künyeleri aynı baytı (`sha256`) paylaşır. Tahtadaki not bağı kopyalanan nota çevrilir, kopyalanmayana bağ silinir. Sürümler, çöpteki kayıtlar ve geçmiş kopyalanmaz.
 
 ## Devir paketi (F10)
 
 Kod: [app/src/devir/paket.ts](../app/src/devir/paket.ts). Geri yüklenmek için değil, okunmak içindir; veritabanına yazmaz.
 
-- ZIP girişleri: `manifest.json`, `BENIOKU.md`, `yeni-sohbet-promptu.md`, `proje.md`, `kararlar.md`, `gorevler.md`, `promptlar.md` (her zincirin son sürümü), `notlar.md`, `surumler.md` ve seçilen dosyalar `kaynaklar/<ad>` (ad yol ayırıcısız, tekil).
+- ZIP girişleri: `manifest.json`, `BENIOKU.md`, `yeni-sohbet-promptu.md`, `proje.md`, `kararlar.md`, `gorevler.md`, `promptlar.md` (her zincirin son sürümü), `yontemler.md` (yöntem kartlarının son sürümü; kaynak ve kullanım notuyla), `notlar.md`, `surumler.md` ve seçilen dosyalar `kaynaklar/<ad>` (ad yol ayırıcısız, tekil).
 - `manifest.json`: `format: "pafta-devir"`, `surum: 1`, `createdAt`, `proje` (kimlik, ad), `haricDosya` (dışarıda kalan dosya sayısı; adları yazılmaz), her girişin SHA-256'sı ve boyutu.
 - Çöpteki kayıtlar, işlem geçmişi ve tahta içeriği girmez. Adı gizli bilgi taşıyabilecek dosyalar (`gizliOlabilir`) varsayılan olarak dışarıdadır; kullanıcının seçimi `devirSecimi:<proje>` ayarında durur. Toplam 250 MiB sınırı (K-010).
 

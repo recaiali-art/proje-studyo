@@ -3,8 +3,8 @@
 import { describe, expect, it } from 'vitest';
 import { dosyaEkle, ekle, guncelle, listele, sha256Hesapla } from '../src/cekirdek/komutlar';
 import { dogrula, type Gorev, type Surum } from '../src/cekirdek/sema';
-import { VERITABANI, vtAc, vtKapat } from '../src/cekirdek/vt';
-import { yedekCoz, yedekOlustur, yedekUygula } from '../src/cekirdek/yedek';
+import { SURUM, VERITABANI, vtAc, vtKapat } from '../src/cekirdek/vt';
+import { yedekCoz, yedekOlustur, yedekUygula, YEDEK_SURUMU } from '../src/cekirdek/yedek';
 import { zipOku, zipYaz } from '../src/yedek/zip';
 import { asamaOzeti, asamalar, durumAlanlari, gorevSuz } from '../src/gorevler/liste';
 
@@ -78,7 +78,7 @@ describe('F9 görev yardımcıları', () => {
 });
 
 describe('F9 veritabanı ve yedek', () => {
-  it('v2 veritabanı v3 olunca görevler deposu eklenir, eski veri durur', async () => {
+  it('v2 veritabanı yükselince görevler ve yöntemler depoları eklenir, eski veri durur', async () => {
     // v2'yi elle kur: görevler deposu yok.
     await new Promise<void>((coz, reddet) => {
       const r = indexedDB.open(VERITABANI, 2);
@@ -104,8 +104,9 @@ describe('F9 veritabanı ve yedek', () => {
     await vtKapat();
     const p = await ekle('projeler', { ad: 'Eski', aciklama: '', durum: 'aktif', etiketler: [] });
     const db = await vtAc();
-    expect(db.version).toBe(3);
+    expect(db.version).toBe(SURUM);
     expect(db.objectStoreNames.contains('gorevler')).toBe(true);
+    expect(db.objectStoreNames.contains('yontemler')).toBe(true);
     const g = await ekle('gorevler', { projeId: p.id, baslik: 'Yeni iş', aciklama: '', durum: 'yapilacak', asama: 'F9', kanit: '', dosyaIdler: [], bitis: null });
     expect((await listele('gorevler', p.id)).map((x) => x.id)).toEqual([g.id]);
   });
@@ -118,7 +119,7 @@ describe('F9 veritabanı ve yedek', () => {
     await guncelle('gorevler', g.id, g.rev, { durum: 'bitti', bitis: '2026-12-06T10:00:00.000Z', kanit: 'CI yeşil', dosyaIdler: [d.id] });
 
     const { veri: zip, manifest } = await yedekOlustur();
-    expect(manifest.schemaVersion).toBe(2);
+    expect(manifest.schemaVersion).toBe(YEDEK_SURUMU);
     expect(manifest.sayilar.gorevler).toBe(1);
     await yedekUygula(await yedekCoz(zip), { [p.id]: 'kopya' });
     const kopya = (await listele('projeler')).find((x) => x.ad === 'Kanıtlı (kopya)')!;

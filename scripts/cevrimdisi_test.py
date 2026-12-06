@@ -265,7 +265,7 @@ with sync_playwright() as p:
     # F12-T01: internetsizken ana bölümler açılır, kayıt eklenir, dönüşümler (yedek ZIP, devir ZIP) çalışır.
     proje_id = re.search(r"#/p/([0-9a-f-]{36})", yeni.url).group(1)
     acilmayan = []
-    for bolum in ["notlar", "kararlar", "gorevler", "promptlar", "surumler", "dosyalar"]:
+    for bolum in ["notlar", "kararlar", "gorevler", "promptlar", "yontemler", "surumler", "dosyalar"]:
         yeni.goto(ADRES + f"#/p/{proje_id}/{bolum}")
         yeni.wait_for_timeout(400)
         if not yeni.get_by_role("button", name=re.compile(r"^\+ Yeni|Dosya ekle")).count() and bolum != "dosyalar":

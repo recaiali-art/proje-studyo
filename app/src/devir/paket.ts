@@ -5,7 +5,7 @@
 // gizli olabilecek dosyalar varsayılan olarak dışarıda kalır (F10-T03). Paket şifresizdir.
 import { dosyaBaytlari, listele, oku, sha256Hesapla, sonSurumler } from '../cekirdek/komutlar';
 import { DepoHatasi } from '../cekirdek/hatalar';
-import type { Dosya, Gorev, Karar, Not, Pano, Prompt, Proje, Surum } from '../cekirdek/sema';
+import type { Dosya, Gorev, Karar, Not, Pano, Prompt, Proje, Surum, Yontem } from '../cekirdek/sema';
 import { DURUM_ADI as KARAR_DURUMU } from '../kararlar/liste';
 import { DURUM_ADI as PROJE_DURUMU } from '../projeler/liste';
 import { DURUM_ADI as SURUM_DURUMU, sonYayin, surumKarsilastir } from '../surumler/liste';
@@ -23,6 +23,8 @@ export type DevirVerisi = {
   kararlar: Karar[];
   gorevler: Gorev[];
   promptlar: Prompt[];
+  /** Eski çağrılar için isteğe bağlı. */
+  yontemler?: Yontem[];
   surumler: Surum[];
   dosyalar: Dosya[];
 };
@@ -115,6 +117,7 @@ function etkinler(v: DevirVerisi) {
     kararlar: cop(v.kararlar).sort((a, b) => a.no - b.no),
     gorevler: cop(v.gorevler),
     promptlar: sonSurumler(v.promptlar).filter((p) => !p.copte),
+    yontemler: sonSurumler(v.yontemler ?? []).filter((y) => !y.copte),
     surumler: cop(v.surumler).sort((a, b) => surumKarsilastir(b.surum, a.surum)),
     dosyalar: cop(v.dosyalar),
     panolar: cop(v.panolar),
@@ -221,6 +224,24 @@ export function devirBelgeleri(v: DevirVerisi, dosyaAdlari: Map<string, string>,
     ),
   ].join('\n');
 
+  // yontemler.md (yalnız son sürümler)
+  const yontemMd = [
+    `# ${p.ad} — yöntemler`,
+    '',
+    e.yontemler.length ? 'Her yöntem kartının yalnız son sürümü.\n' : 'Kayıtlı yöntem yok.',
+    ...e.yontemler.map((y) =>
+      [
+        `## ${y.baslik} (sürüm ${y.surumNo})`,
+        '',
+        y.etiketler.length ? `Etiketler: ${y.etiketler.join(', ')}\n` : '',
+        blok('Kaynak', y.kaynak),
+        y.adimlar.trim(),
+        '',
+        blok('Kullanım notu', y.notlar),
+      ].join('\n')
+    ),
+  ].join('\n');
+
   // notlar.md
   const notMd = [
     `# ${p.ad} — notlar ve fikirler`,
@@ -255,6 +276,7 @@ export function devirBelgeleri(v: DevirVerisi, dosyaAdlari: Map<string, string>,
     '| kararlar.md | Kararlar (açık olanlar dahil) |',
     '| gorevler.md | Açık görevler ve kabul kanıtları |',
     '| promptlar.md | Promptların son sürümleri |',
+    '| yontemler.md | Yöntem kartlarının son sürümleri |',
     '| notlar.md | Notlar ve fikirler |',
     '| surumler.md | Sürüm kaydı |',
     kaynaklar.length ? `| kaynaklar/ | ${kaynaklar.length} proje dosyası |` : null,
@@ -272,6 +294,7 @@ export function devirBelgeleri(v: DevirVerisi, dosyaAdlari: Map<string, string>,
     { ad: 'kararlar.md', metin: kararMd },
     { ad: 'gorevler.md', metin: gorevMd },
     { ad: 'promptlar.md', metin: promptMd },
+    { ad: 'yontemler.md', metin: yontemMd },
     { ad: 'notlar.md', metin: notMd },
     { ad: 'surumler.md', metin: surumMd },
   ].map((b) => ({ ad: b.ad, metin: b.metin.replace(/\n{3,}/g, '\n\n').trimEnd() + '\n' }));
@@ -310,7 +333,7 @@ export function yeniSohbetPromptu(v: DevirVerisi, tarih: string): string {
     '',
     'Çalışma kuralı: kabul edilmiş kararlara uy; birini değiştirmek gerekirse önce sor. Açık bir karar işi etkiliyorsa seçenekleri ve önerini yaz, ben seçeyim.',
     '',
-    'İlk iş: paketteki dosyaları (proje.md, kararlar.md, gorevler.md, promptlar.md, notlar.md, surumler.md ve kaynaklar/) oku, durumu üç cümleyle özetle ve sıradaki adım için öneri ver.',
+    'İlk iş: paketteki dosyaları (proje.md, kararlar.md, gorevler.md, promptlar.md, yontemler.md, notlar.md, surumler.md ve kaynaklar/) oku, durumu üç cümleyle özetle ve sıradaki adım için öneri ver.',
   ].join('\n');
 }
 
@@ -320,16 +343,17 @@ export function yeniSohbetPromptu(v: DevirVerisi, tarih: string): string {
 export async function devirVerisiOku(projeId: string): Promise<DevirVerisi> {
   const proje = await oku('projeler', projeId);
   if (!proje) throw new DepoHatasi('bulunamadi', 'Proje bulunamadı; silinmiş olabilir.');
-  const [panolar, notlar, kararlar, gorevler, promptlar, surumler, dosyalar] = await Promise.all([
+  const [panolar, notlar, kararlar, gorevler, promptlar, yontemler, surumler, dosyalar] = await Promise.all([
     listele('panolar', projeId),
     listele('notlar', projeId),
     listele('kararlar', projeId),
     listele('gorevler', projeId),
     listele('promptlar', projeId),
+    listele('yontemler', projeId),
     listele('surumler', projeId),
     listele('dosyalar', projeId),
   ]);
-  return { proje, panolar, notlar, kararlar, gorevler, promptlar, surumler, dosyalar };
+  return { proje, panolar, notlar, kararlar, gorevler, promptlar, yontemler, surumler, dosyalar };
 }
 
 const kodla = (s: string) => new TextEncoder().encode(s);
