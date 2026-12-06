@@ -5,7 +5,7 @@ import { hataCevir } from './hatalar';
 import { KAYIT_TURLERI } from './sema';
 
 export const VERITABANI = 'proje-studyo';
-export const SURUM = 2;
+export const SURUM = 3;
 export const OLAYLAR = 'olaylar';
 export const KARANTINA = 'karantina';
 /** v1'deki tek tahta deposu; v2'de 'panolar'a taşınır. */
@@ -61,6 +61,10 @@ function yukselt(db: IDBDatabase, tx: IDBTransaction, eski: number) {
     db.createObjectStore('ayarlar', { keyPath: 'anahtar' });
 
     if (db.objectStoreNames.contains(ESKI_TAHTALAR)) v1Tasi(db, tx);
+  }
+  // v3 (F9): görevler. Yeni kurulumda yukarıdaki döngü zaten açar; v2'den gelende eklenir, veri değişmez.
+  if (eski < 3 && !db.objectStoreNames.contains('gorevler')) {
+    db.createObjectStore('gorevler', { keyPath: 'id' }).createIndex('projeId', 'projeId');
   }
 }
 

@@ -71,6 +71,20 @@ export type Prompt = Bagli & {
   oncekiId: string | null;
 };
 
+export type GorevDurumu = 'yapilacak' | 'suruyor' | 'bitti';
+/** İş takibi (F9). asama serbest addır (ör. "F4", "Yayın"); kanıt metni ve bağlı dosyalar kabulü izlenebilir kılar. */
+export type Gorev = Bagli & {
+  baslik: string;
+  aciklama: string;
+  durum: GorevDurumu;
+  asama: string;
+  kanit: string;
+  /** Kanıt olarak bağlanan proje dosyaları; dosya sonradan silinirse kimlik kalır, ekranda gösterilmez. */
+  dosyaIdler: string[];
+  /** Bitti'ye geçtiği an (UTC ISO); bitmemişse null. */
+  bitis: string | null;
+};
+
 /** Dosyanın künyesi; baytlar 'bloblar' deposunda ayrı durur. */
 export type Dosya = Bagli & {
   ad: string;
@@ -97,6 +111,7 @@ export type Kayitlar = {
   surumler: Surum;
   promptlar: Prompt;
   dosyalar: Dosya;
+  gorevler: Gorev;
 };
 export type KayitTuru = keyof Kayitlar;
 
@@ -108,6 +123,7 @@ export const KAYIT_TURLERI: KayitTuru[] = [
   'surumler',
   'promptlar',
   'dosyalar',
+  'gorevler',
 ];
 
 /** Kullanıcıya gösterilen tekil ad (hata ve geçmiş metinleri için). */
@@ -119,6 +135,7 @@ export const TUR_ADI: Record<KayitTuru, string> = {
   surumler: 'Sürüm',
   promptlar: 'Prompt',
   dosyalar: 'Dosya',
+  gorevler: 'Görev',
 };
 
 // ---- Doğrulama ----------------------------------------------------------
@@ -182,6 +199,16 @@ const depoAdresi: Kural = (d) => {
   if (u.username || u.password) return 'adreste kullanıcı adı veya parola olamaz';
   return null;
 };
+
+const kimlikListesi =
+  (enCok: number): Kural =>
+  (d) => {
+    if (!Array.isArray(d)) return 'liste olmalı';
+    if (d.length > enCok) return `en çok ${enCok} öğe olabilir`;
+    if (new Set(d).size !== d.length) return 'aynı öğe iki kez olamaz';
+    return d.every((x) => kimlik(x) === null) ? null : 'her öğe geçerli bir kimlik (UUID) olmalı';
+  };
+const tarihYaDaBos: Kural = (d) => (d === null ? null : tarih(d));
 
 const sha256: Kural = (d) => (typeof d === 'string' && /^[0-9a-f]{64}$/.test(d) ? null : '64 haneli SHA-256 olmalı');
 
@@ -247,6 +274,16 @@ const KURALLAR: Record<KayitTuru, Record<string, Kural>> = {
     boyut: tamSayi(0),
     sha256,
   },
+  gorevler: {
+    ...PROJEYE_BAGLI,
+    baslik: metin(200, true),
+    aciklama: metin(20_000),
+    durum: secenek(['yapilacak', 'suruyor', 'bitti']),
+    asama: metin(60),
+    kanit: metin(20_000),
+    dosyaIdler: kimlikListesi(20),
+    bitis: tarihYaDaBos,
+  },
 };
 
 /** Alan adlarının ekranda görünen karşılığı. */
@@ -280,6 +317,10 @@ const ALAN_ADI: Record<string, string> = {
   boyut: 'Boyut',
   sha256: 'Özet (SHA-256)',
   copte: 'Çöp kutusunda',
+  asama: 'Aşama',
+  kanit: 'Kanıt',
+  dosyaIdler: 'Bağlı dosyalar',
+  bitis: 'Bitiş',
 };
 
 export function dogrula(tur: KayitTuru, kayit: unknown): string[] {

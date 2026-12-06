@@ -12,7 +12,9 @@ import { OLAYLAR, SURUM } from './vt';
 import { ZipHatasi, zipOku, zipYaz } from '../yedek/zip';
 
 export const YEDEK_BICIMI = 'project-studio-backup';
-export const YEDEK_SURUMU = 1;
+export const YEDEK_SURUMU = 2;
+/** Açılabilen eski biçimler: 1'de görevler (F9) yoktu, boş sayılır. */
+const OKUNAN_SURUMLER = [1, 2];
 
 const MiB = 1024 * 1024;
 /** K-010: açılmış yedek en çok 250 MiB, tek dosya 25 MiB. */
@@ -171,10 +173,10 @@ export async function yedekCoz(dosya: Uint8Array): Promise<YedekPlani> {
   // Manifest
   const m = jsonOku(girisler.get('manifest.json'), 'manifest.json') as Partial<YedekManifesti> | null;
   if (!m || typeof m !== 'object' || m.format !== YEDEK_BICIMI) throw red('Bu dosya bir Pafta yedeği değil.');
-  if (m.schemaVersion !== YEDEK_SURUMU) {
+  if (!OKUNAN_SURUMLER.includes(m.schemaVersion as number)) {
     throw red(
       typeof m.schemaVersion === 'number' && m.schemaVersion > YEDEK_SURUMU
-        ? `Bu yedek Pafta'nın daha yeni bir sürümüyle alınmış (yedek biçimi ${m.schemaVersion}). Bu sürüm yalnız biçim ${YEDEK_SURUMU}'i açabilir; önce uygulamayı güncelle.`
+        ? `Bu yedek Pafta'nın daha yeni bir sürümüyle alınmış (yedek biçimi ${m.schemaVersion}). Bu sürüm en çok biçim ${YEDEK_SURUMU}'yi açabilir; önce uygulamayı güncelle.`
         : `Bu yedeğin biçim sürümü tanınmıyor (${String(m.schemaVersion)}); açılmadı.`
     );
   }
@@ -196,6 +198,7 @@ export async function yedekCoz(dosya: Uint8Array): Promise<YedekPlani> {
   // Şema
   const k = jsonOku(girisler.get('kayitlar.json'), 'kayitlar.json') as Record<string, unknown> | null;
   if (!k || typeof k !== 'object') throw red('Yedekteki kayıtlar okunamadı.');
+  if (m.schemaVersion === 1 && !('gorevler' in k)) k.gorevler = [];
   const hatalar: string[] = [];
   for (const tur of KAYIT_TURLERI) {
     const liste = k[tur];
@@ -274,6 +277,8 @@ function kopyala(kayitlar: YedekKayitlari, projeId: string) {
       .map((r) => ({ ...r, id: yeni(r.id), projeId: yeni(r.projeId) }));
   }
   sonuc.promptlar = sonuc.promptlar.map((p) => ({ ...p, oncekiId: p.oncekiId === null ? null : yeni(p.oncekiId) }));
+  // Görevlerin kanıt dosyaları kopyadaki dosyalara bağlanır; projede olmayan (silinmiş) dosya kimliği olduğu gibi kalır.
+  sonuc.gorevler = sonuc.gorevler.map((g) => ({ ...g, dosyaIdler: g.dosyaIdler.map((d) => harita.get(d) ?? d) }));
   // Tahta öğelerindeki not bağları kopyadaki yeni not kimliklerine bağlanır (F4-T06).
   sonuc.panolar = sonuc.panolar.map((p) => ({ ...p, icerik: notBaglariniYenile(p.icerik, harita) }));
   sonuc.olaylar = kayitlar.olaylar
