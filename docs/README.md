@@ -13,6 +13,7 @@ Güncel bilgi tarihsel paketten önce okunur. Öneri, onay ve test sonucu ayrı 
 | [F0 kanıt kaydı](kanit/f0-baseline.json) | Ortam, test, tarayıcı ve güvenlik sonuçları |
 | [F0 doğrulama](f0-dogrulama.md) | Güncel test/inceleme sonuçları |
 | [F4 doğrulama](f4-dogrulama.md) | Görsel tahta kabul testleri ve elle deneme adımları |
+| [F12 doğrulama](f12-dogrulama.md) | Kararlılık: büyük veri, kurtarma, ölçümler ve bilinen sınırlar |
 | [Görsel stil](tasarim/stil.md) | K-008 belirteçleri, ilkeler, erişilebilirlik |
 | [Uygulama kabuğu](../app/README.md) | Çalıştırma, yapı, bilinen sınırlar |
 | [Çekirdek veri katmanı](cekirdek.md) | F2: depolar, kurallar, v1→v2 taşıma |

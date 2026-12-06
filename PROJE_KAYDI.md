@@ -67,6 +67,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F10 kabul edildi (2026-12-06).** Şablon PR #36 birleşti. Kullanıcı kendi cihazında devir paketini indirdi ve şablondan proje açtı: kararlar ve görevler (Yapılacak) yeni projede göründü, yeni projede yapılan değişiklik şablonu değiştirmedi.
 
+- **F12 büyük veri ve kurtarma** (2026-12-06, PR; kullanıcı F12'yi ve önce bu parçayı seçti): `scripts/buyuk_veri_test.py` (T05, T06), arka plana geçişte tahta kaydı, tarih biçimleyici önbelleği. Ölçümler [F12 doğrulama](docs/f12-dogrulama.md). Bilinen sınır: 1000 öğeli tahtadan çıkış 1,5–2,5 sn (Drawnix, K-004).
+
 ## Sıradaki iş
 
-Sonraki iş kullanıcıya sorulur (F12 kararlılık, F7 yöntem; koyu tema ve Mermaid kararları).
+F12 büyük veri PR'ının birleşmesi; sonra F12 erişilebilirlik (T04), en son toplu kabul raporu (T01, T02, T07, T08) ve cihaz denemesi (T03).

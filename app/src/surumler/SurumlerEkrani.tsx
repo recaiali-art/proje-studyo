@@ -14,6 +14,7 @@ import {
   surumSuz,
   type SurumFiltresi,
 } from './liste';
+import { gunYaz } from '../tarih';
 
 const FILTRELER: { deger: SurumFiltresi; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
@@ -26,8 +27,7 @@ const FILTRELER: { deger: SurumFiltresi; ad: string }[] = [
 
 const DURUMLAR: SurumDurumu[] = ['plan', 'gelistirme', 'yayinda', 'geri-cekildi'];
 
-const tarihYaz = (iso: string) =>
-  new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const tarihYaz = gunYaz;
 
 type Form = { kayit: Surum | null; surum: string; durum: SurumDurumu; ozet: string; commit: string };
 

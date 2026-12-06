@@ -170,6 +170,22 @@ export function TahtaEkrani({ projeId, panoId, onKayit, ogeId }: Ozellikler) {
     [yaz]
   );
 
+  // Uygulama arka plana geçince (tablette başka uygulamaya geçiş, sekme değişimi, pencere kapanışı)
+  // bekleyen değişiklik 400 ms beklemeden yazılır; Android arka plandaki PWA'yı uyarısız kapatabilir (F12-T06).
+  useEffect(() => {
+    const gizlendi = (o: Event) => {
+      if ((o.type === 'visibilitychange' && document.visibilityState !== 'hidden') || !bekleyen.current) return;
+      window.clearTimeout(zamanlayici.current);
+      void yaz();
+    };
+    document.addEventListener('visibilitychange', gizlendi);
+    window.addEventListener('pagehide', gizlendi);
+    return () => {
+      document.removeEventListener('visibilitychange', gizlendi);
+      window.removeEventListener('pagehide', gizlendi);
+    };
+  }, [yaz]);
+
   // Kaydedilmemiş değişiklik varken sayfa kapanırsa tarayıcı uyarsın.
   useEffect(() => {
     const kapanis = (o: BeforeUnloadEvent) => {

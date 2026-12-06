@@ -21,6 +21,7 @@ import {
   onizlemeMetni,
   type DosyaFiltresi,
 } from './liste';
+import { gunYaz } from '../tarih';
 
 const FILTRELER: { deger: DosyaFiltresi; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
@@ -30,8 +31,7 @@ const FILTRELER: { deger: DosyaFiltresi; ad: string }[] = [
   { deger: 'cop', ad: 'Çöp' },
 ];
 
-const tarihYaz = (iso: string) =>
-  new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const tarihYaz = gunYaz;
 
 type Onizleme =
   | { dosya: Dosya; tur: 'gorsel'; adres: string }

@@ -17,9 +17,9 @@ import {
   type YedekPlani,
 } from '../cekirdek/yedek';
 import { DURUM_ADI } from '../projeler/liste';
+import { tarihSaatYaz } from '../tarih';
 
-const tarihSaat = (iso: string) =>
-  new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const tarihSaat = tarihSaatYaz;
 
 export function indir(veri: Uint8Array, ad: string) {
   const adres = URL.createObjectURL(new Blob([veri as BlobPart], { type: 'application/zip' }));

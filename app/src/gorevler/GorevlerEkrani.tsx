@@ -7,8 +7,9 @@ import { hataCevir } from '../cekirdek/hatalar';
 import type { Dosya, Gorev, GorevDurumu, Surum } from '../cekirdek/sema';
 import { Markdown } from '../notlar/Markdown';
 import { ASAMASIZ, DURUMLAR, DURUM_ADI, asamaOzeti, durumAlanlari, gorevSuz, type AsamaSecimi } from './liste';
+import { gunYaz } from '../tarih';
 
-const tarihYaz = (iso: string) => new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const tarihYaz = gunYaz;
 
 type Form = {
   kayit: Gorev | null;

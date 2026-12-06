@@ -10,6 +10,7 @@ import { etiketCoz } from '../projeler/liste';
 import { notSayilari, notSuz, type NotFiltresi } from './liste';
 import { notBaglari, type NotBagi } from '../tahta/liste';
 import { Markdown } from './Markdown';
+import { gunSaatYaz } from '../tarih';
 
 const FILTRELER: { deger: NotFiltresi; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
@@ -20,8 +21,7 @@ const FILTRELER: { deger: NotFiltresi; ad: string }[] = [
 
 const TUR_ADI: Record<NotTuru, string> = { fikir: 'Fikir', not: 'Not' };
 
-const zamanYaz = (iso: string) =>
-  new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const zamanYaz = gunSaatYaz;
 
 type Form = { kayit: Not | null; tur: NotTuru; baslik: string; govde: string; etiketler: string; onizleme: boolean };
 

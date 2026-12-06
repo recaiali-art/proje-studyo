@@ -7,6 +7,7 @@ import { TUR_ADI, type KayitTuru, type Proje, type ProjeDurumu } from '../cekird
 import { DevirPenceresi } from '../devir/DevirPenceresi';
 import { SABLON_PARCALARI, VARSAYILAN_PARCALAR, sablonAdaylari, sablonMu, sablondanProje, type SablonParcasi } from '../cekirdek/sablon';
 import { DURUM_ADI, baslikBol, etiketCoz, projeSuz, type Gorunum } from './liste';
+import { gunYaz } from '../tarih';
 
 const GORUNUMLER: { deger: Gorunum; ad: string }[] = [
   { deger: 'etkin', ad: 'Etkin' },
@@ -14,8 +15,7 @@ const GORUNUMLER: { deger: Gorunum; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
 ];
 
-const tarihYaz = (iso: string) =>
-  new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const tarihYaz = gunYaz;
 
 type Form = {
   proje: Proje | null;

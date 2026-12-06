@@ -6,9 +6,9 @@ import { ayarOku, ayarYaz, guncelle, listele, promptEkle, promptSurumuEkle, prom
 import { hataCevir } from '../cekirdek/hatalar';
 import type { Prompt } from '../cekirdek/sema';
 import { degerAnahtari, degiskenler, doldur, eksikDegiskenler, kayitliDegerler, promptSuz, type PromptFiltresi } from './liste';
+import { gunSaatYaz } from '../tarih';
 
-const zamanYaz = (iso: string) =>
-  new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const zamanYaz = gunSaatYaz;
 
 /** Panoya kopyalar; izin yoksa gizli metin alanıyla eski yolu dener. */
 export async function kopyala(metin: string): Promise<boolean> {
