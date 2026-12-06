@@ -72,8 +72,9 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 - **F12 toplu kabul raporu** (2026-12-06, PR #40 birleşti): T01, T02, T07, T08 geçti ([F12 doğrulama](docs/f12-dogrulama.md)); `cevrimdisi_test.py` internetsiz bölüm ve dönüşüm adımıyla genişledi. Uygulamada güvenlik açığı 0; vite (yalnız geliştirme) yüksek bulgu. vite 8.4.1'e yükseltildi (PR #41 birleşti).
 - **F12 kabul edildi (2026-12-06, PR #42 birleşti).** Kullanıcı Windows Chrome ve Android tablette cihaz denemesini (T03) yaptı, hepsi tamam: İçeriğe geç ve klavyeyle şekil menüsü, internetsiz açılış + not + yedek indirme, tablette dik/yatay taşma yok, dokunmayla çizim ve iki parmakla yakınlaştırma, Türkçe klavye, başka uygulamaya geçip kapatınca tahta öğesi korundu, uçak modunda açılış ve yedek.
 - **Tahtada dal çoğaltma düzeltmesi** (2026-12-06, PR; Ali hatayı bildirdi): Drawnix/Plait dalı ayrı kök yapıp üstüne koyuyor, boş dalda Çince "思维导图" yazıyordu. Adapter (`DrawnixTahta.tsx`) çoğaltmayı kardeş dal olarak yapar; yama yok (K-004). `scripts/cogalt_test.py` (port 4338) bulutta geçti; eski kodda başarısız.
-- **F1 kapanışı** (2026-12-06, PR; kullanıcı seçti): K-016 V1'de koyu tema yok (kullanıcı seçti). `scripts/tasarim_test.py` (T01–T03, T05; T04 erişilebilirlik testinde) geçti; 360 px alt menü yana kayar; "Pafta · F4" rozeti kaldırıldı. [F1 doğrulama](docs/f1-dogrulama.md).
+- **F1 kapanışı** (2026-12-06, PR #44 birleşti; kullanıcı seçti): K-016 V1'de koyu tema yok (kullanıcı seçti). `scripts/tasarim_test.py` (T01–T03, T05; T04 erişilebilirlik testinde) geçti; 360 px alt menü yana kayar; "Pafta · F4" rozeti kaldırıldı. [F1 doğrulama](docs/f1-dogrulama.md).
+- **F1 kabul edildi (2026-12-06).** Kullanıcı F1 testlerinin sonucunu onayladı (seçim kartı).
 
 ## Sıradaki iş
 
-F1 kapanış PR'ının birleşmesi ve Ali'nin F1 onayı. Sonra Ali'ye seçim kartıyla sorulur; açık kalanlar: Mermaid kararı, F7 yöntem kartları.
+F1 kabul kaydı PR'ının birleşmesi. Sonra Ali'ye seçim kartıyla sorulur; açık kalanlar: Mermaid kararı, F7 yöntem kartları.
