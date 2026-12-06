@@ -74,7 +74,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 - **Tahtada dal çoğaltma düzeltmesi** (2026-12-06, PR; Ali hatayı bildirdi): Drawnix/Plait dalı ayrı kök yapıp üstüne koyuyor, boş dalda Çince "思维导图" yazıyordu. Adapter (`DrawnixTahta.tsx`) çoğaltmayı kardeş dal olarak yapar; yama yok (K-004). `scripts/cogalt_test.py` (port 4338) bulutta geçti; eski kodda başarısız.
 - **F1 kapanışı** (2026-12-06, PR #44 birleşti; kullanıcı seçti): K-016 V1'de koyu tema yok (kullanıcı seçti). `scripts/tasarim_test.py` (T01–T03, T05; T04 erişilebilirlik testinde) geçti; 360 px alt menü yana kayar; "Pafta · F4" rozeti kaldırıldı. [F1 doğrulama](docs/f1-dogrulama.md).
 - **F1 kabul edildi (2026-12-06).** Kullanıcı F1 testlerinin sonucunu onayladı (seçim kartı).
+- **F7 yöntem kartları** (2026-12-06, PR; kullanıcı seçti): yöntem projede durur, tüm projelerin yöntemleri ortak listede görünür ve kopyayla eklenir (kullanıcı "Projede + ortak liste"yi seçti; tek ortak kitaplık reddedildi). `yontemler` deposu VT v4, yedek biçimi 3. F7-T04 (kaynak ve kullanım notu görünür) `scripts/yontemler_test.py` (port 4340) ile bulutta geçti; F7-T03 kopyalama prompt ve yöntemde zaten var (pano, izin yoksa eski yol).
 
 ## Sıradaki iş
 
-F1 kabul kaydı PR'ının birleşmesi. Sonra Ali'ye seçim kartıyla sorulur; açık kalanlar: Mermaid kararı, F7 yöntem kartları.
+F7 yöntem kartları PR'ının birleşmesi ve kullanıcının cihazda denemesi. Sonra Ali'ye seçim kartıyla sorulur; açık kalan: Mermaid kararı.

@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-06
 
+- F7 yöntem kartları (F7-T04): yeni **Yöntemler** bölümü. Kart adımları (Markdown), kaynağı ve kullanım notunu gösterir; prompt gibi sürümlüdür (düzenleme yeni sürüm, eskisi değişmez, geçmiş görülür), kopyalanır, çöpe atılır. "Başka projeden…" tüm projelerin yöntemlerini listeler, "Bu projeye ekle" v1 kopya açar. Veritabanı v4 (yalnız yeni depo), yedek biçimi 3 (1 ve 2 açılır); şablondan proje ve devir paketi (`yontemler.md`) yöntemleri kapsar. Yeni tarayıcı testi `scripts/yontemler_test.py` CI'da.
+
 - F1 tasarım ve Türkçe kabul edildi (`docs/f1-dogrulama.md`). Uygulama kodu değişmedi.
 
 - Tahta düzeltmesi: zihin haritasında bir dal **Çoğalt** (ya da Ctrl+D) ile çoğaltılınca Drawnix kopyayı ayrı bir harita kökü yapıp aslının üstüne koyuyordu; dal boşsa köke Çince "思维导图" yazıyordu, kopya araç penceresinin altında kalıp silinemiyordu. Artık dal aslının hemen altına, alt düğümleriyle kardeş olarak çoğaltılır; tek Geri al ile döner. Kökü çoğaltmak eskisi gibi ayrı harita açar. Drawnix kaynağına dokunulmadı (K-004, `DrawnixTahta.tsx`). Yeni tarayıcı testi `scripts/cogalt_test.py` CI'da.

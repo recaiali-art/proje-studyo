@@ -71,6 +71,23 @@ export type Prompt = Bagli & {
   oncekiId: string | null;
 };
 
+/**
+ * Yeniden kullanılabilir yöntem kartı (F7-T04). Prompt gibi sürümlüdür: düzenleme yeni
+ * kayıt açar, oncekiId eskisine bağlanır. Başka projeye kopyayla taşınır (v1 olarak).
+ */
+export type Yontem = Bagli & {
+  baslik: string;
+  /** Adımlar; Markdown olarak gösterilir. */
+  adimlar: string;
+  /** Nereden geldiği: bağlantı, kitap, kişi ya da proje adı. */
+  kaynak: string;
+  /** Kullanım notu: ne zaman işe yarar, nerede denendi. */
+  notlar: string;
+  etiketler: string[];
+  surumNo: number;
+  oncekiId: string | null;
+};
+
 export type GorevDurumu = 'yapilacak' | 'suruyor' | 'bitti';
 /** İş takibi (F9). asama serbest addır (ör. "F4", "Yayın"); kanıt metni ve bağlı dosyalar kabulü izlenebilir kılar. */
 export type Gorev = Bagli & {
@@ -112,6 +129,7 @@ export type Kayitlar = {
   promptlar: Prompt;
   dosyalar: Dosya;
   gorevler: Gorev;
+  yontemler: Yontem;
 };
 export type KayitTuru = keyof Kayitlar;
 
@@ -124,6 +142,7 @@ export const KAYIT_TURLERI: KayitTuru[] = [
   'promptlar',
   'dosyalar',
   'gorevler',
+  'yontemler',
 ];
 
 /** Kullanıcıya gösterilen tekil ad (hata ve geçmiş metinleri için). */
@@ -136,6 +155,7 @@ export const TUR_ADI: Record<KayitTuru, string> = {
   promptlar: 'Prompt',
   dosyalar: 'Dosya',
   gorevler: 'Görev',
+  yontemler: 'Yöntem',
 };
 
 // ---- Doğrulama ----------------------------------------------------------
@@ -284,6 +304,16 @@ const KURALLAR: Record<KayitTuru, Record<string, Kural>> = {
     dosyaIdler: kimlikListesi(20),
     bitis: tarihYaDaBos,
   },
+  yontemler: {
+    ...PROJEYE_BAGLI,
+    baslik: metin(200, true),
+    adimlar: metin(200_000),
+    kaynak: metin(2_000),
+    notlar: metin(20_000),
+    etiketler,
+    surumNo: tamSayi(1),
+    oncekiId: kimlikYaDaBos,
+  },
 };
 
 /** Alan adlarının ekranda görünen karşılığı. */
@@ -321,6 +351,8 @@ const ALAN_ADI: Record<string, string> = {
   kanit: 'Kanıt',
   dosyaIdler: 'Bağlı dosyalar',
   bitis: 'Bitiş',
+  adimlar: 'Adımlar',
+  kaynak: 'Kaynak',
 };
 
 export function dogrula(tur: KayitTuru, kayit: unknown): string[] {

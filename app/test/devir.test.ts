@@ -73,7 +73,7 @@ describe('F10 devir paketi', () => {
     expect(ad).toBe('pafta-devir-ornek-2026-12-06.zip');
     const g = await ac(veri);
     expect([...g.keys()].sort()).toEqual(
-      ['BENIOKU.md', 'gorevler.md', 'kararlar.md', 'kaynaklar/kabul.png', 'manifest.json', 'notlar.md', 'promptlar.md', 'proje.md', 'surumler.md', 'yeni-sohbet-promptu.md'].sort()
+      ['BENIOKU.md', 'gorevler.md', 'kararlar.md', 'kaynaklar/kabul.png', 'manifest.json', 'notlar.md', 'promptlar.md', 'proje.md', 'surumler.md', 'yeni-sohbet-promptu.md', 'yontemler.md'].sort()
     );
     const proje = coz(g.get('proje.md')!);
     expect(proje).toContain('# Örnek');

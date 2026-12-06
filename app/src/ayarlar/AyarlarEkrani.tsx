@@ -30,6 +30,7 @@ const COGUL: Record<KayitTuru | 'bloblar', string> = {
   promptlar: 'Prompt sürümü',
   dosyalar: 'Dosya',
   gorevler: 'Görev',
+  yontemler: 'Yöntem sürümü',
   bloblar: 'Saklanan dosya içeriği',
 };
 

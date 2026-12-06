@@ -101,7 +101,7 @@ KARSITLIK = """async () => (await axe.run(document, { runOnly: ['color-contrast'
 
 
 def ekranlar(proje_id):
-    return [("tahta", f"#/p/{proje_id}")] + [(b, f"#/p/{proje_id}/{b}") for b in ["notlar", "kararlar", "gorevler", "promptlar", "surumler", "dosyalar"]] + [
+    return [("tahta", f"#/p/{proje_id}")] + [(b, f"#/p/{proje_id}/{b}") for b in ["notlar", "kararlar", "gorevler", "promptlar", "yontemler", "surumler", "dosyalar"]] + [
         (e, f"#/{e}") for e in ["projeler", "yedek", "ayarlar"]
     ]
 

@@ -1,27 +1,28 @@
 // Şablondan proje (F10-T01). Var olan bir proje şablon olarak kullanılır: seçilen parçaları
-// (tahtalar, kararlar, promptlar, görevler, notlar, dosyalar) yeni kimliklerle yeni projeye
+// (tahtalar, kararlar, promptlar, yöntemler, görevler, notlar, dosyalar) yeni kimliklerle yeni projeye
 // kopyalanır. Yeni proje kaynağa hiçbir kimlikle bağlı kalmaz; biri değişince öteki değişmez.
 // Çöpteki kayıtlar, sürümler ve işlem geçmişi kopyalanmaz. Ayrı şablon deposu yoktur:
 // "şablon" etiketli projeler seçicide önce gösterilir.
 import { listele, oku, sonSurumler, topluEkle, type YeniKayit } from './komutlar';
 import { DepoHatasi } from './hatalar';
-import type { Dosya, Gorev, Karar, Not, Pano, Prompt, Proje } from './sema';
+import type { Dosya, Gorev, Karar, Not, Pano, Prompt, Proje, Yontem } from './sema';
 import { notBaglariniYenile } from '../tahta/liste';
 import { kucult } from '../projeler/liste';
 
-export type SablonParcasi = 'panolar' | 'kararlar' | 'promptlar' | 'gorevler' | 'notlar' | 'dosyalar';
+export type SablonParcasi = 'panolar' | 'kararlar' | 'promptlar' | 'yontemler' | 'gorevler' | 'notlar' | 'dosyalar';
 
 export const SABLON_PARCALARI: { tur: SablonParcasi; ad: string; ne: string }[] = [
   { tur: 'panolar', ad: 'Tahtalar', ne: 'çizimleriyle' },
   { tur: 'kararlar', ad: 'Kararlar', ne: 'durumlarıyla, K-1’den yeniden numaralı' },
   { tur: 'promptlar', ad: 'Promptlar', ne: 'yalnız son sürüm, v1 olarak' },
+  { tur: 'yontemler', ad: 'Yöntemler', ne: 'yalnız son sürüm, v1 olarak' },
   { tur: 'gorevler', ad: 'Görevler', ne: 'hepsi Yapılacak; kanıt ve bitiş boş' },
   { tur: 'notlar', ad: 'Notlar ve fikirler', ne: '' },
   { tur: 'dosyalar', ad: 'Dosyalar', ne: 'içerik bir kez saklanır' },
 ];
 
 /** Varsayılan seçim: yapı kopyalanır, içerik (not, dosya) kopyalanmaz. */
-export const VARSAYILAN_PARCALAR: SablonParcasi[] = ['panolar', 'kararlar', 'promptlar', 'gorevler'];
+export const VARSAYILAN_PARCALAR: SablonParcasi[] = ['panolar', 'kararlar', 'promptlar', 'yontemler', 'gorevler'];
 
 export const SABLON_ETIKETI = 'şablon';
 export const sablonMu = (p: Pick<Proje, 'etiketler'>) => p.etiketler.some((e) => kucult(e) === kucult(SABLON_ETIKETI));
@@ -35,6 +36,8 @@ export type SablonKaynagi = {
   panolar: Pano[];
   kararlar: Karar[];
   promptlar: Prompt[];
+  /** Eski çağrılar için isteğe bağlı; yoksa yöntem kopyalanmaz. */
+  yontemler?: Yontem[];
   gorevler: Gorev[];
   notlar: Not[];
   dosyalar: Dosya[];
@@ -95,6 +98,16 @@ export function sablonKayitlari(
     }
   }
 
+  if (secili.has('yontemler')) {
+    for (const y of sonSurumler(kaynak.yontemler ?? []).filter((x) => !x.copte)) {
+      kayitlar.push({
+        tur: 'yontemler',
+        id: yeniId(),
+        alanlar: { projeId, baslik: y.baslik, adimlar: y.adimlar, kaynak: y.kaynak, notlar: y.notlar, etiketler: y.etiketler, surumNo: 1, oncekiId: null },
+      });
+    }
+  }
+
   if (secili.has('gorevler')) {
     for (const g of etkin(kaynak.gorevler).sort((a, b) => a.olusturma.localeCompare(b.olusturma))) {
       kayitlar.push({
@@ -116,14 +129,15 @@ export function sablonKayitlari(
 /** Şablon projeden yeni proje oluşturur; hepsi tek işlemde yazılır ya da hiçbiri yazılmaz. Döner: yeni proje. */
 export async function sablondanProje(kaynakId: string, alanlar: ProjeAlanlari, parcalar: Iterable<SablonParcasi>): Promise<Proje> {
   if (!(await oku('projeler', kaynakId))) throw new DepoHatasi('bulunamadi', 'Şablon proje bulunamadı; silinmiş olabilir.');
-  const [panolar, kararlar, promptlar, gorevler, notlar, dosyalar] = await Promise.all([
+  const [panolar, kararlar, promptlar, yontemler, gorevler, notlar, dosyalar] = await Promise.all([
     listele('panolar', kaynakId),
     listele('kararlar', kaynakId),
     listele('promptlar', kaynakId),
+    listele('yontemler', kaynakId),
     listele('gorevler', kaynakId),
     listele('notlar', kaynakId),
     listele('dosyalar', kaynakId),
   ]);
-  const [proje] = await topluEkle(sablonKayitlari({ panolar, kararlar, promptlar, gorevler, notlar, dosyalar }, alanlar, parcalar));
+  const [proje] = await topluEkle(sablonKayitlari({ panolar, kararlar, promptlar, yontemler, gorevler, notlar, dosyalar }, alanlar, parcalar));
   return proje as Proje;
 }
