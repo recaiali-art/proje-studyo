@@ -259,6 +259,10 @@ export function App() {
 
   return (
     <div className="dis">
+      {/* Klavyeyle gelen için ilk durak: menüyü atlayıp çalışma alanına geçer (F12-T04). Adres # ile değişmesin diye düğme. */}
+      <button type="button" className="icerige-gec" onClick={() => document.getElementById('icerik')?.focus()}>
+        İçeriğe geç
+      </button>
       <div className="pencere">
         <nav className="ana-menu" aria-label="Ana menü">
           <div className="logo" aria-hidden="true">
@@ -277,7 +281,7 @@ export function App() {
           </a>
         </nav>
 
-        <main className="calisma">
+        <main className="calisma" id="icerik" tabIndex={-1}>
           <header className="ust">
             {projeId && (
               <a className="geri" href="#/projeler" aria-label="Projelere dön">

@@ -128,11 +128,10 @@ export function TahtaSayfasi({ projeId, panoId, ogeId, onKayit }: Ozellikler) {
   return (
     <>
       <nav className="tahta-sekmeleri" aria-label="Tahtalar">
-        <div className="tahta-sekme-listesi" role="list">
+        <div className="tahta-sekme-listesi">
           {etkin.map((p) => (
             <a
               key={p.id}
-              role="listitem"
               className={`tahta-sekme${p.id === aktif ? ' secili' : ''}`}
               href={`#/p/${projeId}/t/${p.id}`}
               aria-current={p.id === aktif ? 'page' : undefined}

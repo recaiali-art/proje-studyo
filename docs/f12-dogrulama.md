@@ -22,6 +22,26 @@ Bilinen sınır: 1000 öğeli tahtadan çıkarken tahta 0,1 sn'de kalkar, ama Dr
 
 Düzeltme: tarih biçimleri artık bir kez kurulan `Intl.DateTimeFormat` ile yazılıyor ([app/src/tarih.ts](../app/src/tarih.ts)); önce her kartta yeniden kuruluyordu.
 
+## Erişilebilirlik (F12-T04)
+
+Test: [scripts/erisilebilirlik_test.py](../scripts/erisilebilirlik_test.py) (CI'da). axe-core 4.14.1 yalnız testte kullanılır (geliştirme bağımlılığı); uygulamaya ve SBOM'a girmez, uygulama ağa çıkmaz (K-007). Örnek kayıtlarla 24 görünüm taranır: tahta (geniş ve tablet dikey), notlar, açık not, kararlar, görevler, promptlar, sürümler, dosyalar, proje listesi, yedek, ayarlar ve bunların pencereleri (yeni kayıt, düzenle, doldur ve kopyala, şablondan yeni, devir paketi, tahtalar).
+
+İlk tarama (2026-12-06): uygulamanın kendi ekranlarında tek küçük bulgu (tahta sekmelerinde bağlantıya verilen "listitem" rolü). Drawnix araç çubuğunda üç bulgu: tema seçicisinin adı yok (kritik), yakınlaştırma yüzdesi rolsüz bir div (kritik), çizim alanının adı yok (ciddi). Klavyede Drawnix araç düğmeleri Enter/Boşluk ile hiç çalışmıyordu (yalnız fare olayı dinliyor).
+
+Düzeltmeden sonra: **axe bulgusu 0.** Klavye denetimi:
+
+| Denetim | Sonuç |
+|---|---|
+| İlk Tab durağı "İçeriğe geç"; Enter menüyü atlayıp çalışma alanına götürür | geçti |
+| Proje listesi, kararlar, görevler, tahtada her Tab durağında odak görünür (20–26 durak) | geçti |
+| Pencere Enter ile açılır, Tab odağı pencerede tutar, Esc kapatır, odak açan düğmeye döner (F1-T04) | geçti |
+| Drawnix araçları Enter/Boşluk ile seçilir; yakınlaştır, yakınlaştırma menüsü, şekil menüsü klavyeyle açılır | geçti |
+| Çizim alanı adlı ("Çizim alanı") ve Tab ile odaklanır | geçti |
+
+Drawnix düzeltmeleri kaynağa dokunmadan, yalnız [DrawnixTahta.tsx](../app/src/tahta/DrawnixTahta.tsx) sarmalayıcısında ve [drawnix-tema.css](../app/src/tahta/drawnix-tema.css)'te yapıldı (K-004): eksik adlar ve rol eklenir, Enter/Boşluk aynı işaretçi olayına çevrilir, tema seçicisine odak halkası verilir.
+
+Bilinen sınırlar: Drawnix'in tek harf kısayolları (V, T, P…) yalnız fare tahtanın üstündeyken çalışır; çizim ve öğe yerleştirme fare ya da dokunma ister (serbest çizim gibi yola bağlı girişler WCAG 2.1.1'in istisnası). Ekran okuyucuyla gerçek deneme yapılmadı; renk karşıtlığı axe'ın otomatik ölçümüyle sınırlı.
+
 ## Kapat/aç ve kurtarma (F12-T06)
 
 Aynı testte kalıcı tarayıcı profiliyle:

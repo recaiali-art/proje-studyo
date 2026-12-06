@@ -112,6 +112,9 @@ jobs:
       - name: Büyük veri ve kurtarma testi (F12)
         run: python -I scripts/buyuk_veri_test.py app/dist cevrimdisi-sonuc/buyuk-veri
 
+      - name: Erişilebilirlik testi (F12-T04, axe + klavye)
+        run: python -I scripts/erisilebilirlik_test.py app/dist cevrimdisi-sonuc/erisilebilirlik
+
       - name: Test çıktısını sakla
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

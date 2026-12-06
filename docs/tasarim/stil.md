@@ -40,6 +40,7 @@ Yumuşak renk çiftleri (zemin / metin): pembe `#FFE3E9 / #C4163F`, sarı `#FFF3
 - Dokunma hedefleri en az 44 px; menü öğeleri 76 px.
 - Taslaktaki `#F2385A` beyaz metinle 3.83:1 verdiği için küçük yazılarda yetersizdi; vurgu `#E0244A`'ya koyulaştırıldı (4.65:1). Yumuşak renk çiftlerinin hepsi 4.9:1 ve üstü; sarı seçili zeminde koyu metin 11.5:1.
 - Seçim yalnız renkle değil, dolgu + gölge + `aria-current` / `aria-pressed` ile belirtilir.
+- Klavye odağı her denetimde görünür (sarı `--secili` halka). İlk Tab durağı "İçeriğe geç" düğmesidir; yalnız odaktayken görünür. Denetim: `scripts/erisilebilirlik_test.py` (axe + klavye, F12-T04).
 
 ## Açık
 

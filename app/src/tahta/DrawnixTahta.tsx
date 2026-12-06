@@ -1,6 +1,6 @@
 // Drawnix adapter'ı (K-004). Uygulamanın geri kalanı Drawnix'i yalnız bu
 // dosya üzerinden tanır; Drawnix sürümü değişirse uyum burada sağlanır.
-import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
+import { useEffect, useImperativeHandle, useRef, type KeyboardEvent, type Ref } from 'react';
 import { Drawnix } from '@drawnix/drawnix';
 import {
   addSelectedElement,
@@ -112,6 +112,54 @@ export function DrawnixTahta({ deger, onDegis, onUyari, onSecim, komutRef, ilkSe
     },
   }));
 
+  // Erişilebilirlik (F12-T04), Drawnix kaynağına dokunmadan (K-004):
+  // - Tema seçicisinin ve çizim alanının adı yok; ekran okuyucu için ad verilir.
+  // - Yakınlaştırma yüzdesi (menüyü açar) bir div; düğme rolü alır, Tab ile ulaşılır, adı görünen yüzdedir.
+  // Drawnix bunları yeniden çizerse gözlemci yine düzeltir.
+  const kap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const k = kap.current;
+    if (!k) return;
+    const duzelt = () => {
+      for (const s of k.querySelectorAll('.theme-toolbar select:not([aria-label])')) s.setAttribute('aria-label', 'Tahta teması');
+      // Çizim alanı Chrome'da zaten Tab ile odaklanır (kaydırılabilir alan); bu açıkça yazılır ve ad verilir.
+      for (const v of k.querySelectorAll('.viewport-container:not([role])')) {
+        v.setAttribute('role', 'region');
+        v.setAttribute('aria-label', 'Çizim alanı');
+        v.setAttribute('tabindex', '0');
+      }
+      for (const z of k.querySelectorAll('.zoom-menu-trigger:not([role])')) {
+        z.setAttribute('role', 'button');
+        z.setAttribute('tabindex', '0');
+        z.setAttribute('aria-haspopup', 'menu');
+        // Görünen metin "100%"; "Ekrana sığdır" adı onunla çelişir. Ad metinden gelir, title açıklama olur.
+        z.removeAttribute('aria-label');
+      }
+    };
+    duzelt();
+    const gozlem = new MutationObserver(duzelt);
+    gozlem.observe(k, { childList: true, subtree: true });
+    return () => gozlem.disconnect();
+  }, []);
+
+  // Drawnix araç düğmeleri yalnız işaretçi (pointerup) olayını dinler; klavyede Enter/Boşluk
+  // hiçbir şey yapmaz. Sarmalayıcı bu tuşları aynı işaretçi olayına çevirir; araçlar (radyo) da
+  // Enter ya da Boşlukla seçilir. (Drawnix'in tek harf kısayolları yalnız fare tahtanın üstündeyken çalışır.)
+  const klavye = (o: KeyboardEvent<HTMLDivElement>) => {
+    if ((o.key !== 'Enter' && o.key !== ' ') || o.altKey || o.ctrlKey || o.metaKey) return;
+    const h = o.target as HTMLElement;
+    // Araç (radyo) olayları input'u saran label'da dinlenir.
+    const hedef = h.matches('.drawnix input.tool-icon_type_radio')
+      ? h.closest<HTMLElement>('label')
+      : h.closest<HTMLElement>('.drawnix .tool-icon_type_button, .drawnix .zoom-menu-trigger');
+    if (!hedef) return;
+    o.preventDefault();
+    o.stopPropagation();
+    const secenek = { bubbles: true, cancelable: true, pointerType: 'mouse', isPrimary: true, button: 0 };
+    hedef.dispatchEvent(new PointerEvent('pointerdown', secenek));
+    hedef.dispatchEvent(new PointerEvent('pointerup', secenek));
+  };
+
   // Drawnix'in kendi türleri (@plait/*) uygulamaya sızdırılmaz.
   const ozellikler: Record<string, unknown> = {
     value: deger.children,
@@ -132,7 +180,7 @@ export function DrawnixTahta({ deger, onDegis, onUyari, onSecim, komutRef, ilkSe
     },
   };
   return (
-    <div className="ps-tahta">
+    <div className="ps-tahta" ref={kap} onKeyDown={klavye}>
       <Drawnix {...ozellikler} />
     </div>
   );
