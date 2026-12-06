@@ -47,8 +47,10 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F4 Windows denemesi** (2026-12-06, PR #29 birleşti): Farklı kaydet / Aç, PNG dışa aktarma ve internetsiz görsel Ali'nin Windows Chrome'unda geçti; "Aç"ta .drawnix olmayan dosya artık Türkçe uyarı verir ([F4 doğrulama](docs/f4-dogrulama.md)).
 
-- **F4-T06 düğümü nota bağlama** (2026-12-06, PR; kullanıcı önerilen işi seçti): seçili tahta öğesi nota bağlanır (var olan not ya da öğe metninden yeni not), notta "Tahtada" bağlantısı. Bağ öğede `paftaNot` alanında durur, Drawnix'e yama yok; Plait'in seçimi korumak için tanıdığı `plait-board-attached` sınıfı adapter'da adlandırıldı. 96 birim testi ve `scripts/notbagi_test.py` bulutta geçti.
+- **F4-T06 düğümü nota bağlama** (2026-12-06, PR #30 birleşti; kullanıcı önerilen işi seçti): seçili tahta öğesi nota bağlanır (var olan not ya da öğe metninden yeni not), notta "Tahtada" bağlantısı. Bağ öğede `paftaNot` alanında durur, Drawnix'e yama yok; Plait'in seçimi korumak için tanıdığı `plait-board-attached` sınıfı adapter'da adlandırıldı. 96 birim testi ve `scripts/notbagi_test.py` bulutta geçti.
+
+- **F4 kabul edildi (2026-12-06).** F4-T06 PR #30 birleşti. Ali Android tablette iki parmakla yakınlaştırma ve Türkçe klavyeyle metin denemesini yaptı, çalışıyor; Windows denemesi önceden geçmişti ([F4 doğrulama](docs/f4-dogrulama.md)). T08 Mermaid ve JPG/SVG kapsam dışı.
 
 ## Sıradaki iş
 
-F4-T06 PR'ının birleşmesi; F4 kabulü için Ali'nin Android tablet denemesi (iki parmak zoom, Türkçe klavye). Sonraki iş kullanıcıya sorulur (Markdown not, F9 görev/aşama, F7 değişken doldurma, F10 şablon/devir, F12 kararlılık; koyu tema ve Mermaid kararları).
+F4 tamam. Sonraki iş kullanıcıya sorulur (Markdown not, F9 görev/aşama, F7 değişken doldurma, F10 şablon/devir, F12 kararlılık; koyu tema ve Mermaid kararları).
