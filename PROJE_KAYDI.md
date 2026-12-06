@@ -65,6 +65,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F10-T01 şablondan proje** (2026-12-06, PR): ayrı şablon deposu yok; var olan proje şablon olur ("şablon" etiketliler önce). Seçilen parçalar yeni kimliklerle tek işlemde kopyalanır, görevler sıfırlanır, sürüm/çöp/geçmiş gelmez. Birim testleri ve `scripts/sablon_test.py` bulutta geçti.
 
+- **F10 kabul edildi (2026-12-06).** Şablon PR #36 birleşti. Kullanıcı kendi cihazında devir paketini indirdi ve şablondan proje açtı: kararlar ve görevler (Yapılacak) yeni projede göründü, yeni projede yapılan değişiklik şablonu değiştirmedi.
+
 ## Sıradaki iş
 
-F10 şablon PR'ının birleşmesi; ardından F10 kabulü (Ali kendi cihazında devir paketi ve şablondan proje dener). Sonrası kullanıcıya sorulur (F12 kararlılık, F7 yöntem; koyu tema ve Mermaid kararları).
+Sonraki iş kullanıcıya sorulur (F12 kararlılık, F7 yöntem; koyu tema ve Mermaid kararları).
