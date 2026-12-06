@@ -1,12 +1,14 @@
 // Fikir ve notlar (F5): projenin fikir havuzu ve notları.
 // Ekle, düzenle, ara, Fikir/Not filtresi; silme önce çöpe, çöpten geri al ya da kalıcı sil.
 // Metin düz yazı olarak saklanır ve satır sonlarıyla gösterilir (Markdown işlenmez).
+// Tahtada bir öğeye bağlı notun kartında "Tahtada" bağlantısı çıkar (F4-T06); #/p/<proje>/notlar/<not> notu açar.
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ekle, guncelle, kaliciSil, listele } from '../cekirdek/komutlar';
 import { hataCevir } from '../cekirdek/hatalar';
 import type { Not, NotTuru } from '../cekirdek/sema';
 import { etiketCoz } from '../projeler/liste';
 import { notSayilari, notSuz, type NotFiltresi } from './liste';
+import { notBaglari, type NotBagi } from '../tahta/liste';
 
 const FILTRELER: { deger: NotFiltresi; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
@@ -22,8 +24,11 @@ const zamanYaz = (iso: string) =>
 
 type Form = { kayit: Not | null; tur: NotTuru; baslik: string; govde: string; etiketler: string };
 
-export function NotlarEkrani({ projeId }: { projeId: string }) {
+export function NotlarEkrani({ projeId, notId }: { projeId: string; notId?: string }) {
   const [notlar, setNotlar] = useState<Not[] | null>(null);
+  const [baglar, setBaglar] = useState<Map<string, NotBagi[]>>(new Map());
+  const [vurgulu, setVurgulu] = useState<string | null>(null);
+  const acilan = useRef<string | null>(null);
   const [arama, setArama] = useState('');
   const [filtre, setFiltre] = useState<NotFiltresi>('tumu');
   const [hata, setHata] = useState<string | null>(null);
@@ -37,8 +42,30 @@ export function NotlarEkrani({ projeId }: { projeId: string }) {
     listele('notlar', projeId)
       .then(setNotlar)
       .catch((h) => setHata(hataCevir(h).message));
+    listele('panolar', projeId)
+      .then((p) => setBaglar(notBaglari(p)))
+      .catch(() => undefined);
   }, [projeId]);
   useEffect(yukle, [yukle]);
+
+  // Adresle gelinen notu (ör. tahtadaki "Notu aç") bir kez aç ve kartını göster.
+  useEffect(() => {
+    if (!notId || !notlar || acilan.current === notId) return;
+    acilan.current = notId;
+    const n = notlar.find((k) => k.id === notId);
+    if (!n) {
+      setHata('Not bulunamadı; kalıcı silinmiş olabilir.');
+      return;
+    }
+    setArama('');
+    setVurgulu(n.id);
+    if (n.copte) setFiltre('cop');
+    else {
+      setFiltre('tumu');
+      formAc(n);
+    }
+    window.setTimeout(() => document.querySelector(`[data-not-id="${n.id}"]`)?.scrollIntoView({ block: 'center' }), 0);
+  }, [notId, notlar]);
 
   useEffect(() => {
     const d = formPenceresi.current;
@@ -152,7 +179,7 @@ export function NotlarEkrani({ projeId }: { projeId: string }) {
 
       <ul className="proje-listesi not-listesi">
         {gorunen.map((n) => (
-          <li key={n.id} className="proje-kart not-kart" data-not-id={n.id}>
+          <li key={n.id} className={`proje-kart not-kart${vurgulu === n.id ? ' vurgulu' : ''}`} data-not-id={n.id}>
             <div className="proje-ust">
               <h2>{n.baslik}</h2>
               <span className={`rozet tur-${n.tur}`}>{TUR_ADI[n.tur]}</span>
@@ -162,6 +189,18 @@ export function NotlarEkrani({ projeId }: { projeId: string }) {
               <ul className="etiketler" aria-label="Etiketler">
                 {n.etiketler.map((e) => (
                   <li key={e}>{e}</li>
+                ))}
+              </ul>
+            )}
+            {baglar.get(n.id) && (
+              <ul className="not-tahtada" aria-label="Tahtada">
+                {baglar.get(n.id)!.slice(0, 3).map((b) => (
+                  <li key={b.panoId + b.ogeId}>
+                    <a href={`#/p/${projeId}/t/${b.panoId}/o/${b.ogeId}`}>
+                      Tahtada: {b.panoAd}
+                      {b.ogeMetni && <span className="ince"> · {b.ogeMetni.slice(0, 60)}</span>}
+                    </a>
+                  </li>
                 ))}
               </ul>
             )}

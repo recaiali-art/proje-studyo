@@ -971,3 +971,106 @@ a.rozet {
   text-align: right;
   overflow-wrap: anywhere;
 }
+
+/* Tahtada seçili öğenin notu (F4-T06): sol altta yüzen şerit, Drawnix çubuklarıyla çakışmaz. */
+.not-bagi {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 4;
+  max-width: min(560px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: var(--yuzey);
+  color: var(--metin);
+  box-shadow: var(--golge-yukselmis);
+  font-size: 14px;
+}
+.not-bagi:has(> button:only-child) {
+  padding-left: 6px;
+}
+.not-bagi-metin {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.not-bagi :is(button, a.dugme) {
+  flex: 0 0 auto;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yuzey-calisma);
+  color: var(--metin);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.not-bagi :is(button, a.dugme):focus-visible,
+.not-secici-liste button:focus-visible {
+  outline: 3px solid var(--secili);
+  outline-offset: 2px;
+}
+.not-bagi-uyari {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 72px;
+  z-index: 4;
+}
+.not-secici {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.not-secici .ipucu {
+  margin: 0;
+}
+.not-secici-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: min(50vh, 360px);
+  overflow-y: auto;
+  display: grid;
+  gap: 6px;
+}
+.not-secici-liste button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap-kucuk);
+  background: var(--yuzey);
+  color: var(--metin);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.not-secici-liste button.yeni {
+  border-style: dashed;
+  color: var(--vurgu-metin);
+}
+.not-tahtada {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.not-tahtada a {
+  color: var(--yumusak-mavi-metin);
+}
+.not-kart.vurgulu {
+  outline: 3px solid var(--secili);
+  outline-offset: 2px;
+}
+.not-secici .arama {
+  flex: none;
+}

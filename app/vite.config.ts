@@ -62,6 +62,8 @@ export default defineConfig({
       '@drawnix/drawnix': join(drawnix, 'packages/drawnix/src/index.ts'),
       '@plait-board/react-board': join(drawnix, 'packages/react-board/src/index.ts'),
       '@plait-board/react-text': join(drawnix, 'packages/react-text/src/index.ts'),
+      // Adapter (DrawnixTahta.tsx) seçim ve not bağı için Drawnix'in kullandığı aynı @plait/core kopyasını kullanır.
+      '@plait/core': join(drawnix, 'node_modules/@plait/core/fesm2022/plait-core.mjs'),
     },
     dedupe: ['react', 'react-dom'],
   },

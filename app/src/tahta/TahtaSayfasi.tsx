@@ -20,9 +20,9 @@ function haberVer(p: Pano) {
   k.close();
 }
 
-type Ozellikler = { projeId: string; panoId: string | null; onKayit: (k: Kayit) => void };
+type Ozellikler = { projeId: string; panoId: string | null; ogeId?: string; onKayit: (k: Kayit) => void };
 
-export function TahtaSayfasi({ projeId, panoId, onKayit }: Ozellikler) {
+export function TahtaSayfasi({ projeId, panoId, ogeId, onKayit }: Ozellikler) {
   const [panolar, setPanolar] = useState<Pano[] | null>(null);
   const [aktif, setAktif] = useState<string | null>(null);
   const [hata, setHata] = useState<string | null>(null);
@@ -159,7 +159,7 @@ export function TahtaSayfasi({ projeId, panoId, onKayit }: Ozellikler) {
         </div>
       )}
 
-      <TahtaEkrani key={aktif} projeId={projeId} panoId={aktif} onKayit={onKayit} />
+      <TahtaEkrani key={aktif} projeId={projeId} panoId={aktif} onKayit={onKayit} ogeId={aktif === panoId ? ogeId : undefined} />
 
       <dialog ref={yonetimPenceresi} className="pencere-kutu" onClose={() => setYonetim(false)} aria-labelledby="tahtalar-baslik">
         {yonetim && (

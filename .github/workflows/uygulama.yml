@@ -94,6 +94,9 @@ jobs:
       - name: Tahta kabul testi (F4)
         run: python -I scripts/tahta_kabul_test.py app/dist cevrimdisi-sonuc/tahta-kabul
 
+      - name: Nota bağlama testi (F4-T06)
+        run: python -I scripts/notbagi_test.py app/dist cevrimdisi-sonuc/notbagi
+
       - name: Test çıktısını sakla
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
