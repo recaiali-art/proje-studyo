@@ -1,6 +1,6 @@
 # F12 kararlılık doğrulaması
 
-F12 üç parçada yürür (kullanıcı seçimi, 2026-12-06): 1) büyük veri ve kurtarma (T05, T06), 2) erişilebilirlik (T04), 3) toplu kabul raporu (T01, T02, T07, T08) ve cihaz denemesi (T03). Bu belge her parça birleştikçe güncellenir.
+F12 üç parçada yürür (kullanıcı seçimi, 2026-12-06): 1) büyük veri ve kurtarma (T05, T06), 2) erişilebilirlik (T04), 3) toplu kabul raporu (T01, T02, T07, T08) ve cihaz denemesi (T03). Üç parça da birleşti ve F12 kabul edildi.
 
 ## Büyük veri (F12-T05)
 
@@ -92,4 +92,13 @@ Her tarayıcı testi yerel adres dışındaki her isteği engeller ve kaydeder (
 - Güvenlik (`npm audit`, 2026-12-06): uygulamaya giren bağımlılıklarda (app ve vendor/drawnix, `--omit=dev`) açık **0**.
 - Geliştirme aracında bir "yüksek" bulgu: vite 8.0.16 (geliştirme sunucusu ve launch-editor; GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22 ve üç launch-editor kaydı). Yalnız `npm run dev` sunucusunu etkiler; dağıtılan `dist` ve kullanıcı cihazı etkilenmez. Kritik açık yok. Düzeltme: vite 8.4.1'e yükseltildi (ayrı PR, kullanıcı seçimi); ardından `npm audit` tüm bağımlılıklarda 0, SBOM değişmedi, tüm testler geçti.
 
-Kalan: T03 gerçek cihaz denemesi (Windows Chrome ve Android tablet).
+## Cihaz denemesi (F12-T03)
+
+2026-12-06, kullanıcı kendi cihazlarında, Pages'teki güncel sürümle. Sonuç: **hepsi tamam.**
+
+| Cihaz | Denenen | Sonuç |
+|---|---|---|
+| Windows, Chrome (kurulu PWA) | Tab ile "İçeriğe geç"; klavyeyle Şekil menüsü aç/kapat; Wi-Fi kapalı açılış, not ekleme, yedek indirme | tamam |
+| Android tablet, Chrome (kurulu PWA) | Dik ve yatayda taşma yok; dokunmayla çizim, iki parmakla yakınlaştırma; Türkçe klavye (ı, ğ, ş) ve klavye açıkken alan görünür; öğe ekleyip başka uygulamaya geçme ve kapatma sonrası öğe yerinde; uçak modunda açılış ve yedek | tamam |
+
+**F12 kabul edildi (2026-12-06).**
