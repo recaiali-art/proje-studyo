@@ -69,8 +69,9 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 
 - **F12 büyük veri ve kurtarma** (2026-12-06, PR #38 birleşti; kullanıcı F12'yi ve önce bu parçayı seçti): `scripts/buyuk_veri_test.py` (T05, T06), arka plana geçişte tahta kaydı, tarih biçimleyici önbelleği. Ölçümler [F12 doğrulama](docs/f12-dogrulama.md). Bilinen sınır: 1000 öğeli tahtadan çıkış 1,5–2,5 sn (Drawnix, K-004).
 - **F12 erişilebilirlik** (2026-12-06, PR #39 birleşti): `scripts/erisilebilirlik_test.py` (T04, F1-T04), axe-core yalnız testte; axe bulgusu 0. "İçeriğe geç" düğmesi; Drawnix araç çubuğu sarmalayıcıda klavyeye açıldı (K-004 korunur). Bilinen sınırlar [F12 doğrulama](docs/f12-dogrulama.md).
-- **F12 toplu kabul raporu** (2026-12-06, PR): T01, T02, T07, T08 geçti ([F12 doğrulama](docs/f12-dogrulama.md)); `cevrimdisi_test.py` internetsiz bölüm ve dönüşüm adımıyla genişledi. Uygulamada güvenlik açığı 0; vite (yalnız geliştirme) yüksek bulgu.
+- **F12 toplu kabul raporu** (2026-12-06, PR #40 birleşti): T01, T02, T07, T08 geçti ([F12 doğrulama](docs/f12-dogrulama.md)); `cevrimdisi_test.py` internetsiz bölüm ve dönüşüm adımıyla genişledi. Uygulamada güvenlik açığı 0; vite (yalnız geliştirme) yüksek bulgu. vite 8.4.1'e yükseltildi (PR #41 birleşti).
+- **F12 kabul edildi (2026-12-06).** Kullanıcı Windows Chrome ve Android tablette cihaz denemesini (T03) yaptı, hepsi tamam: İçeriğe geç ve klavyeyle şekil menüsü, internetsiz açılış + not + yedek indirme, tablette dik/yatay taşma yok, dokunmayla çizim ve iki parmakla yakınlaştırma, Türkçe klavye, başka uygulamaya geçip kapatınca tahta öğesi korundu, uçak modunda açılış ve yedek.
 
 ## Sıradaki iş
 
-F12 kabul raporu PR'ının birleşmesi; sonra Ali'nin cihaz denemesi (T03) ve F12 kabulü. vite 8.4.1 güncelleme PR'ı (Ali seçti) birleşmeyi bekliyor.
+F12 kabul kaydı PR'ının birleşmesi. Sonraki iş Ali'ye seçim kartıyla sorulur; açık kalanlar: F1 (koyu tema kararı, kabuktaki "Pafta · F4" rozeti), Mermaid kararı, F7 yöntem kartları.
