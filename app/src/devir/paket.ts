@@ -12,6 +12,7 @@ import { DURUM_ADI as SURUM_DURUMU, sonYayin, surumKarsilastir } from '../suruml
 import { ASAMASIZ, asamaOzeti, DURUM_ADI as GOREV_DURUMU } from '../gorevler/liste';
 import { YEDEK_SINIRI } from '../cekirdek/yedek';
 import { zipYaz } from '../yedek/zip';
+import { dosyaTuru } from '../dosyalar/liste';
 
 export const DEVIR_BICIMI = 'pafta-devir';
 export const DEVIR_SURUMU = 1;
@@ -59,6 +60,71 @@ export function dahilMi(d: Pick<Dosya, 'id' | 'ad'>, secim: DosyaSecimi): boolea
 export function kayitliSecim(deger: unknown): DosyaSecimi {
   if (typeof deger !== 'object' || deger === null || Array.isArray(deger)) return {};
   return Object.fromEntries(Object.entries(deger).filter(([, v]) => typeof v === 'boolean')) as DosyaSecimi;
+}
+
+// ---- Hassas içerik taraması (rapor T02) --------------------------------------
+// Dosya adı süzgeci yetmez: normal adlı bir not ya da metin dosyası da sır taşıyabilir.
+// Pakete girecek metinler bilinen anahtar biçimlerine ve "parola: …" atamalarına karşı taranır.
+// Bulunan değer gösterilmez, yalnız yeri ve türü söylenir. Uyarıdır, paketi engellemez;
+// her sırrı yakaladığı garanti edilmez.
+
+const HASSAS_KALIPLAR: { tur: string; kalip: RegExp }[] = [
+  { tur: 'özel anahtar', kalip: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
+  {
+    tur: 'API anahtarı',
+    kalip: /(^|[^A-Za-z0-9])(sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[abprs]-[A-Za-z0-9-]{10,})/,
+  },
+  { tur: 'GitHub token', kalip: /(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})/ },
+  { tur: 'oturum belirteci (JWT)', kalip: /eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/ },
+  {
+    tur: 'parola ya da anahtar ataması',
+    kalip: /(password|passwd|parola|şifre|sifre|secret|token|api[_-]?key)["']?\s*[:=]\s*["']?[^\s"']{6,}/i,
+  },
+];
+
+/** Metinde bulunan hassas içerik türleri (yoksa boş). */
+export function hassasTurler(metin: string): string[] {
+  return HASSAS_KALIPLAR.filter((k) => k.kalip.test(metin)).map((k) => k.tur);
+}
+
+export type HassasBulgu = { yer: string; turler: string[] };
+
+/**
+ * Pakete girecek kayıtları ve seçilen metin dosyalarını tarar. dosyaMetinleri: dosya kimliği → metin
+ * (yalnız okunabilen metin dosyaları; görseller ve ikili dosyalar taranmaz).
+ */
+export function hassasIcerikBul(v: DevirVerisi, dosyaMetinleri: Map<string, string>): HassasBulgu[] {
+  const e = etkinler(v);
+  const yerler: [string, string][] = [
+    [`Proje açıklaması`, v.proje.aciklama],
+    ...e.notlar.map((n): [string, string] => [`Not “${n.baslik}”`, `${n.baslik}\n${n.govde}`]),
+    ...e.kararlar.map((k): [string, string] => [`Karar ${kararAdi(k)}`, `${k.baglam}\n${k.karar}\n${k.etkiler}`]),
+    ...e.gorevler.map((g): [string, string] => [`Görev “${g.baslik}”`, `${g.aciklama}\n${g.kanit}`]),
+    ...e.promptlar.map((p): [string, string] => [`Prompt “${p.baslik}”`, `${p.govde}\n${p.notlar}`]),
+    ...e.yontemler.map((y): [string, string] => [`Yöntem “${y.baslik}”`, `${y.adimlar}\n${y.kaynak}\n${y.notlar}`]),
+    ...e.surumler.map((s): [string, string] => [`Sürüm ${s.surum}`, `${s.ozet}\n${s.commit}`]),
+    ...e.dosyalar
+      .filter((d) => dosyaMetinleri.has(d.id))
+      .map((d): [string, string] => [`Dosya “${d.ad}”`, dosyaMetinleri.get(d.id)!]),
+  ];
+  return yerler.flatMap(([yer, metin]) => {
+    const turler = hassasTurler(metin);
+    return turler.length ? [{ yer, turler }] : [];
+  });
+}
+
+/** Taranan metin dosyası sınırı; daha büyükleri yalnız ad süzgecinden geçer. */
+export const TARAMA_SINIRI = 1024 * 1024;
+
+/** Seçilen metin dosyalarını okuyup hassasIcerikBul'u çalıştırır. */
+export async function hassasIcerikTara(v: DevirVerisi, dahil: Set<string>): Promise<HassasBulgu[]> {
+  const metinler = new Map<string, string>();
+  const cozucu = new TextDecoder('utf-8');
+  for (const d of v.dosyalar) {
+    if (d.copte || !dahil.has(d.id) || d.boyut > TARAMA_SINIRI || dosyaTuru(d) !== 'metin') continue;
+    metinler.set(d.id, cozucu.decode(await dosyaBaytlari(d.sha256)));
+  }
+  return hassasIcerikBul(v, metinler);
 }
 
 // ---- Adlar ---------------------------------------------------------------

@@ -10,6 +10,8 @@ import {
   devirVerisiOku,
   gizliOlabilir,
   guvenliAd,
+  hassasIcerikTara,
+  hassasTurler,
   kayitliSecim,
   tekilAdlar,
   type DevirManifesti,
@@ -140,5 +142,53 @@ describe('F10 devir paketi', () => {
     const g = await ac((await devirOlustur(await devirVerisiOku(p.id), new Set())).veri);
     expect(coz(g.get('kararlar.md')!)).toContain('Kayıtlı karar yok.');
     expect(coz(g.get('yeni-sohbet-promptu.md')!)).toContain('Sıradaki işler:\n- Yok');
+  });
+});
+
+// Rapor T02: ad süzgecinin kaçırdığı, normal adlı kayıt ve dosyalardaki sırlar.
+// Örnek sırlar belge kontrolüne takılmasın diye çalışırken birleştirilir; hiçbiri gerçek değildir.
+const sahte = {
+  anthropic: 'sk-' + 'ant-' + 'x'.repeat(32),
+  github: 'gh' + 'p_' + 'A'.repeat(36),
+  ozel: '-----BEGIN ' + 'OPENSSH PRIVATE' + ' KEY-----',
+};
+
+describe('T02 hassas içerik taraması', () => {
+  it('bilinen anahtar biçimlerini ve parola atamalarını tanır', () => {
+    expect(hassasTurler(`anahtar ${sahte.anthropic} burada`)).toEqual(['API anahtarı']);
+    expect(hassasTurler(`push için ${sahte.github}`)).toEqual(['GitHub token']);
+    expect(hassasTurler(sahte.ozel)).toEqual(['özel anahtar']);
+    expect(hassasTurler('DB_PASSWORD=Gizli1234')).toEqual(['parola ya da anahtar ataması']);
+    expect(hassasTurler('şifre: kedi2024!')).toEqual(['parola ya da anahtar ataması']);
+  });
+
+  it('sıradan metinde uyarmaz', () => {
+    for (const metin of [
+      'Parola alanı en az 8 karakter olmalı.',
+      'Token sınırı için bkz. ayarlar',
+      'task-manager ve desk-lamp adları',
+      'Şifre sıfırlama ekranı tasarlanacak',
+    ])
+      expect(hassasTurler(metin), metin).toEqual([]);
+  });
+
+  it('pakete girecek kayıtları ve seçilen metin dosyalarını tarar, değeri değil yeri söyler', async () => {
+    const p = await ekle('projeler', { ad: 'Tarama', aciklama: '', durum: 'aktif', etiketler: [] });
+    await ekle('notlar', { projeId: p.id, tur: 'not', baslik: 'Kurulum', govde: `API: ${sahte.anthropic}`, etiketler: [] });
+    await ekle('notlar', { projeId: p.id, tur: 'not', baslik: 'Temiz', govde: 'Bugün tahtayı düzenledim.', etiketler: [] });
+    const cop = await ekle('notlar', { projeId: p.id, tur: 'not', baslik: 'Çöpte', govde: sahte.github, etiketler: [] });
+    await guncelle('notlar', cop.id, cop.rev, { copte: true });
+    const dosya = await dosyaEkle(p.id, { ad: 'ayarlar.txt', mime: 'text/plain', veri: kodla(`token = ${sahte.github}`) });
+    const gorsel = await dosyaEkle(p.id, { ad: 'ekran.png', mime: 'image/png', veri: kodla(sahte.ozel) });
+
+    const v = await devirVerisiOku(p.id);
+    const hepsi = await hassasIcerikTara(v, new Set([dosya.id, gorsel.id]));
+    expect(hepsi.map((b) => b.yer)).toEqual(['Not “Kurulum”', 'Dosya “ayarlar.txt”']);
+    expect(JSON.stringify(hepsi)).not.toContain(sahte.anthropic);
+    expect(hepsi[1].turler).toContain('GitHub token');
+
+    // Dışarıda bırakılan dosya taranmaz.
+    const secimsiz = await hassasIcerikTara(v, new Set());
+    expect(secimsiz.map((b) => b.yer)).toEqual(['Not “Kurulum”']);
   });
 });

@@ -128,6 +128,8 @@ with sync_playwright() as p:
     png_kutu = kutu.get_by_label(re.compile(r"^kabul\.png"))
     adim("F10-T03_gizli_varsayilan_disarida",
          not env_kutu.is_checked() and png_kutu.is_checked() and kutu.locator("[data-gizli]").count() == 1)
+    sayfa.wait_for_timeout(300)
+    adim("T02_hassas_uyari_yok", kutu.locator("[data-devir-hassas]").count() == 0)
     sayfa.screenshot(path=str(CIKTI / "1-devir-penceresi.png"))
 
     with sayfa.expect_download() as bilgi:
@@ -159,6 +161,14 @@ with sync_playwright() as p:
 
     # Seçim projede hatırlanır: .env bilerek eklenir, pencere yeniden açılınca seçili kalır.
     env_kutu.check()
+    # Rapor T02: seçilen metin dosyasındaki "TOKEN=…" ataması uyarılır; değer gösterilmez.
+    hassas = kutu.locator("[data-devir-hassas]")
+    hassas.wait_for()
+    hassas_metin = hassas.inner_text()
+    adim("T02_hassas_uyari_dosya",
+         "Dosya “.env”" in hassas_metin and "parola ya da anahtar ataması" in hassas_metin and "cok-gizli" not in hassas_metin,
+         hassas_metin[:200])
+    sayfa.screenshot(path=str(CIKTI / "3-hassas-uyari.png"))
     with sayfa.expect_download() as bilgi2:
         kutu.get_by_role("button", name="Paketi indir").click()
     yol2 = CIKTI / ("2-" + bilgi2.value.suggested_filename)
