@@ -11,9 +11,20 @@
     <link rel="icon" href="./favicon.ico" sizes="32x32" />
     <link rel="icon" href="./ikon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./ikon-180.png" />
+    <style>
+      /* Uygulama yüklenemezse (ör. eski önbellek) beyaz ekran yerine yardım görünür; React çizince bu içerik silinir. */
+      .acilis-yedegi { max-width: 520px; margin: 15vh auto; padding: 0 24px; font-family: system-ui, sans-serif; line-height: 1.5; opacity: 0; animation: acilis-yedegi-goster 0s 6s forwards; }
+      @keyframes acilis-yedegi-goster { to { opacity: 1; } }
+    </style>
   </head>
   <body>
-    <div id="kok"></div>
+    <div id="kok">
+      <div class="acilis-yedegi" role="alert">
+        <h1>Pafta açılamadı</h1>
+        <p>Verilerin yerinde. Ctrl+Shift+R ile sayfayı yenile; tablette uygulamayı kapatıp yeniden aç.</p>
+        <p>Düzelmezse F12 → Console ekranındaki hatayı paylaş.</p>
+      </div>
+    </div>
     <noscript>Pafta için JavaScript gerekir.</noscript>
     <script type="module" src="./src/main.tsx"></script>
   </body>

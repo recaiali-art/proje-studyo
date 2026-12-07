@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-07
 
+- **Açılışta beyaz ekran düzeltmesi:** art arda yayın olunca kurulu uygulama bazen beyaz ekranda kalıyordu. Neden: servis çalışanı yeni sürümü önbelleğe alırken tarayıcının HTTP önbelleğindeki (Pages 10 dk tutar) eski `index.html`'i alıyordu; bu sayfa yeni sürümde olmayan JS dosyasını istiyordu. Artık önbelleğe alma HTTP önbelleğini atlar (`cache: 'reload'`) ve `index.html`'in istediği dosyalar listede yoksa kurulum durur, eski sürüm çalışmaya devam eder. Ayrıca **hata sınırı**: bir ekran çizilirken hata çıkarsa tüm uygulama beyaz kalmaz, "Bu ekran açılamadı" kartı ve "Yeniden yükle / Proje listesine dön" çıkar; uygulama hiç yüklenemezse 6 sn sonra yardım metni görünür. Veriler (IndexedDB) etkilenmez. Yeni tarayıcı testi `scripts/guncelleme_test.py` CI'da; eski servis çalışanında başarısız.
+
 - Dış geliştirici raporundaki (V1.0) ilk düzeltmeler (kullanıcı seçti):
   - **Sekmeler arası güncelleme uyarısı** (T01): Pafta iki sekmede açıkken biri yeni veritabanı sürümüyle açılırsa eski sekmede "Bu sekme artık kaydedemez; sayfayı yenile" şeridi ve Yenile düğmesi çıkar. Eski sürümlü bir sekme yükseltmeyi bekletirse yeni sekme "o sekmeyi kapat" der; sekme kapanınca güncelleme kendiliğinden sürer. Birim testi `app/test/vtdurumu.test.ts`.
   - **Devir paketinde hassas içerik uyarısı** (T02): dosya adı süzgecine ek olarak pakete girecek notlar, kararlar, görevler, promptlar, yöntemler, sürümler ve seçilen metin dosyaları (1 MiB'a kadar) bilinen anahtar biçimleri (API anahtarı, GitHub token, özel anahtar, JWT) ve "parola: …" atamaları için taranır. Bulunan yer ve tür pencerede listelenir, değer gösterilmez; paketi engellemez. Birim testi `app/test/devir.test.ts`.

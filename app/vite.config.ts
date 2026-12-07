@@ -27,8 +27,27 @@ function servisCalisani(): Plugin {
       const kod = `// Otomatik üretildi: proje-studyo servis çalışanı
 const SURUM = 'proje-studyo-${surum}';
 const DOSYALAR = ${JSON.stringify(dosyalar)};
+// cache: 'reload' tarayıcının HTTP önbelleğini atlar. Pages HTML'i 10 dk önbellekte tutar;
+// atlanmazsa art arda yayında eski index.html yeni önbelleğe girer, artık olmayan JS'i ister
+// ve uygulama beyaz ekranda kalır. Ayrıca index.html'in istediği her dosya listede olmalı;
+// değilse kurulum başarısız sayılır ve çalışan eski sürüm yerinde kalır.
 self.addEventListener('install', (o) => {
-  o.waitUntil(caches.open(SURUM).then((c) => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
+  o.waitUntil(
+    caches.open(SURUM)
+      .then((c) =>
+        c.addAll(DOSYALAR.map((d) => new Request(d, { cache: 'reload' })))
+          .then(() => c.match('./'))
+          .then((y) => y.text())
+          .then((html) => {
+            const eksik = [...html.matchAll(/(?:src|href)="\\.\\/(assets\\/[^"]+)"/g)]
+              .map((e) => './' + e[1])
+              .filter((d) => !DOSYALAR.includes(d));
+            if (eksik.length) throw new Error('index.html bu sürüme ait değil: ' + eksik.join(', '));
+          })
+          .catch((h) => caches.delete(SURUM).then(() => { throw h; }))
+      )
+      .then(() => self.skipWaiting())
+  );
 });
 self.addEventListener('activate', (o) => {
   o.waitUntil(
