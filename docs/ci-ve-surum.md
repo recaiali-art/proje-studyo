@@ -6,6 +6,16 @@ F0 sonrasında doğrulanan Node/npm sürümleri ve kilit dosyasıyla kurulum, li
 
 Test ve yayın işleri ayrılır. Ana dala yazma, Pages yayını, masaüstü paketi veya otomatik merge bu PR'ın kapsamı değildir. Sonraki yayın için lisans, güvenlik, F0/aşama kabulü ve geri dönüş planı gerekir. Public repo tüm GitHub hizmetlerinde sınırsız kota anlamına gelmez; iş akışı kurulurken güncel plan ve kullanım ayrıca doğrulanır.
 
+## Sürüm numarası
+
+Tek sürüm numarası vardır: `app/package.json` içindeki `version` (anlamsal sürüm, `ana.küçük.yama`). Ayarlar → Pafta hakkında ekranında "Sürüm" olarak görünür; yanındaki "Derleme" commit'in kısa kodudur. Kural:
+
+- Veri biçimini bozan ya da yedek uyumunu kesen değişiklik ana sayıyı artırır (eski yedekler yine açılabilmeli, K-005).
+- Yeni bölüm ya da özellik küçük sayıyı, yalnız düzeltme yama sayısını artırır.
+- Yayına hazır olmayan sürüm `-rc.N` eki taşır. V1 kapsamı tamamlandı ama ürün sahibi henüz "1.0.0" yayını demedi: şu an `1.0.0-rc.1`.
+- Numara değişince `CHANGELOG.md` içindeki "Yayımlanmamış" başlığı o numarayla kapanır. Pages adresi her zaman main'deki son sürümü yayınlar; numara yalnız izleme içindir.
+- IndexedDB şema sürümü (`app/src/cekirdek/vt.ts` `SURUM`) ve yedek biçimi ayrı sayılardır; uygulama sürümüyle karıştırılmaz.
+
 ## 2026-12-01 yerel doğrulama
 
 Referans kaynağın ayrı deney kopyasında kurulum, build, lint, format ve 29 birim testi geçti. Bu repoya uygulama kodu veya CI eklenmedi. Ortam ve açık güvenlik bulguları [F0 kaydında](f0-dogrulama.md). Kullanıcının genel birleştirme yetkisi mevcut; ürün yayını ayrıca yetkilendirilmelidir.
