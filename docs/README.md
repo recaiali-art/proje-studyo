@@ -22,7 +22,7 @@ Güncel bilgi tarihsel paketten önce okunur. Öneri, onay ve test sonucu ayrı 
 | [F0 internetsiz açılış kanıtı](kanit/f0-cevrimdisi-2026-12-03.json) | 2026-12-03 PWA testi sonuçları |
 | [Drawnix yamaları](yamalar/README.md) | Kaynağa dokunmadan uygulanan numaralı yamalar |
 | [F0 güvenlik kanıtı](kanit/f0-guvenlik-2026-12-03.json) | 2026-12-03 Node 20 ve yama 0001 sonuçları |
-| [CI ve sürüm](ci-ve-surum.md) | Henüz kurulmamış altyapı planı |
+| [CI ve sürüm](ci-ve-surum.md) | CI kontrolleri, Pages yayını ve sürüm numarası kuralı |
 
 ## V1.0 tarihsel başlangıç belgeleri
 
