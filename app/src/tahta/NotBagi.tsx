@@ -5,7 +5,7 @@ import { ekle, listele } from '../cekirdek/komutlar';
 import { hataCevir } from '../cekirdek/hatalar';
 import type { Not } from '../cekirdek/sema';
 import { notSuz } from '../notlar/liste';
-import { TAHTAYA_EKLI, type SeciliOge, type TahtaKomutlari } from './DrawnixTahta';
+import { tahtaTuslariniDurdur, TAHTAYA_EKLI, type SeciliOge, type TahtaKomutlari } from './DrawnixTahta';
 
 type Ozellikler = {
   projeId: string;
@@ -13,11 +13,16 @@ type Ozellikler = {
   komut: RefObject<TahtaKomutlari | null>;
   /** Şeridin sonuna eklenen düğmeler (ör. zihin haritasında "Dal biçimi"). */
   ek?: ReactNode;
+  /** Değişince not listesi yeniden okunur (yan panelde not düzenlenince). */
+  yenile?: number;
+  notPaneliAcik?: boolean;
+  /** Bağlı notu yan panelde göster/gizle. */
+  onNotPaneli?: () => void;
 };
 
 const GOSTERILEN = 50;
 
-export function NotBagi({ projeId, secili, komut, ek }: Ozellikler) {
+export function NotBagi({ projeId, secili, komut, ek, yenile, notPaneliAcik, onNotPaneli }: Ozellikler) {
   const [notlar, setNotlar] = useState<Not[] | null>(null);
   // Pencere açılırken seçili öğe saklanır; pencere açıkken seçim değişse de o öğeye bağlanır.
   const [hedef, setHedef] = useState<SeciliOge | null>(null);
@@ -39,6 +44,11 @@ export function NotBagi({ projeId, secili, komut, ek }: Ozellikler) {
     denenen.current = notId;
     yukle();
   }, [notId, notlar, yukle]);
+
+  // Yan panelde kaydedilen notun başlığı şeritte de güncellensin.
+  useEffect(() => {
+    if (yenile) yukle();
+  }, [yenile, yukle]);
 
   useEffect(() => {
     const d = pencere.current;
@@ -84,7 +94,8 @@ export function NotBagi({ projeId, secili, komut, ek }: Ozellikler) {
   return (
     <>
       {secili && (
-        <div className={`not-bagi ${TAHTAYA_EKLI}`} role="group" aria-label="Seçili öğenin notu" data-not-bagi={notId ?? ''}>
+        <div className={`not-bagi ${TAHTAYA_EKLI}`} role="group" aria-label="Seçili öğenin notu" onKeyDown={tahtaTuslariniDurdur}
+          data-not-bagi={notId ?? ''}>
           {notId ? (
             <>
               <span className="not-bagi-metin">
@@ -99,6 +110,11 @@ export function NotBagi({ projeId, secili, komut, ek }: Ozellikler) {
                   '…'
                 )}
               </span>
+              {bagliNot && onNotPaneli && (
+                <button type="button" aria-expanded={!!notPaneliAcik} onClick={onNotPaneli}>
+                  Notu göster
+                </button>
+              )}
               {bagliNot && (
                 <a className="dugme" href={`#/p/${projeId}/notlar/${notId}`}>
                   Notu aç
@@ -125,7 +141,7 @@ export function NotBagi({ projeId, secili, komut, ek }: Ozellikler) {
         </div>
       )}
 
-      <dialog ref={pencere} className={`pencere-kutu ${TAHTAYA_EKLI}`} onClose={() => setHedef(null)} aria-labelledby="not-bagi-baslik">
+      <dialog ref={pencere} className={`pencere-kutu ${TAHTAYA_EKLI}`} onKeyDown={tahtaTuslariniDurdur} onClose={() => setHedef(null)} aria-labelledby="not-bagi-baslik">
         {hedef && (
           <div className="not-secici">
             <h2 id="not-bagi-baslik">

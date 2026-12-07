@@ -7,6 +7,8 @@ import { DrawnixTahta, type SeciliOge, type TahtaKomutlari, type TahtaVerisi } f
 import { NotBagi } from './NotBagi';
 import { DalPaneli } from './DalPaneli';
 import { HizliEkle } from './HizliEkle';
+import { NotPaneli } from './NotPaneli';
+import { NotSimgeleri } from './NotSimgeleri';
 import { guncelle, oku } from '../cekirdek/komutlar';
 import { DepoHatasi } from '../cekirdek/hatalar';
 import { hataCevir } from '../cekirdek/hatalar';
@@ -44,8 +46,15 @@ export function TahtaEkrani({ projeId, panoId, onKayit, ogeId }: Ozellikler) {
   const [secili, setSecili] = useState<SeciliOge | null>(null);
   const komut = useRef<TahtaKomutlari>(null);
   // Dal biçimi paneli; zihin haritası düğümü seçili değilken kendiliğinden gizlenir.
-  const [dalAcik, setDalAcik] = useState(false);
-  const dalKapat = useCallback(() => setDalAcik(false), []);
+  // Sağdaki yan panel: dal biçimi ya da seçili düğümün notu (ikisi aynı yerde, biri açık olur).
+  const [panel, setPanel] = useState<'dal' | 'not' | null>(null);
+  const panelKapat = useCallback(() => setPanel(null), []);
+  // Not panelinde kaydedilince şeritteki not başlığı yenilensin.
+  const [notSurumu, setNotSurumu] = useState(0);
+  const notKaydedildi = useCallback(() => setNotSurumu((n) => n + 1), []);
+  const notSimgesiAc = useCallback((id: string) => {
+    if (komut.current?.yerindeSec(id)) setPanel('not');
+  }, []);
   const [deger, setDeger] = useState<TahtaVerisi | null>(null);
   const [kayit, setKayitIc] = useState<Kayit>('yukleniyor');
   const [kayitHatasi, setKayitHatasi] = useState<string | null>(null);
@@ -248,20 +257,29 @@ export function TahtaEkrani({ projeId, panoId, onKayit, ogeId }: Ozellikler) {
             />
           )}
         </div>
+        <NotSimgeleri komut={komut} onAc={notSimgesiAc} />
         <HizliEkle secili={secili} komut={komut} />
         <NotBagi
           projeId={projeId}
           secili={secili}
           komut={komut}
+          yenile={notSurumu}
+          notPaneliAcik={panel === 'not'}
+          onNotPaneli={() => setPanel((p) => (p === 'not' ? null : 'not'))}
           ek={
             secili?.dal && (
-              <button type="button" aria-expanded={dalAcik} onClick={() => setDalAcik((a) => !a)}>
+              <button type="button" aria-expanded={panel === 'dal'} onClick={() => setPanel((p) => (p === 'dal' ? null : 'dal'))}>
                 Dal biçimi
               </button>
             )
           }
         />
-        {dalAcik && secili?.dal && <DalPaneli secili={{ ...secili, dal: secili.dal }} komut={komut} onKapat={dalKapat} />}
+        {panel === 'dal' && secili?.dal && (
+          <DalPaneli secili={{ ...secili, dal: secili.dal }} komut={komut} onKapat={panelKapat} />
+        )}
+        {panel === 'not' && secili?.notId && (
+          <NotPaneli projeId={projeId} notId={secili.notId} onKapat={panelKapat} onKaydedildi={notKaydedildi} />
+        )}
       </section>
     </>
   );

@@ -115,6 +115,9 @@ jobs:
       - name: Zihin haritası + ile hızlı ekleme testi (F4)
         run: python -I scripts/hizli_ekle_test.py app/dist cevrimdisi-sonuc/hizli-ekle
 
+      - name: Tahtada yan Not paneli testi (F4-T06)
+        run: python -I scripts/notpaneli_test.py app/dist cevrimdisi-sonuc/notpaneli
+
       - name: Markdown not testi (F5)
         run: python -I scripts/markdown_test.py app/dist cevrimdisi-sonuc/markdown
 

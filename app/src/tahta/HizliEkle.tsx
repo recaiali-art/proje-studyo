@@ -2,7 +2,7 @@
 // Klavyedeki Tab / Enter ile aynı Plait dönüşümünü kullanır; Drawnix'e dokunmaz (K-004).
 // Düğüm kaydırma ve yakınlaştırmayla yer değiştirdiği için yer her karede yeniden okunur.
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { TAHTAYA_EKLI, type SeciliOge, type TahtaKomutlari } from './DrawnixTahta';
+import { tahtaTuslariniDurdur, TAHTAYA_EKLI, type SeciliOge, type TahtaKomutlari } from './DrawnixTahta';
 import { icinde, seritKonumu } from './hizli';
 
 type Ozellikler = {
@@ -66,6 +66,7 @@ export function HizliEkle({ secili, komut }: Ozellikler) {
           style={{ left: yer.x, top: yer.y }}
           // Plait'in tahtadaki işaretçi dinleyicileri tıklamayı seçim değişikliği saymasın.
           onPointerDown={(o) => o.stopPropagation()}
+          onKeyDown={tahtaTuslariniDurdur}
         >
           <button type="button" data-hizli="alt" title="Alt dal ekle (Tab)" onClick={() => ekle('alt')}>
             + Alt dal
