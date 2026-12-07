@@ -18,6 +18,7 @@ import { AyarlarEkrani } from './ayarlar/AyarlarEkrani';
 import { AYAR, AYAR_OLAYI, acilisTercihi, gecikmeMetni, hatirlatmaGunu, yedekGecikmesi } from './ayarlar/liste';
 import { baslikBol } from './projeler/liste';
 import * as I from './ikonlar';
+import { HataSiniri } from './HataSiniri';
 
 // Kabuk ve gezinme. Adres: #/projeler (liste), #/yedek (yedek al / geri yükle), #/ayarlar, #/p/<projeId> (projenin son açılan tahtası),
 // #/p/<projeId>/t/<panoId> (belirli tahta), #/p/<projeId>/t/<panoId>/o/<öğe> (tahtada öğeyi seçer),
@@ -342,25 +343,28 @@ export function App() {
             </div>
           )}
 
-          {rota.ekran === 'projeler' && <ProjelerEkrani onAc={projeAc} />}
-          {rota.ekran === 'yedek' && <YedekEkrani />}
-          {rota.ekran === 'ayarlar' && <AyarlarEkrani />}
-          {tahtaAcik && proje && (
-            <TahtaSayfasi
-              key={proje.id}
-              projeId={proje.id}
-              panoId={'panoId' in rota ? (rota.panoId ?? null) : null}
-              ogeId={'ogeId' in rota ? rota.ogeId : undefined}
-              onKayit={setKayit}
-            />
-          )}
-          {projeAcik && proje && rota.ekran === 'notlar' && <NotlarEkrani key={proje.id} projeId={proje.id} notId={'notId' in rota ? rota.notId : undefined} />}
-          {projeAcik && proje && rota.ekran === 'kararlar' && <KararlarEkrani key={proje.id} projeId={proje.id} />}
-          {projeAcik && proje && rota.ekran === 'gorevler' && <GorevlerEkrani key={proje.id} projeId={proje.id} />}
-          {projeAcik && proje && rota.ekran === 'promptlar' && <PromptlarEkrani key={proje.id} projeId={proje.id} />}
-          {projeAcik && proje && rota.ekran === 'yontemler' && <YontemlerEkrani key={proje.id} projeId={proje.id} />}
-          {projeAcik && proje && rota.ekran === 'surumler' && <SurumlerEkrani key={proje.id} projeId={proje.id} />}
-          {projeAcik && proje && rota.ekran === 'dosyalar' && <DosyalarEkrani key={proje.id} projeId={proje.id} />}
+          {/* Bir ekran çökerse yalnız kendi alanı etkilenir; ekran ya da proje değişince sınır sıfırlanır. */}
+          <HataSiniri key={`${rota.ekran}:${projeId ?? ''}`}>
+            {rota.ekran === 'projeler' && <ProjelerEkrani onAc={projeAc} />}
+            {rota.ekran === 'yedek' && <YedekEkrani />}
+            {rota.ekran === 'ayarlar' && <AyarlarEkrani />}
+            {tahtaAcik && proje && (
+              <TahtaSayfasi
+                key={proje.id}
+                projeId={proje.id}
+                panoId={'panoId' in rota ? (rota.panoId ?? null) : null}
+                ogeId={'ogeId' in rota ? rota.ogeId : undefined}
+                onKayit={setKayit}
+              />
+            )}
+            {projeAcik && proje && rota.ekran === 'notlar' && <NotlarEkrani key={proje.id} projeId={proje.id} notId={'notId' in rota ? rota.notId : undefined} />}
+            {projeAcik && proje && rota.ekran === 'kararlar' && <KararlarEkrani key={proje.id} projeId={proje.id} />}
+            {projeAcik && proje && rota.ekran === 'gorevler' && <GorevlerEkrani key={proje.id} projeId={proje.id} />}
+            {projeAcik && proje && rota.ekran === 'promptlar' && <PromptlarEkrani key={proje.id} projeId={proje.id} />}
+            {projeAcik && proje && rota.ekran === 'yontemler' && <YontemlerEkrani key={proje.id} projeId={proje.id} />}
+            {projeAcik && proje && rota.ekran === 'surumler' && <SurumlerEkrani key={proje.id} projeId={proje.id} />}
+            {projeAcik && proje && rota.ekran === 'dosyalar' && <DosyalarEkrani key={proje.id} projeId={proje.id} />}
+          </HataSiniri>
         </main>
       </div>
     </div>

@@ -64,6 +64,9 @@ jobs:
       - name: İnternetsiz yeniden açılış testi (F0-T06)
         run: python -I scripts/cevrimdisi_test.py app/dist cevrimdisi-sonuc
 
+      - name: Yeni sürümde beyaz ekran olmaması ve hata sınırı testi
+        run: python -I scripts/guncelleme_test.py app/dist cevrimdisi-sonuc/guncelleme
+
       - name: Proje listesi testi (F3-T01–T05)
         run: python -I scripts/projeler_test.py app/dist cevrimdisi-sonuc/projeler
 
