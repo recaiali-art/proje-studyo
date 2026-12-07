@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -74,8 +74,11 @@ self.addEventListener('fetch', (o) => {
 export default defineConfig({
   base: './',
   plugins: [react(), servisCalisani()],
-  // Ayarlar ekranındaki derleme bilgisi: CI'da commit'in kısa kodu, yerelde 'yerel'.
-  define: { __DERLEME__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? 'yerel') },
+  // Ayarlar ekranındaki sürüm (package.json) ve derleme bilgisi: CI'da commit'in kısa kodu, yerelde 'yerel'.
+  define: {
+    __SURUM__: JSON.stringify(JSON.parse(readFileSync(join(kok, 'package.json'), 'utf8')).version),
+    __DERLEME__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? 'yerel'),
+  },
   resolve: {
     alias: {
       '@drawnix/drawnix': join(drawnix, 'packages/drawnix/src/index.ts'),

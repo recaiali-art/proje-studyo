@@ -13,4 +13,4 @@ Bu depoda çalışan geliştiriciler ve yapay zekâ araçları önce bu dosyayı
 9. Veri kaybı, lisans belirsizliği veya kritik güvenlik sorunu çözülmeden ürün dağıtma. İçe aktarma ve geri yükleme mevcut veriyi hata halinde korumalıdır.
 10. Oturum sonunda [hafıza sürecini](docs/proje-hafizasi.md) uygula. Ortak kurallar yalnız bu dosyada tutulur; CLAUDE.md ve GEMINI.md yönlendirmedir.
 
-Şu anda uygulama komutu yoktur. Başlangıç paketindeki npm/Nx komutları F0 için öneridir; bu depo üzerinde çalışır oldukları iddia edilmez.
+Uygulama komutları (hazırlama, test, derleme, tarayıcı testleri) [app/README.md](app/README.md) içindedir. Başlangıç paketindeki npm/Nx komutları tarihsel öneridir; bu depoda kullanılmaz.

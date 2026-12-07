@@ -13,6 +13,30 @@ const ESKI_TAHTALAR = 'tahtalar';
 
 let baglanti: Promise<IDBDatabase> | null = null;
 
+/**
+ * Sekmeler arası sürüm durumu (rapor T01):
+ * - 'bekliyor': bu sekme şemayı yükseltmek istiyor, eski sürümle açık başka bir sekme engelliyor.
+ * - 'eskidi': başka bir sekme şemayı yükseltti; bu sekme yenilenmeden kaydedemez.
+ */
+export type VtDurumu = 'bekliyor' | 'eskidi' | null;
+let durum: VtDurumu = null;
+const dinleyiciler = new Set<(d: VtDurumu) => void>();
+
+function durumYaz(yeni: VtDurumu) {
+  if (durum === yeni) return;
+  durum = yeni;
+  for (const f of dinleyiciler) f(yeni);
+}
+
+/** Durum değişince çağrılır; hemen bir kez de güncel durumla çağrılır. Dinlemeyi bırakan işlev döner. */
+export function vtDurumunuDinle(f: (d: VtDurumu) => void): () => void {
+  dinleyiciler.add(f);
+  f(durum);
+  return () => {
+    dinleyiciler.delete(f);
+  };
+}
+
 /** Paylaşılan bağlantı. Başka sekme şemayı yükseltirse bağlantı kapanır ve yeniden açılır. */
 export function vtAc(): Promise<IDBDatabase> {
   if (!baglanti) {
@@ -21,9 +45,12 @@ export function vtAc(): Promise<IDBDatabase> {
       istek.onupgradeneeded = (olay) => yukselt(istek.result, istek.transaction!, olay.oldVersion);
       istek.onsuccess = () => {
         const db = istek.result;
-        db.onversionchange = () => {
+        if (durum === 'bekliyor') durumYaz(null);
+        db.onversionchange = (olay) => {
           db.close();
           baglanti = null;
+          // newVersion null ise veritabanı siliniyor (testler); sürüm yükseltmesi değil.
+          if (olay.newVersion !== null) durumYaz('eskidi');
         };
         db.onclose = () => {
           baglanti = null;
@@ -31,7 +58,8 @@ export function vtAc(): Promise<IDBDatabase> {
         coz(db);
       };
       istek.onerror = () => reddet(hataCevir(istek.error));
-      istek.onblocked = () => undefined; // Eski sekme kapanınca devam eder.
+      // Eski sekme bağlantısını kapatınca istek kendiliğinden sürer; o zamana kadar kullanıcıya söylenir.
+      istek.onblocked = () => durumYaz('bekliyor');
     }).catch((hata) => {
       baglanti = null;
       throw hata;
@@ -44,6 +72,7 @@ export function vtAc(): Promise<IDBDatabase> {
 export async function vtKapat(): Promise<void> {
   const b = baglanti;
   baglanti = null;
+  durumYaz(null);
   if (b) (await b.catch(() => null))?.close();
 }
 

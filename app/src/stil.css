@@ -1735,6 +1735,18 @@ a.rozet {
 .devir .dosya-secimi {
   margin-top: 12px;
 }
+.devir .hassas-uyari {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--yaricap-kucuk);
+  background: var(--yumusak-sari);
+  color: var(--yumusak-sari-metin);
+  font-size: 14px;
+}
+.devir .hassas-uyari ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
 .devir .rozet.gizli {
   min-height: 22px;
   margin-left: 6px;

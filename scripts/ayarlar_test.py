@@ -102,14 +102,19 @@ with sync_playwright() as p:
     varsayilan = secili_secenek(sayfa, "Yedek hatırlatması")
     acilis = secili_secenek(sayfa, "Açılış ekranı")
     derleme = sayfa.locator('[data-ayar="derleme"]').inner_text()
+    surum = sayfa.locator('[data-ayar="surum"]').inner_text()
     adim(
         "ayarlar_acilir",
         baslik == "Ayarlar"
         and sayilar == {"projeler": "1", "panolar": "1", "notlar": "0", "dosyalar": "0", "bloblar": "0"}
         and varsayilan == "7 gün"
         and acilis == "Son açılan proje"
-        and bool(derleme),
-        json.dumps({"baslik": baslik, "sayilar": sayilar, "varsayilan": varsayilan, "acilis": acilis, "derleme": derleme}, ensure_ascii=False),
+        and bool(derleme)
+        and re.fullmatch(r"\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?", surum) is not None,
+        json.dumps(
+            {"baslik": baslik, "sayilar": sayilar, "varsayilan": varsayilan, "acilis": acilis, "derleme": derleme, "surum": surum},
+            ensure_ascii=False,
+        ),
     )
     sayfa.screenshot(path=str(CIKTI / "1-ayarlar-masaustu.png"), full_page=True)
 

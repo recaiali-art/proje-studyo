@@ -1,6 +1,8 @@
 # Proje kaydı
 
-Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
+Güncelleme: 2026-12-07. Kalıcı durum kaynağı bu depodur.
+
+**Özet (2026-12-07):** V1 kapsamı F0–F12 tamamlandı ve kullanıcı cihazlarında kabul edildi; sürüm `1.0.0-rc.1`. Aşağıdaki maddeler tarih sırasıyla tutulan geçmiştir; eski maddelerdeki "başarısız" ya da "henüz" ifadeleri o günün durumudur.
 
 ## Mevcut durum
 
@@ -83,6 +85,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 - **Zihin haritası + ile hızlı ekleme** (2026-12-07, PR; kullanıcı seçti): `tahta/HizliEkle.tsx`, `tahta/hizli.ts`; "+ Alt dal / + Kardeş" şeridi `MindTransforms.insertChildNode/insertSiblingNode` ile (Tab/Enter ile aynı). Şerit düğümün altında, sağ kenarı düğüme hizalı (Drawnix araç penceresi sağda açılıyor); aşağı düzende üstte. Yama yok (K-004). `scripts/hizli_ekle_test.py` (port 4345) bulutta geçti. Sonraki boş port 4346.
 - **Açılışta beyaz ekran düzeltmesi** (2026-12-07, PR; kullanıcı bildirdi): `sw.js` kurulumda dosyaları `cache: 'reload'` ile alır ve önbelleğe giren `index.html`'in istediği her `assets/` dosyasının listede olduğunu denetler (Pages `max-age=600` yüzünden art arda yayında eski HTML önbelleğe giriyordu). `HataSiniri.tsx` hem tüm uygulamayı hem ekran alanını sarar; `index.html`'de JS yüklenmezse görünen yardım metni. `scripts/guncelleme_test.py` (port 4350; istek yakalama kullanmaz çünkü Playwright o zaman HTTP önbelleğini kapatır) bulutta geçti, eski `sw.js` ile başarısız.
 - **Tahtada yan Not paneli** (2026-12-07, PR; kullanıcı seçti): `tahta/NotPaneli.tsx` (göster + düzenle, `guncelle` rev denetimiyle), `tahta/NotSimgeleri.tsx` (notlu düğüm köşesinde simge, yalnız notlu düğümler her karede ölçülür), şeritte "Notu göster"; Not ve Dal panelleri aynı yerde, biri açık olur. Plait tuşları belge düzeyinde dinlediği için panellerde `tahtaTuslariniDurdur` (Esc hariç) eklendi; yoksa panel düğmesindeyken Delete seçili düğümü siliyordu. Yama yok (K-004). `scripts/notpaneli_test.py` (port 4346) bulutta geçti; buyuk_veri testi de geçti. Sonraki boş port 4347.
+
+- **Dış geliştirici raporu V1.0** (2026-12-07): kullanıcı rapordaki önerileri değerlendirtti; kararlarla çelişen öneri yok. Kullanıcı ilk iş olarak "belgeler + sürüm + T01/T02"yi seçti (PR): sekmeler arası güncelleme uyarısı, devir paketinde hassas içerik taraması, sürüm `1.0.0-rc.1` ve kuralı, React 19 tip paketleri, eski belge ifadeleri. Önerilen sonraki sıra: genel arama (U02), proje kartında kontrol merkezi özeti (U01); portföy, kütüphane ve zaman çizelgesi gerçek kullanımdan sonra.
 
 ## Sıradaki iş
 
