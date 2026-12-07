@@ -82,7 +82,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 - **Zihin haritası dal biçimi ve düzen paneli** (2026-12-07, PR): `tahta/DalPaneli.tsx`, `tahta/dal.ts`; renk K-008 belirteçlerinden, ayar seçili dal + alt dallarına (kökte bütün harita), düzen kökte `MindTransforms.setLayout`. Yama yok (K-004). `scripts/dal_test.py` (port 4344) bulutta geçti. Sonraki boş port 4345.
 - **Zihin haritası + ile hızlı ekleme** (2026-12-07, PR; kullanıcı seçti): `tahta/HizliEkle.tsx`, `tahta/hizli.ts`; "+ Alt dal / + Kardeş" şeridi `MindTransforms.insertChildNode/insertSiblingNode` ile (Tab/Enter ile aynı). Şerit düğümün altında, sağ kenarı düğüme hizalı (Drawnix araç penceresi sağda açılıyor); aşağı düzende üstte. Yama yok (K-004). `scripts/hizli_ekle_test.py` (port 4345) bulutta geçti. Sonraki boş port 4346.
 - **Tahtada yan Not paneli** (2026-12-07, PR; kullanıcı seçti): `tahta/NotPaneli.tsx` (göster + düzenle, `guncelle` rev denetimiyle), `tahta/NotSimgeleri.tsx` (notlu düğüm köşesinde simge, yalnız notlu düğümler her karede ölçülür), şeritte "Notu göster"; Not ve Dal panelleri aynı yerde, biri açık olur. Plait tuşları belge düzeyinde dinlediği için panellerde `tahtaTuslariniDurdur` (Esc hariç) eklendi; yoksa panel düğmesindeyken Delete seçili düğümü siliyordu. Yama yok (K-004). `scripts/notpaneli_test.py` (port 4346) bulutta geçti; buyuk_veri testi de geçti. Sonraki boş port 4347.
+- **MindMup benzeri iş kapandı** (2026-12-07; kullanıcı seçti): dal biçimi + düzen (PR #51), + ile hızlı ekleme (PR #52), yan Not paneli (PR #53) birleşti. Sunum modu ve balık kılçığı düzeni yapılmayacak, ertelendi; istenirse yeniden açılır.
 
 ## Sıradaki iş
 
-Not paneli PR'ının birleşmesi ve kullanıcının cihazında denemesi. Kalan MindMup özelliği: sunum modu; balık kılçığı ertelendi.
+Kullanıcının cihazında (Windows + Android tablet) dal paneli, hızlı ekleme ve Not panelinin denenmesi. Sonraki iş kullanıcıya seçim kartıyla sorulur.
