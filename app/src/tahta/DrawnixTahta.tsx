@@ -18,6 +18,7 @@ import {
 import {
   copyNewNode,
   getDefaultMindNameText,
+  getRootLayout,
   getFirstLevelElement,
   insertElementHandleAbstract,
   insertElementHandleRightNodeCount,
@@ -27,6 +28,7 @@ import {
   PlaitMind,
 } from '@plait/mind';
 import { NOT_ALANI, ogeMetni } from './liste';
+import { altAgacYollari, dalBilgisi, plaitAlanlari, type DalAyari, type DalBilgisi, type Duzen } from './dal';
 import { dosyaSiniriKur } from '../dosya-siniri';
 // K-008 görünümü ve dar ekran düzeni; Drawnix kaynağına dokunmadan.
 import './drawnix-tema.css';
@@ -56,13 +58,18 @@ type Ozellikler = {
  */
 export const TAHTAYA_EKLI = 'plait-board-attached';
 
-export type SeciliOge = { id: string; metin: string; notId: string | null };
+/** `dal`: seçili öğe zihin haritası düğümüyse dal ayarları, değilse null. */
+export type SeciliOge = { id: string; metin: string; notId: string | null; dal: DalBilgisi | null };
 
 export type TahtaKomutlari = {
   /** Öğeyi nota bağlar (notId null ise bağı kaldırır). Drawnix geçmişine girer; Geri al ile döner. */
   notBagla: (ogeId: string, notId: string | null) => boolean;
   /** Öğeyi seçer ve tahtayı ona göre sığdırır; öğe yoksa false. */
   ogeyiSec: (ogeId: string) => boolean;
+  /** Zihin haritası düğümüne ve altındaki dallara dal biçimi yazar; tek geçmiş adımı. */
+  dalBicimi: (ogeId: string, ayar: DalAyari) => boolean;
+  /** Düğümün bulunduğu haritanın düzenini değiştirir (kökün düzeni). */
+  duzen: (ogeId: string, duzen: Duzen) => boolean;
 };
 
 // Plait, zihin haritasında bir dalı "Çoğalt" (Ctrl+D) ile kopyalayınca onu ayrı bir zihin haritası
@@ -165,8 +172,14 @@ export function DrawnixTahta({ deger, onDegis, onUyari, onSecim, komutRef, ilkSe
     if (!b || !secimRef.current) return;
     const secili = getSelectedElements(b);
     const oge = secili.length === 1 ? secili[0] : null;
+    const zihin = oge && MindElement.isMindElement(b, oge) && !ozetMi(oge);
     const bilgi: SeciliOge | null = oge
-      ? { id: oge.id, metin: ogeMetni(oge), notId: typeof oge[NOT_ALANI] === 'string' ? (oge[NOT_ALANI] as string) : null }
+      ? {
+          id: oge.id,
+          metin: ogeMetni(oge),
+          notId: typeof oge[NOT_ALANI] === 'string' ? (oge[NOT_ALANI] as string) : null,
+          dal: zihin ? dalBilgisi(oge, PlaitMind.isMind(oge), getRootLayout(MindElement.getRoot(b, oge))) : null,
+        }
       : null;
     const anahtar = JSON.stringify(bilgi);
     if (anahtar === sonSecim.current) return;
@@ -192,6 +205,40 @@ export function DrawnixTahta({ deger, onDegis, onUyari, onSecim, komutRef, ilkSe
       const oge = b && getElementById(b, ogeId);
       if (!b || !oge) return false;
       Transforms.setNode(b, { [NOT_ALANI]: notId }, PlaitBoard.findPath(b, oge));
+      secimBildir();
+      return true;
+    },
+    dalBicimi: (ogeId, ayar) => {
+      const b = tahta.current;
+      const oge = b && getElementById(b, ogeId);
+      if (!b || !oge || !MindElement.isMindElement(b, oge)) return false;
+      const alanlar = plaitAlanlari(ayar);
+      // Aynı anda yapılan setNode'lar Plait geçmişinde tek adım olur; Geri al hepsini döndürür.
+      for (const yol of altAgacYollari(oge, PlaitBoard.findPath(b, oge))) Transforms.setNode(b, alanlar, yol);
+      secimBildir();
+      return true;
+    },
+    duzen: (ogeId, duzen) => {
+      const b = tahta.current;
+      const oge = b && getElementById(b, ogeId);
+      if (!b || !oge || !MindElement.isMindElement(b, oge)) return false;
+      // Plait'in düzen dönüşümü seçili öğelere uygulanır ve alt düğümlerin uyumsuz düzenlerini düzeltir;
+      // geçici olarak kök seçilir, sonra seçim geri verilir.
+      const kok = MindElement.getRoot(b, oge);
+      const onceki = getSelectedElements(b).map((e) => e.id);
+      clearSelectedElement(b);
+      addSelectedElement(b, kok);
+      MindTransforms.setLayout(b, duzen);
+      // Düzen değişince harita görünümün dışına taşabilir (ör. aşağı düzende dallar kökün altına iner).
+      // Plait yeni yerleşimi çizdikten sonra sığdırılır; hemen çağrılırsa düğümler henüz bulunamaz.
+      window.setTimeout(() => {
+        if (tahta.current === b) BoardTransforms.fitViewport(b);
+      }, 50);
+      clearSelectedElement(b);
+      for (const id of onceki) {
+        const e = getElementById(b, id);
+        if (e) addSelectedElement(b, e);
+      }
       secimBildir();
       return true;
     },

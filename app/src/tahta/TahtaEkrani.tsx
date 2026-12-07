@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { DrawnixTahta, type SeciliOge, type TahtaKomutlari, type TahtaVerisi } from './DrawnixTahta';
 import { NotBagi } from './NotBagi';
+import { DalPaneli } from './DalPaneli';
 import { guncelle, oku } from '../cekirdek/komutlar';
 import { DepoHatasi } from '../cekirdek/hatalar';
 import { hataCevir } from '../cekirdek/hatalar';
@@ -41,6 +42,9 @@ type Ozellikler = {
 export function TahtaEkrani({ projeId, panoId, onKayit, ogeId }: Ozellikler) {
   const [secili, setSecili] = useState<SeciliOge | null>(null);
   const komut = useRef<TahtaKomutlari>(null);
+  // Dal biçimi paneli; zihin haritası düğümü seçili değilken kendiliğinden gizlenir.
+  const [dalAcik, setDalAcik] = useState(false);
+  const dalKapat = useCallback(() => setDalAcik(false), []);
   const [deger, setDeger] = useState<TahtaVerisi | null>(null);
   const [kayit, setKayitIc] = useState<Kayit>('yukleniyor');
   const [kayitHatasi, setKayitHatasi] = useState<string | null>(null);
@@ -243,7 +247,19 @@ export function TahtaEkrani({ projeId, panoId, onKayit, ogeId }: Ozellikler) {
             />
           )}
         </div>
-        <NotBagi projeId={projeId} secili={secili} komut={komut} />
+        <NotBagi
+          projeId={projeId}
+          secili={secili}
+          komut={komut}
+          ek={
+            secili?.dal && (
+              <button type="button" aria-expanded={dalAcik} onClick={() => setDalAcik((a) => !a)}>
+                Dal biçimi
+              </button>
+            )
+          }
+        />
+        {dalAcik && secili?.dal && <DalPaneli secili={{ ...secili, dal: secili.dal }} komut={komut} onKapat={dalKapat} />}
       </section>
     </>
   );

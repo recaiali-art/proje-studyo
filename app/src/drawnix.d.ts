@@ -25,16 +25,21 @@ declare module '@plait/core' {
   export const BoardTransforms: { fitViewport(board: PlaitBoard): void };
 }
 
-// Zihin haritası dalını kardeş olarak çoğaltmak için gereken @plait/mind parçası (vite.config.ts'te eşlenir).
+// Zihin haritası dalını çoğaltma ve dal biçimi/düzeni için gereken @plait/mind parçası (vite.config.ts'te eşlenir).
 declare module '@plait/mind' {
   import type { PlaitBoard, PlaitElement } from '@plait/core';
   type Ref = unknown;
-  export const MindElement: { isMindElement(board: PlaitBoard, element: PlaitElement): boolean };
+  export const MindElement: {
+    isMindElement(board: PlaitBoard, element: PlaitElement): boolean;
+    getRoot(board: PlaitBoard, element: PlaitElement): PlaitElement;
+  };
   export const PlaitMind: { isMind(element: PlaitElement): boolean };
   export const MindTransforms: {
     setRightNodeCountByRefs(board: PlaitBoard, refs: Ref[]): void;
     setAbstractsByRefs(board: PlaitBoard, refs: Map<PlaitElement, Ref>): void;
+    setLayout(board: PlaitBoard, layout: string): void;
   };
+  export function getRootLayout(root: PlaitElement): string;
   export function copyNewNode(element: PlaitElement): PlaitElement;
   export function getDefaultMindNameText(board: PlaitBoard): string;
   export function getFirstLevelElement(elements: PlaitElement[]): PlaitElement[];

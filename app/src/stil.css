@@ -1156,7 +1156,7 @@ a.rozet {
   box-shadow: var(--golge-yukselmis);
   font-size: 14px;
 }
-.not-bagi:has(> button:only-child) {
+.not-bagi:has(> button:first-child) {
   padding-left: 6px;
 }
 .not-bagi-metin {
@@ -1190,6 +1190,82 @@ a.rozet {
   right: 16px;
   bottom: 72px;
   z-index: 4;
+}
+.dal-paneli {
+  /* Sağda, yakınlaştırma çubuğunun altında: Drawnix'in sol araçlarını ve haritanın ortasını kapatmaz. */
+  position: absolute;
+  right: 16px;
+  top: 72px;
+  z-index: 5;
+  width: min(380px, calc(100% - 32px));
+  max-height: calc(100% - 152px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--yaricap-buyuk);
+  background: var(--yuzey);
+  color: var(--metin);
+  box-shadow: var(--golge-pencere);
+  font-size: 14px;
+}
+.dal-paneli header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dal-paneli h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.dal-paneli .ipucu {
+  margin: 0;
+}
+.dal-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.dal-etiket {
+  flex: 0 0 100%;
+  font-size: 12px;
+  color: var(--metin-ikincil);
+}
+.dal-paneli button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--yuzey-calisma);
+  color: var(--metin);
+  font: inherit;
+  cursor: pointer;
+}
+.dal-paneli button[aria-pressed='true'] {
+  border-color: var(--metin);
+  font-weight: 600;
+}
+.dal-paneli button.renk {
+  width: 36px;
+  padding: 0;
+  border-color: var(--yuzey);
+  box-shadow: 0 0 0 1px var(--cizgi);
+}
+.dal-paneli button.renk[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--metin);
+}
+.dal-paneli button.kapat {
+  width: 36px;
+  padding: 0;
+  font-size: 20px;
+}
+.dal-paneli button:focus-visible {
+  outline: 3px solid var(--secili);
+  outline-offset: 2px;
 }
 .not-secici {
   display: flex;

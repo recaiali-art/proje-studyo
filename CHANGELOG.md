@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış — 2026-12-07
 
+- Zihin haritası **Dal biçimi** paneli (MindMup benzeri özelliklerin ilki): zihin haritası düğümü seçiliyken alttaki şeritte "Dal biçimi" düğmesi çıkar. Panelden dal rengi (K-008 belirteç renkleri ya da Otomatik), kalınlık (ince/orta/kalın), şekil (kavisli/kırık) ve çizgi deseni (düz/kesikli/noktalı) seçilir; ayar seçili dala ve alt dallarına, kökte bütün haritaya uygulanır. Harita düzeni de buradan değişir: iki yana, sağa, sola, aşağı (organizasyon şeması), yukarı, girintili sağ/sol; düzen değişince harita ekrana sığdırılır. Plait bu alanları zaten destekliyordu, Drawnix'te düğmesi yoktu. Drawnix kaynağına dokunulmadı (K-004, `DrawnixTahta.tsx`), yama yok. Yeni tarayıcı testi `scripts/dal_test.py` CI'da, birim testi `app/test/dal.test.ts`.
+
 - F7 prompt ve yöntem kabul edildi (`docs/f7-dogrulama.md`). Uygulama kodu değişmedi.
 
 - Karar K-017: V1'de Mermaid yok. Mermaid yükseltilmez ve kabul testine girmez (F4-T08 kapsam dışı); Drawnix'in kendi "Mermaid'den tahtaya" menüsü olduğu gibi durur. Uygulama kodu değişmedi.

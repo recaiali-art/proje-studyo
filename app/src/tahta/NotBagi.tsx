@@ -1,6 +1,6 @@
 // Tahtada seçili öğeyi nota bağlama (F4-T06): alttaki şerit ve not seçici pencere.
 // Bağ öğenin kendisinde durur (liste.ts NOT_ALANI); burada yalnız gösterilir ve değiştirilir.
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { ekle, listele } from '../cekirdek/komutlar';
 import { hataCevir } from '../cekirdek/hatalar';
 import type { Not } from '../cekirdek/sema';
@@ -11,11 +11,13 @@ type Ozellikler = {
   projeId: string;
   secili: SeciliOge | null;
   komut: RefObject<TahtaKomutlari | null>;
+  /** Şeridin sonuna eklenen düğmeler (ör. zihin haritasında "Dal biçimi"). */
+  ek?: ReactNode;
 };
 
 const GOSTERILEN = 50;
 
-export function NotBagi({ projeId, secili, komut }: Ozellikler) {
+export function NotBagi({ projeId, secili, komut, ek }: Ozellikler) {
   const [notlar, setNotlar] = useState<Not[] | null>(null);
   // Pencere açılırken seçili öğe saklanır; pencere açıkken seçim değişse de o öğeye bağlanır.
   const [hedef, setHedef] = useState<SeciliOge | null>(null);
@@ -111,6 +113,7 @@ export function NotBagi({ projeId, secili, komut }: Ozellikler) {
               Nota bağla…
             </button>
           )}
+          {ek}
         </div>
       )}
       {hata && !hedef && (

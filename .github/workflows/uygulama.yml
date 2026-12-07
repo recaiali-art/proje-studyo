@@ -106,6 +106,9 @@ jobs:
       - name: Nota bağlama testi (F4-T06)
         run: python -I scripts/notbagi_test.py app/dist cevrimdisi-sonuc/notbagi
 
+      - name: Zihin haritası dal biçimi ve düzen testi (F4)
+        run: python -I scripts/dal_test.py app/dist cevrimdisi-sonuc/dal
+
       - name: Markdown not testi (F5)
         run: python -I scripts/markdown_test.py app/dist cevrimdisi-sonuc/markdown
 

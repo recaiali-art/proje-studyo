@@ -78,7 +78,9 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 - **F7 yöntem kartları** (2026-12-06, PR; kullanıcı seçti): yöntem projede durur, tüm projelerin yöntemleri ortak listede görünür ve kopyayla eklenir (kullanıcı "Projede + ortak liste"yi seçti; tek ortak kitaplık reddedildi). `yontemler` deposu VT v4, yedek biçimi 3. F7-T04 (kaynak ve kullanım notu görünür) `scripts/yontemler_test.py` (port 4340) ile bulutta geçti; F7-T03 kopyalama prompt ve yöntemde zaten var (pano, izin yoksa eski yol). PR #46 ve yedek önizlemesinde yöntem sayısı PR #47 birleşti.
 - **F7 kabul edildi (2026-12-07).** Kullanıcı Windows Chrome ve Android tablette yöntem kartı, yeni sürüm, başka projeye aktarma ve yedekte yöntem sayısını denedi; hepsi geçti. [F7 doğrulama](docs/f7-dogrulama.md).
 - **K-017 V1'de Mermaid yok** (2026-12-07; kullanıcı seçti): Mermaid yükseltilmez, geliştirilmez, kabul testine girmez; F4-T08 kapsam dışı. Drawnix'in kendi menüsündeki "Mermaid'den tahtaya" olduğu gibi durur (K-004). [Kararlar](docs/kararlar.md).
+- **MindMup benzeri özellik planı** (2026-12-07; kullanıcı videolardan istedi): dört özellik yamasız yapılabilir (Plait altyapısı var, Drawnix'te düğmesi yok): 1) dal biçimi + düzen, 2) düğüm yanında + ile hızlı ekleme, 3) yan Notlar paneli, 4) sunum modu. Balık kılçığı düzeni Plait'te yok; ertelendi (seçenek: şekil+ok şablonu). Kullanıcı 1'den başlamayı seçti.
+- **Zihin haritası dal biçimi ve düzen paneli** (2026-12-07, PR): `tahta/DalPaneli.tsx`, `tahta/dal.ts`; renk K-008 belirteçlerinden, ayar seçili dal + alt dallarına (kökte bütün harita), düzen kökte `MindTransforms.setLayout`. Yama yok (K-004). `scripts/dal_test.py` (port 4344) bulutta geçti. Sonraki boş port 4345.
 
 ## Sıradaki iş
 
-F7 kabul kaydı PR'ının birleşmesi. Açık karar kalmadı; sonraki iş Ali'ye seçim kartıyla sorulur.
+Dal biçimi PR'ının birleşmesi ve kullanıcının cihazında denemesi. Ardından sıradaki MindMup özelliği (+ ile hızlı ekleme) kullanıcıya sorulur.
