@@ -109,6 +109,9 @@ jobs:
       - name: Zihin haritası dal biçimi ve düzen testi (F4)
         run: python -I scripts/dal_test.py app/dist cevrimdisi-sonuc/dal
 
+      - name: Zihin haritası + ile hızlı ekleme testi (F4)
+        run: python -I scripts/hizli_ekle_test.py app/dist cevrimdisi-sonuc/hizli-ekle
+
       - name: Markdown not testi (F5)
         run: python -I scripts/markdown_test.py app/dist cevrimdisi-sonuc/markdown
 

@@ -7,9 +7,12 @@ import {
   BoardTransforms,
   clearSelectedElement,
   getElementById,
+  getRectangleByElements,
   getSelectedElements,
   Path,
   PlaitBoard,
+  toHostPointFromViewBoxPoint,
+  toScreenPointFromHostPoint,
   Transforms,
   WritableClipboardOperationType,
   type PlaitBoard as Pano,
@@ -29,6 +32,7 @@ import {
 } from '@plait/mind';
 import { NOT_ALANI, ogeMetni } from './liste';
 import { altAgacYollari, dalBilgisi, plaitAlanlari, type DalAyari, type DalBilgisi, type Duzen } from './dal';
+import { cocukYonu, type Kutu, type Yon } from './hizli';
 import { dosyaSiniriKur } from '../dosya-siniri';
 // K-008 görünümü ve dar ekran düzeni; Drawnix kaynağına dokunmadan.
 import './drawnix-tema.css';
@@ -70,6 +74,10 @@ export type TahtaKomutlari = {
   dalBicimi: (ogeId: string, ayar: DalAyari) => boolean;
   /** Düğümün bulunduğu haritanın düzenini değiştirir (kökün düzeni). */
   duzen: (ogeId: string, duzen: Duzen) => boolean;
+  /** Zihin haritası düğümünün ekrandaki kutusu ve alt dallarının açıldığı yön; düğüm yoksa null. */
+  dugumYeri: (ogeId: string) => { kutu: Kutu; yon: Yon; kok: boolean } | null;
+  /** Düğüme alt dal ya da kardeş ekler, yeni düğümü seçip yazmaya açar (Tab / Enter ile aynı). */
+  hizliEkle: (ogeId: string, tur: 'alt' | 'kardes') => boolean;
 };
 
 // Plait, zihin haritasında bir dalı "Çoğalt" (Ctrl+D) ile kopyalayınca onu ayrı bir zihin haritası
@@ -198,8 +206,38 @@ export function DrawnixTahta({ deger, onDegis, onUyari, onSecim, komutRef, ilkSe
     return true;
   };
 
+  // Görünüm kutusundaki dikdörtgen ekran (client) koordinatına çevrilir.
+  const ekranKutusu = (b: Pano, oge: PlaitElement): Kutu => {
+    const r = getRectangleByElements(b, [oge], false);
+    const [x1, y1] = toScreenPointFromHostPoint(b, toHostPointFromViewBoxPoint(b, [r.x, r.y]));
+    const [x2, y2] = toScreenPointFromHostPoint(b, toHostPointFromViewBoxPoint(b, [r.x + r.width, r.y + r.height]));
+    return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
+  };
+
   useImperativeHandle(komutRef, () => ({
     ogeyiSec,
+    dugumYeri: (ogeId) => {
+      const b = tahta.current;
+      const oge = b && getElementById(b, ogeId);
+      if (!b || !oge || !MindElement.isMindElement(b, oge) || ozetMi(oge)) return null;
+      const kutu = ekranKutusu(b, oge);
+      const kok = PlaitMind.isMind(oge);
+      let fark = null;
+      if (!kok) {
+        const ust = ekranKutusu(b, MindElement.getParent(oge));
+        fark = { x: kutu.x + kutu.w / 2 - (ust.x + ust.w / 2), y: kutu.y + kutu.h / 2 - (ust.y + ust.h / 2) };
+      }
+      return { kutu, kok, yon: cocukYonu(getRootLayout(MindElement.getRoot(b, oge)), fark) };
+    },
+    hizliEkle: (ogeId, tur) => {
+      const b = tahta.current;
+      const oge = b && getElementById(b, ogeId);
+      if (!b || !oge || !MindElement.isMindElement(b, oge) || ozetMi(oge)) return false;
+      if (tur === 'alt') MindTransforms.insertChildNode(b, oge);
+      else if (!PlaitMind.isMind(oge)) MindTransforms.insertSiblingNode(b, oge);
+      else return false;
+      return true;
+    },
     notBagla: (ogeId, notId) => {
       const b = tahta.current;
       const oge = b && getElementById(b, ogeId);

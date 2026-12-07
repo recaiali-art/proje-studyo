@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DrawnixTahta, type SeciliOge, type TahtaKomutlari, type TahtaVerisi } from './DrawnixTahta';
 import { NotBagi } from './NotBagi';
 import { DalPaneli } from './DalPaneli';
+import { HizliEkle } from './HizliEkle';
 import { guncelle, oku } from '../cekirdek/komutlar';
 import { DepoHatasi } from '../cekirdek/hatalar';
 import { hataCevir } from '../cekirdek/hatalar';
@@ -247,6 +248,7 @@ export function TahtaEkrani({ projeId, panoId, onKayit, ogeId }: Ozellikler) {
             />
           )}
         </div>
+        <HizliEkle secili={secili} komut={komut} />
         <NotBagi
           projeId={projeId}
           secili={secili}

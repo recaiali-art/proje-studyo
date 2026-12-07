@@ -1191,6 +1191,56 @@ a.rozet {
   bottom: 72px;
   z-index: 4;
 }
+.hizli-ekle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.hizli-ekle-serit {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--yuzey);
+  box-shadow: var(--golge-yukselmis);
+  transform: translateX(-50%);
+  pointer-events: auto;
+  white-space: nowrap;
+}
+.hizli-ekle-serit[data-ust] {
+  transform: translate(-50%, -100%);
+}
+.hizli-ekle-serit[data-saga] {
+  transform: translateX(-100%);
+}
+.hizli-ekle-serit button {
+  position: relative;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yumusak-pembe);
+  color: var(--vurgu-metin);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+/* Dokunmatik ekranda görünen 36 px, dokunma alanı 44 px. */
+.hizli-ekle-serit button::after {
+  content: '';
+  position: absolute;
+  inset: -4px -3px;
+}
+.hizli-ekle-serit button:focus-visible {
+  outline: 3px solid var(--secili);
+  outline-offset: 2px;
+}
 .dal-paneli {
   /* Sağda, yakınlaştırma çubuğunun altında: Drawnix'in sol araçlarını ve haritanın ortasını kapatmaz. */
   position: absolute;
