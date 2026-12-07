@@ -41,6 +41,7 @@ const sayiMetni = (s: YedekPlani['projeler'][number]['sayilar']) =>
     [s.kararlar, 'karar'],
     [s.surumler, 'sürüm'],
     [s.promptlar, 'prompt sürümü'],
+    [s.yontemler, 'yöntem sürümü'],
     [s.dosyalar, 'dosya'],
     [s.gorevler, 'görev'],
   ]
