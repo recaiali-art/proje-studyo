@@ -17,6 +17,7 @@ import {
 } from './liste';
 import { tarihSaatYaz } from '../tarih';
 
+declare const __SURUM__: string;
 declare const __DERLEME__: string;
 
 const tarihSaat = tarihSaatYaz;
@@ -211,6 +212,10 @@ export function AyarlarEkrani() {
             Pafta <span className="ince">hakkında</span>
           </h2>
           <dl className="ayar-listesi">
+            <div>
+              <dt>Sürüm</dt>
+              <dd data-ayar="surum">{__SURUM__}</dd>
+            </div>
             <div>
               <dt>Derleme</dt>
               <dd data-ayar="derleme">{__DERLEME__}</dd>

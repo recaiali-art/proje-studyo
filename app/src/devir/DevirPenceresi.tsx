@@ -13,11 +13,13 @@ import {
   devirOlustur,
   devirVerisiOku,
   gizliOlabilir,
+  hassasIcerikTara,
   kayitliSecim,
   secimAnahtari,
   yeniSohbetPromptu,
   type DevirVerisi,
   type DosyaSecimi,
+  type HassasBulgu,
 } from './paket';
 
 const boyutYaz = (b: number) =>
@@ -50,6 +52,20 @@ export function DevirPenceresi({ proje, onKapat }: { proje: Proje; onKapat: () =
   const dahil = new Set(dosyalar.filter((d) => dahilMi(d, secim)).map((d) => d.id));
   const toplam = dosyalar.filter((d) => dahil.has(d.id)).reduce((t, d) => t + d.boyut, 0);
   const prompt = veri ? yeniSohbetPromptu(veri, new Date().toISOString()) : '';
+
+  // Pakete girecek metinler hassas içerik için taranır (rapor T02); seçim değişince yeniden.
+  const [bulgular, setBulgular] = useState<HassasBulgu[]>([]);
+  const dahilAnahtari = [...dahil].sort().join(',');
+  useEffect(() => {
+    if (!veri) return;
+    let iptal = false;
+    hassasIcerikTara(veri, new Set(dahilAnahtari ? dahilAnahtari.split(',') : []))
+      .then((b) => !iptal && setBulgular(b))
+      .catch(() => !iptal && setBulgular([]));
+    return () => {
+      iptal = true;
+    };
+  }, [veri, dahilAnahtari]);
 
   const degistir = (id: string, deger: boolean) => setSecim((s) => ({ ...s, [id]: deger }));
 
@@ -122,6 +138,20 @@ export function DevirPenceresi({ proje, onKapat }: { proje: Proje; onKapat: () =
               </label>
             ))}
           </fieldset>
+          {bulgular.length > 0 && (
+            <div className="hassas-uyari" role="status" data-devir-hassas>
+              <strong>Hassas bilgi olabilir.</strong> Paylaşmadan önce şu yerleri kontrol et; gerekiyorsa kaydı düzelt ya da dosyayı
+              dışarıda bırak:
+              <ul>
+                {bulgular.slice(0, 8).map((b) => (
+                  <li key={b.yer}>
+                    {b.yer} <span className="ince">· {b.turler.join(', ')}</span>
+                  </li>
+                ))}
+              </ul>
+              {bulgular.length > 8 && <span className="ince">ve {bulgular.length - 8} yer daha.</span>}
+            </div>
+          )}
           <p className="ipucu" data-devir-ozet>
             {dahil.size} dosya ({boyutYaz(toplam)}) pakete girecek. Paket şifreli değildir: parola, anahtar ya da kişisel bilgi
             içeren dosyaları dışarıda bırak. Çöpteki kayıtlar ve işlem geçmişi girmez.

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { kaliciDepolamaIste } from './cekirdek/vt';
+import { kaliciDepolamaIste, vtDurumunuDinle, type VtDurumu } from './cekirdek/vt';
 import { ayarOku, ayarYaz, listele, oku, topluEkle } from './cekirdek/komutlar';
 import { hataCevir } from './cekirdek/hatalar';
 import type { Proje } from './cekirdek/sema';
@@ -108,6 +108,8 @@ export function App() {
   const [cevrimdisiHazir, setCevrimdisiHazir] = useState(false);
   const [kalici, setKalici] = useState<boolean | null>(null);
   const [gecikme, setGecikme] = useState<string | null>(null);
+  const [vtDurumu, setVtDurumu] = useState<VtDurumu>(null);
+  useEffect(() => vtDurumunuDinle(setVtDurumu), []);
 
   useEffect(() => {
     const degisti = () => setRota(rotaOku());
@@ -333,6 +335,24 @@ export function App() {
             </div>
           </header>
 
+          {vtDurumu === 'bekliyor' && (
+            <div className="uyari-seridi" role="status" data-uyari="vt-bekliyor">
+              <span>
+                Pafta güncelleniyor ama başka bir sekmede eski sürümü açık. O sekmeyi kapat; güncelleme kendiliğinden
+                sürer, verin değişmez.
+              </span>
+            </div>
+          )}
+          {vtDurumu === 'eskidi' && (
+            <div className="uyari-seridi" role="alert" data-uyari="vt-eskidi">
+              <span>
+                Pafta başka bir sekmede yeni sürüme güncellendi. Bu sekme artık kaydedemez; sayfayı yenile.
+              </span>
+              <button type="button" onClick={() => window.location.reload()}>
+                Yenile
+              </button>
+            </div>
+          )}
           {acilisHatasi && (
             <div className="uyari-seridi" role="alert" data-uyari="acilis">
               <span>{acilisHatasi}</span>
