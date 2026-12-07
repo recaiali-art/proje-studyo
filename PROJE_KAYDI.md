@@ -75,9 +75,10 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 - **Tahtada dal yapıştırma düzeltmesi** (2026-12-07, PR; kullanıcı seçti): seçim yokken yapıştırılan boş dal yeni haritada Çince "思维导图" gösteriyordu. Adapter yapıştırmadan önce boş dala Türkçe varsayılan başlığı ("Ana konu") verir; başlıklı dal başlığını korur, yeni harita olarak eklenmesi Drawnix davranışında kalır. Yama yok (K-004). `scripts/yapistir_test.py` (port 4341) bulutta geçti; eski kodda başarısız. Sonraki boş port 4342.
 - **F1 kapanışı** (2026-12-06, PR #44 birleşti; kullanıcı seçti): K-016 V1'de koyu tema yok (kullanıcı seçti). `scripts/tasarim_test.py` (T01–T03, T05; T04 erişilebilirlik testinde) geçti; 360 px alt menü yana kayar; "Pafta · F4" rozeti kaldırıldı. [F1 doğrulama](docs/f1-dogrulama.md).
 - **F1 kabul edildi (2026-12-06).** Kullanıcı F1 testlerinin sonucunu onayladı (seçim kartı).
-- **F7 yöntem kartları** (2026-12-06, PR; kullanıcı seçti): yöntem projede durur, tüm projelerin yöntemleri ortak listede görünür ve kopyayla eklenir (kullanıcı "Projede + ortak liste"yi seçti; tek ortak kitaplık reddedildi). `yontemler` deposu VT v4, yedek biçimi 3. F7-T04 (kaynak ve kullanım notu görünür) `scripts/yontemler_test.py` (port 4340) ile bulutta geçti; F7-T03 kopyalama prompt ve yöntemde zaten var (pano, izin yoksa eski yol).
+- **F7 yöntem kartları** (2026-12-06, PR; kullanıcı seçti): yöntem projede durur, tüm projelerin yöntemleri ortak listede görünür ve kopyayla eklenir (kullanıcı "Projede + ortak liste"yi seçti; tek ortak kitaplık reddedildi). `yontemler` deposu VT v4, yedek biçimi 3. F7-T04 (kaynak ve kullanım notu görünür) `scripts/yontemler_test.py` (port 4340) ile bulutta geçti; F7-T03 kopyalama prompt ve yöntemde zaten var (pano, izin yoksa eski yol). PR #46 ve yedek önizlemesinde yöntem sayısı PR #47 birleşti.
+- **F7 kabul edildi (2026-12-07).** Kullanıcı Windows Chrome ve Android tablette yöntem kartı, yeni sürüm, başka projeye aktarma ve yedekte yöntem sayısını denedi; hepsi geçti. [F7 doğrulama](docs/f7-dogrulama.md).
 - **K-017 V1'de Mermaid yok** (2026-12-07; kullanıcı seçti): Mermaid yükseltilmez, geliştirilmez, kabul testine girmez; F4-T08 kapsam dışı. Drawnix'in kendi menüsündeki "Mermaid'den tahtaya" olduğu gibi durur (K-004). [Kararlar](docs/kararlar.md).
 
 ## Sıradaki iş
 
-F7 yöntem kartlarının kullanıcı cihazında denemesi (kullanıcı sonraya bıraktı). Açık karar kalmadı; sonraki iş Ali'ye seçim kartıyla sorulur.
+F7 kabul kaydı PR'ının birleşmesi. Açık karar kalmadı; sonraki iş Ali'ye seçim kartıyla sorulur.
