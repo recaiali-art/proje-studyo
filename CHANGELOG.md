@@ -1,6 +1,8 @@
 # Değişiklik geçmişi
 
-## Yayımlanmamış — 2026-12-06
+## Yayımlanmamış — 2026-12-07
+
+- Karar K-017: V1'de Mermaid yok. Mermaid yükseltilmez ve kabul testine girmez (F4-T08 kapsam dışı); Drawnix'in kendi "Mermaid'den tahtaya" menüsü olduğu gibi durur. Uygulama kodu değişmedi.
 
 - Yedek geri yükleme önizlemesi projedeki yöntem kartı sayısını da gösterir ("N yöntem sürümü").
 
