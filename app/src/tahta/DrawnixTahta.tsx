@@ -17,6 +17,7 @@ import {
 } from '@plait/core';
 import {
   copyNewNode,
+  getDefaultMindNameText,
   getFirstLevelElement,
   insertElementHandleAbstract,
   insertElementHandleRightNodeCount,
@@ -99,13 +100,38 @@ function dallariKardesOlarakCogalt(b: Pano): boolean {
   return true;
 }
 
-type Ekleyen = (veri: unknown, nokta: unknown, islem?: string) => void;
+// Seçim yokken (ya da birden çok öğe seçiliyken) yapıştırılan dal, Plait'te yeni bir zihin haritasının
+// kökü olur (adjustNodeToRoot). Dal başlıklıysa kök o başlığı korur; dal boşsa Plait köke Türkçeye
+// çevrilemeyen "思维导图" yazar. Burada boş dalın başlığı, yeni haritanın Türkçe varsayılanı ("Ana konu")
+// yapılır. Tek öğe seçiliyken yapıştırınca dal onun alt düğümü olur; bu Plait'in davranışında kalır.
+type Konu = { children?: unknown[] };
+const konuMetni = (dugum: unknown): string => {
+  const d = dugum as { text?: unknown; children?: unknown[] };
+  if (typeof d?.text === 'string') return d.text;
+  return Array.isArray(d?.children) ? d.children.map(konuMetni).join('') : '';
+};
 
-function cogaltmayiDuzelt(b: Pano) {
+function bosDallaraBaslikVer(b: Pano, ogeler: PlaitElement[]): PlaitElement[] {
+  return ogeler.map((e) => {
+    const veri = e.data as { topic?: Konu } | undefined;
+    if (!MindElement.isMindElement(b, e) || PlaitMind.isMind(e) || !veri?.topic || konuMetni(veri.topic)) return e;
+    return { ...e, data: { ...veri, topic: { ...veri.topic, children: [{ text: getDefaultMindNameText(b) }] } } };
+  });
+}
+
+type PanoVerisi = { elements?: PlaitElement[] };
+type Ekleyen = (veri: PanoVerisi | undefined, nokta: unknown, islem?: string) => void;
+
+function eklemeyiDuzelt(b: Pano) {
   const pano = b as Pano & { insertFragment: Ekleyen };
   const asil = pano.insertFragment;
   pano.insertFragment = (veri, nokta, islem) => {
-    if (islem === WritableClipboardOperationType.duplicate && dallariKardesOlarakCogalt(b)) return;
+    const cogaltma = islem === WritableClipboardOperationType.duplicate;
+    if (cogaltma && dallariKardesOlarakCogalt(b)) return;
+    // Plait'in dalı yeni kök yapacağı durumlar: çoğaltma ya da tek öğe seçili olmayan yapıştırma.
+    if (veri?.elements?.length && (cogaltma || getSelectedElements(b).length !== 1)) {
+      veri = { ...veri, elements: bosDallaraBaslikVer(b, veri.elements) };
+    }
     asil(veri, nokta, islem);
   };
 }
@@ -234,7 +260,7 @@ export function DrawnixTahta({ deger, onDegis, onUyari, onSecim, komutRef, ilkSe
     onSelectionChange: () => secimBildir(),
     afterInit: (b: Pano) => {
       tahta.current = b;
-      cogaltmayiDuzelt(b);
+      eklemeyiDuzelt(b);
       // Tahta ilk kez çizildikten sonra seçilir; öncesinde seçim görünmez.
       if (ilkSecim) window.setTimeout(() => ogeyiSec(ilkSecim), 0);
     },

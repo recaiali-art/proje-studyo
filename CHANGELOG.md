@@ -12,6 +12,8 @@
 
 - Tahta düzeltmesi: zihin haritasında bir dal **Çoğalt** (ya da Ctrl+D) ile çoğaltılınca Drawnix kopyayı ayrı bir harita kökü yapıp aslının üstüne koyuyordu; dal boşsa köke Çince "思维导图" yazıyordu, kopya araç penceresinin altında kalıp silinemiyordu. Artık dal aslının hemen altına, alt düğümleriyle kardeş olarak çoğaltılır; tek Geri al ile döner. Kökü çoğaltmak eskisi gibi ayrı harita açar. Drawnix kaynağına dokunulmadı (K-004, `DrawnixTahta.tsx`). Yeni tarayıcı testi `scripts/cogalt_test.py` CI'da.
 
+- Tahta düzeltmesi: tahtada hiçbir şey seçili değilken kopyalanmış bir zihin haritası dalı yapıştırılınca Drawnix onu yeni bir harita olarak ekler; dal boşsa yeni haritanın kutusunda Çince "思维导图" yazıyordu. Artık boş dal "Ana konu" başlığıyla gelir; başlıklı dal kendi başlığını ve alt düğümlerini korur. Yapıştırılan kutu seçili gelir, Delete ile silinir, Geri al ile döner. Bir düğüm seçiliyken yapıştırmak eskisi gibi onun altına ekler. Drawnix kaynağına dokunulmadı (K-004, `DrawnixTahta.tsx`). Yeni tarayıcı testi `scripts/yapistir_test.py` CI'da.
+
 - F1 tasarım ve Türkçe kapanışı: yeni tarayıcı testi `scripts/tasarim_test.py` CI'da (Drawnix Türkçe anahtarları ve ekranda İngilizce/Çince kalmaması, açık temada AA karşıtlık, 768×1024, 1024×768, 360 ve 1440 genişlikte taşma). Telefonda (360 px) alt menü artık yana kayar ve açık ekranın öğesini gösterir; önce son üç öğeye ulaşılamıyordu. Başlıktaki eski "Pafta · F4" rozeti kaldırıldı. Karar K-016: V1'de koyu tema yok. Ayrıntı: `docs/f1-dogrulama.md`.
 
 - F12 kararlılık kabul edildi: cihaz denemesi (T03) Windows Chrome ve Android tablette geçti (`docs/f12-dogrulama.md`). Uygulama kodu değişmedi.

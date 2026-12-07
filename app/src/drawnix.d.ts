@@ -36,6 +36,7 @@ declare module '@plait/mind' {
     setAbstractsByRefs(board: PlaitBoard, refs: Map<PlaitElement, Ref>): void;
   };
   export function copyNewNode(element: PlaitElement): PlaitElement;
+  export function getDefaultMindNameText(board: PlaitBoard): string;
   export function getFirstLevelElement(elements: PlaitElement[]): PlaitElement[];
   export function isInRightBranchOfStandardLayout(element: PlaitElement): boolean;
   export function insertElementHandleRightNodeCount(board: PlaitBoard, path: number[], count: number, refs?: Ref[]): Ref[];
