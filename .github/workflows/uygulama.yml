@@ -100,6 +100,9 @@ jobs:
       - name: Zihin haritası çoğaltma testi (F4)
         run: python -I scripts/cogalt_test.py app/dist cevrimdisi-sonuc/cogalt
 
+      - name: Zihin haritası dalı yapıştırma testi (F4)
+        run: python -I scripts/yapistir_test.py app/dist cevrimdisi-sonuc/yapistir
+
       - name: Nota bağlama testi (F4-T06)
         run: python -I scripts/notbagi_test.py app/dist cevrimdisi-sonuc/notbagi
 
