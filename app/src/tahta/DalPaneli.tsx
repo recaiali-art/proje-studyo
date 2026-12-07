@@ -1,7 +1,7 @@
 // Zihin haritası düğümü seçiliyken açılan dal biçimi ve düzen paneli.
 // Drawnix'e dokunmaz (K-004): değişiklikler TahtaKomutlari üzerinden Plait'e yazılır.
 import { useEffect, useRef, type RefObject } from 'react';
-import { TAHTAYA_EKLI, type SeciliOge, type TahtaKomutlari } from './DrawnixTahta';
+import { tahtaTuslariniDurdur, TAHTAYA_EKLI, type SeciliOge, type TahtaKomutlari } from './DrawnixTahta';
 import {
   belirtecRengi,
   CIZGI_DESENLERI,
@@ -42,6 +42,7 @@ export function DalPaneli({ secili, komut, onKapat }: Ozellikler) {
       className={`dal-paneli ${TAHTAYA_EKLI}`}
       aria-label="Dal biçimi"
       data-dal-paneli=""
+      onKeyDown={tahtaTuslariniDurdur}
     >
       <header>
         <h2>

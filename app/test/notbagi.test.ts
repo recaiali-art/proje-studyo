@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ekle, listele } from '../src/cekirdek/komutlar';
 import type { Pano } from '../src/cekirdek/sema';
 import { yedekCoz, yedekOlustur, yedekUygula } from '../src/cekirdek/yedek';
-import { NOT_ALANI, notBaglari, notBaglariniYenile, ogeMetni } from '../src/tahta/liste';
+import { NOT_ALANI, notBaglari, notBaglariniYenile, notluOgeIdleri, ogeMetni } from '../src/tahta/liste';
 
 const pano = (id: string, children: unknown[], copte = false): Pano => ({
   id,
@@ -78,5 +78,11 @@ describe('F4-T06 yedek', () => {
     expect([...baglar.keys()]).toEqual([kopyaNot.id]);
     // Asıl proje kendi notuna bağlı kalır.
     expect([...notBaglari(await listele('panolar', p.id)).keys()]).toEqual([n.id]);
+  });
+
+  it('nota bağlı öğelerin kimliklerini zihin haritası alt düğümleriyle birlikte bulur (not simgeleri)', () => {
+    expect(notluOgeIdleri([KUTU, ZIHIN])).toEqual(['kutu', 'dal1', 'dal2']);
+    expect(notluOgeIdleri([{ id: 'x', type: 'geometry' }])).toEqual([]);
+    expect(notluOgeIdleri(undefined)).toEqual([]);
   });
 });

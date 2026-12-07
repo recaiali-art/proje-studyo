@@ -50,6 +50,15 @@ export function ogeMetni(oge: unknown): string {
   return parcalar.join('').replace(/\s+/g, ' ').trim();
 }
 
+/** Tahtada nota bağlı öğelerin kimlikleri (zihin haritası alt düğümleri dahil). */
+export function notluOgeIdleri(ogeler: unknown): string[] {
+  const idler: string[] = [];
+  gez(ogeler, (o) => {
+    if (typeof o[NOT_ALANI] === 'string' && typeof o.id === 'string') idler.push(o.id);
+  });
+  return idler;
+}
+
 export type NotBagi = { panoId: string; panoAd: string; ogeId: string; ogeMetni: string };
 
 /** Projenin (çöpte olmayan) tahtalarındaki not bağları: not kimliği → bağlar. */

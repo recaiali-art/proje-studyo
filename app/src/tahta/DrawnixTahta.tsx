@@ -30,7 +30,7 @@ import {
   MindTransforms,
   PlaitMind,
 } from '@plait/mind';
-import { NOT_ALANI, ogeMetni } from './liste';
+import { NOT_ALANI, notluOgeIdleri, ogeMetni } from './liste';
 import { altAgacYollari, dalBilgisi, plaitAlanlari, type DalAyari, type DalBilgisi, type Duzen } from './dal';
 import { cocukYonu, type Kutu, type Yon } from './hizli';
 import { dosyaSiniriKur } from '../dosya-siniri';
@@ -63,6 +63,15 @@ type Ozellikler = {
 export const TAHTAYA_EKLI = 'plait-board-attached';
 
 /** `dal`: seçili öğe zihin haritası düğümüyse dal ayarları, değilse null. */
+/**
+ * Tahtaya ait panel ve şeritlere verilir: Plait tuşları belge düzeyinde dinler; odak panelin bir
+ * düğmesindeyken basılan Delete, Backspace ya da harf seçili düğümü silmesin veya düzenlemesin.
+ * Esc geçer (paneller onunla kapanır).
+ */
+export function tahtaTuslariniDurdur(o: KeyboardEvent<HTMLElement>) {
+  if (o.key !== 'Escape') o.stopPropagation();
+}
+
 export type SeciliOge = { id: string; metin: string; notId: string | null; dal: DalBilgisi | null };
 
 export type TahtaKomutlari = {
@@ -78,6 +87,10 @@ export type TahtaKomutlari = {
   dugumYeri: (ogeId: string) => { kutu: Kutu; yon: Yon; kok: boolean } | null;
   /** Düğüme alt dal ya da kardeş ekler, yeni düğümü seçip yazmaya açar (Tab / Enter ile aynı). */
   hizliEkle: (ogeId: string, tur: 'alt' | 'kardes') => boolean;
+  /** Nota bağlı ve şu an çizili öğelerin ekrandaki kutuları (daralmış dalların içindekiler hariç). */
+  notluYerler: () => { id: string; kutu: Kutu }[];
+  /** Öğeyi görünümü değiştirmeden seçer; öğe yoksa false. */
+  yerindeSec: (ogeId: string) => boolean;
 };
 
 // Plait, zihin haritasında bir dalı "Çoğalt" (Ctrl+D) ile kopyalayınca onu ayrı bir zihin haritası
@@ -214,8 +227,36 @@ export function DrawnixTahta({ deger, onDegis, onUyari, onSecim, komutRef, ilkSe
     return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
   };
 
+  // Nota bağlı öğeler tahta her değiştiğinde yeniden bulunur; simgeler her karede yalnız bunları ölçer.
+  const notlular = useRef<string[]>([]);
+
   useImperativeHandle(komutRef, () => ({
     ogeyiSec,
+    notluYerler: () => {
+      const b = tahta.current;
+      if (!b) return [];
+      const yerler: { id: string; kutu: Kutu }[] = [];
+      for (const id of notlular.current) {
+        const oge = getElementById(b, id);
+        if (!oge) continue;
+        try {
+          const kutu = ekranKutusu(b, oge);
+          if (kutu.w > 0 && kutu.h > 0) yerler.push({ id, kutu });
+        } catch {
+          // Daralmış dalın içindeki düğüm çizili değildir; Plait kutusunu veremez.
+        }
+      }
+      return yerler;
+    },
+    yerindeSec: (ogeId) => {
+      const b = tahta.current;
+      const oge = b && getElementById(b, ogeId);
+      if (!b || !oge) return false;
+      clearSelectedElement(b);
+      addSelectedElement(b, oge);
+      secimBildir();
+      return true;
+    },
     dugumYeri: (ogeId) => {
       const b = tahta.current;
       const oge = b && getElementById(b, ogeId);
@@ -339,12 +380,14 @@ export function DrawnixTahta({ deger, onDegis, onUyari, onSecim, komutRef, ilkSe
     initialLanguage: 'tr',
     tutorial: false,
     onChange: (yeni: unknown) => {
+      notlular.current = notluOgeIdleri((yeni as TahtaVerisi).children);
       onDegis(yeni as TahtaVerisi);
       secimBildir();
     },
     onSelectionChange: () => secimBildir(),
     afterInit: (b: Pano) => {
       tahta.current = b;
+      notlular.current = notluOgeIdleri(b.children);
       eklemeyiDuzelt(b);
       // Tahta ilk kez çizildikten sonra seçilir; öncesinde seçim görünmez.
       if (ilkSecim) window.setTimeout(() => ogeyiSec(ilkSecim), 0);
