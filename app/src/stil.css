@@ -191,6 +191,55 @@ button {
   outline: 3px solid var(--secili);
   outline-offset: 2px;
 }
+/* Hata sınırı: bir ekran çökerse uygulama beyaz kalmaz (HataSiniri.tsx). */
+.hata-siniri {
+  margin: 24px auto;
+  max-width: 560px;
+  padding: 24px;
+  border-radius: var(--yaricap-orta);
+  background: var(--yuzey);
+  box-shadow: var(--golge-kart);
+}
+.hata-siniri.tum {
+  margin-top: 10vh;
+}
+.hata-siniri h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+}
+.hata-siniri p {
+  margin: 0 0 12px;
+  color: var(--metin-ikincil);
+  line-height: 1.5;
+}
+.hata-siniri .hata-ayrinti code {
+  word-break: break-word;
+  color: var(--vurgu-metin);
+}
+.hata-dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hata-dugmeler button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  background: var(--yuzey);
+  color: var(--metin);
+  cursor: pointer;
+}
+.hata-dugmeler button.birincil {
+  border-color: var(--vurgu);
+  background: var(--vurgu);
+  color: var(--yuzey);
+}
+.hata-dugmeler button:focus-visible {
+  outline: 3px solid var(--secili);
+  outline-offset: 2px;
+}
 .nokta {
   width: 8px;
   height: 8px;
