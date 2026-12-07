@@ -8,7 +8,7 @@ Yöntem kartı eklenir; adımlar Markdown olarak, kaynak ve kullanım notu kartt
 görünür (F7-T04). Kopyalanır, yeni sürüm eklenir (eski sürüm değişmez), geçmiş
 görünür. İkinci projede "Başka projeden…" listesinde ilk projenin yöntemi kaynak
 proje adıyla görünür; "Bu projeye ekle" v1 kopya açar, liste "Bu projede var" der,
-kopyada değişiklik ilk projeyi etkilemez. Çöp / geri al / kalıcı sil denenir.
+kopyada değişiklik ilk projeyi etkilemez. Çöp / geri al / kalıcı sil denenir. İndirilen yedeğin önizlemesinde yöntem sayıları görünür.
 Masaüstü, ortak liste ve tablet dikey ekran görüntüleri yazılır.
 Herhangi bir adım başarısızsa çıkış kodu 1 olur.
 """
@@ -243,6 +243,22 @@ with sync_playwright() as p:
     sayfa.locator("dialog[open]").get_by_role("button", name="Bu projeye ekle").click()
     sayfa.locator("dialog[open]").get_by_text("Bu projede var").wait_for()
     sayfa.locator("dialog[open]").get_by_role("button", name="Kapat").click()
+    # Yedek: indirilen yedeği seçince önizlemede yöntem sayısı görünür (geri yüklenmez)
+    sayfa.get_by_role("link", name="Yedek al", exact=True).click()
+    sayfa.wait_for_selector(".yedek")
+    with sayfa.expect_download() as bekleyen:
+        sayfa.get_by_role("button", name="Yedeği indir").click()
+    yedek = CIKTI / "pafta-yedek.zip"
+    bekleyen.value.save_as(str(yedek))
+    sayfa.locator('input[type="file"][aria-label="Yedek dosyası"]').set_input_files(str(yedek))
+    sayfa.wait_for_selector("[data-plan]")
+    plan = sayfa.locator("[data-plan]").inner_text()
+    adim("yedek_onizlemede_yontem", "2 yöntem sürümü" in plan and "1 yöntem sürümü" in plan, plan.replace("\n", " | ")[:200])
+    listeye_git(sayfa)
+    kart(sayfa, "Kese").get_by_role("button", name="Aç").click()
+    sayfa.wait_for_selector('[data-kayit="kaydedildi"]', timeout=15000)
+    sayfa.get_by_role("link", name="Yöntemler", exact=True).click()
+    sayfa.wait_for_selector(".yontem-kart")
     sayfa.set_viewport_size({"width": 800, "height": 1280})
     sayfa.wait_for_timeout(300)
     sayfa.screenshot(path=str(CIKTI / "3-yontemler-tablet-dikey.png"))
