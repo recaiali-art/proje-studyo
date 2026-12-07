@@ -75,7 +75,8 @@ Güncelleme: 2026-12-04. Kalıcı durum kaynağı bu depodur.
 - **F1 kapanışı** (2026-12-06, PR #44 birleşti; kullanıcı seçti): K-016 V1'de koyu tema yok (kullanıcı seçti). `scripts/tasarim_test.py` (T01–T03, T05; T04 erişilebilirlik testinde) geçti; 360 px alt menü yana kayar; "Pafta · F4" rozeti kaldırıldı. [F1 doğrulama](docs/f1-dogrulama.md).
 - **F1 kabul edildi (2026-12-06).** Kullanıcı F1 testlerinin sonucunu onayladı (seçim kartı).
 - **F7 yöntem kartları** (2026-12-06, PR; kullanıcı seçti): yöntem projede durur, tüm projelerin yöntemleri ortak listede görünür ve kopyayla eklenir (kullanıcı "Projede + ortak liste"yi seçti; tek ortak kitaplık reddedildi). `yontemler` deposu VT v4, yedek biçimi 3. F7-T04 (kaynak ve kullanım notu görünür) `scripts/yontemler_test.py` (port 4340) ile bulutta geçti; F7-T03 kopyalama prompt ve yöntemde zaten var (pano, izin yoksa eski yol).
+- **K-017 V1'de Mermaid yok** (2026-12-07; kullanıcı seçti): Mermaid yükseltilmez, geliştirilmez, kabul testine girmez; F4-T08 kapsam dışı. Drawnix'in kendi menüsündeki "Mermaid'den tahtaya" olduğu gibi durur (K-004). [Kararlar](docs/kararlar.md).
 
 ## Sıradaki iş
 
-F7 yöntem kartları PR'ının birleşmesi ve kullanıcının cihazda denemesi. Sonra Ali'ye seçim kartıyla sorulur; açık kalan: Mermaid kararı.
+F7 yöntem kartlarının kullanıcı cihazında denemesi (kullanıcı sonraya bıraktı). Açık karar kalmadı; sonraki iş Ali'ye seçim kartıyla sorulur.
