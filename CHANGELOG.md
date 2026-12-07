@@ -1,6 +1,8 @@
 # Değişiklik geçmişi
 
-## Yayımlanmamış — 2026-12-06
+## Yayımlanmamış — 2026-12-07
+
+- Karar K-017: V1'de Mermaid yok. Mermaid yükseltilmez ve kabul testine girmez (F4-T08 kapsam dışı); Drawnix'in kendi "Mermaid'den tahtaya" menüsü olduğu gibi durur. Uygulama kodu değişmedi.
 
 - F7 yöntem kartları (F7-T04): yeni **Yöntemler** bölümü. Kart adımları (Markdown), kaynağı ve kullanım notunu gösterir; prompt gibi sürümlüdür (düzenleme yeni sürüm, eskisi değişmez, geçmiş görülür), kopyalanır, çöpe atılır. "Başka projeden…" tüm projelerin yöntemlerini listeler, "Bu projeye ekle" v1 kopya açar. Veritabanı v4 (yalnız yeni depo), yedek biçimi 3 (1 ve 2 açılır); şablondan proje ve devir paketi (`yontemler.md`) yöntemleri kapsar. Yeni tarayıcı testi `scripts/yontemler_test.py` CI'da.
 

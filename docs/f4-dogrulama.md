@@ -26,7 +26,7 @@ Masaüstü (1280×800) ve tablet dikey (800×1280) ekran görüntüleri CI çık
 
 ## Kapsam dışı ya da ayrı iş
 
-- F4-T08 Mermaid ve Markdown dönüştürme: Mermaid yükseltmesi [yama 0001](yamalar/) ile reddedildi; kapsam dışı.
+- F4-T08 Mermaid ve Markdown dönüştürme: [K-017](kararlar.md) ile V1'de kapsam dışı (Mermaid yükseltmesi [yama 0001](yamalar/) ile reddedilmişti).
 - JPG ve SVG dışa aktarma: [K-012](kararlar.md) ile kapsam dışı. Drawnix menüsünde kendi SVG seçeneği durur; JPG yoktur.
 - .drawnix dosyasının adı Drawnix'te zaman damgasıdır (ör. `1796375770358.drawnix`); değiştirmek yama ister, şimdilik böyle.
 

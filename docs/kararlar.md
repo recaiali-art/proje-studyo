@@ -2,6 +2,10 @@
 
 Aşağıdaki K-004–K-014 kararları kullanıcı tarafından 2026-12-03'te seçenek kartlarıyla onaylandı (onay kanıtı: oturum içi kullanıcı seçimi; ham sohbet yayımlanmaz). V1.0'daki ADR-001, 002, 003, 005 ve 006 önerilerinin yerine geçer.
 
+## K-017 — V1'de Mermaid yok — 2026-12-07
+
+Durum: kullanıcı onaylı (seçim kartı). Bağlam: Mermaid dönüştürme (F4-T08) F4'te kapsam dışı bırakılmıştı; Mermaid 12 yükseltmesi dönüştürücüyü bozduğu için [yama 0001](yamalar/README.md)'de reddedildi, derlemede güvenlik düzeltmeli Mermaid 10.9.8 duruyor. Karar: V1'de Mermaid bir Pafta özelliği değildir; yükseltilmez, geliştirilmez, kabul testine girmez. Drawnix'in kendi "Mermaid'den tahtaya" menüsü kaynağına dokunulmadığı için (K-004) olduğu gibi durur; desteklenen özellik sayılmaz. Gerekçe: Mermaid 12 Drawnix dönüştürücüsünü bozuyor; V1 kapsamı ve paket boyutu (K-011) sade kalır. Etkiler: F4-T08 kapsam dışı kalır. Mermaid V1 sonrasında ele alınırsa yükseltme, dönüştürücü uyumu ve elkjs lisansı (K-015) yeniden incelenir; menüyü gizlemek ayrı iş olur.
+
 ## K-016 — V1'de koyu tema yok — 2026-12-06
 
 Durum: kullanıcı onaylı (seçim kartı). Bağlam: F1 kapanışında "açık/koyu tema" testi (F1-T02) bekliyordu; tuvaldeki çizim renkleri Drawnix/Plait'indir ve belirteçlere bağlı değildir (K-004). Karar: V1 yalnız açık temayla çıkar; F1-T02 açık temada AA karşıtlık denetimiyle kapanır. Gerekçe: yarım bir koyu tema (koyu kabuk, açık tuval) göze batar; F1 daha hızlı kapanır. Etkiler: koyu tema V1 sonrasına yazılır; eklenirse `belirtecler.css`'e ikinci bir belirteç seti ve Drawnix'in kendi koyu temasıyla eşleşme gerekir.
@@ -68,6 +72,6 @@ Durum: kullanıcı talebi. İCON organizasyonu ve Drawnix V1.0 paketi temel alı
 
 ## Açık öneriler
 
-V1.0'daki ADR-001–006 [özgün karar defterinde](baslangic/12_Karar_ve_Risk_Defteri.md) tarihsel olarak korunur; 001, 002, 003, 005 ve 006 yukarıdaki K-004–K-007 ile karara bağlandı. Cihazlar, dosya limitleri, performans bütçesi, SVG/PDF ve özgün kod lisansı K-009–K-013, kalıcı ad (ADR-004) K-014 ile karara bağlandı. elkjs'in EPL-2.0 ile dağıtımı K-015. Açık karar kalmadı. Repo adı ve public görünürlük artık bilinen durumdur; tarihsel defterdeki bu iki belirsizlik güncelliğini yitirmiştir.
+V1.0'daki ADR-001–006 [özgün karar defterinde](baslangic/12_Karar_ve_Risk_Defteri.md) tarihsel olarak korunur; 001, 002, 003, 005 ve 006 yukarıdaki K-004–K-007 ile karara bağlandı. Cihazlar, dosya limitleri, performans bütçesi, SVG/PDF ve özgün kod lisansı K-009–K-013, kalıcı ad (ADR-004) K-014 ile karara bağlandı. elkjs'in EPL-2.0 ile dağıtımı K-015, koyu tema K-016, Mermaid K-017. Açık karar kalmadı. Repo adı ve public görünürlük artık bilinen durumdur; tarihsel defterdeki bu iki belirsizlik güncelliğini yitirmiştir.
 
 Yeni karar şablonu: ID / tarih / durum / bağlam / karar / gerekçe / etkiler / onay kanıtı. Geri alınan karar silinmez; yerine geçen karar bağlanır.
