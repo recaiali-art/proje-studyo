@@ -193,6 +193,10 @@ with sync_playwright() as p:
         sayfa.goto(ADRES + f"#/{ekran}")
         sayfa.wait_for_timeout(600)
         tara(sayfa, ekran)
+    # Ortak arama: sonuçlu ekran (kart bağlantıları, vurgu, tür filtreleri)
+    sayfa.goto(ADRES + "#/ara/proje")
+    sayfa.wait_for_timeout(600)
+    tara(sayfa, "ortak-arama")
     sayfa.goto(ADRES + "#/projeler")
     sayfa.wait_for_timeout(400)
     for ad, dugme in [("yeni-proje", "+ Yeni proje"), ("sablondan-yeni", "Şablondan yeni…"), ("devir-paketi", "Devir paketi…"), ("proje-duzenle", "Düzenle")]:

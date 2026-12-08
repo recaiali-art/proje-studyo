@@ -22,6 +22,7 @@ import {
   type DosyaFiltresi,
 } from './liste';
 import { gunYaz } from '../tarih';
+import { aktarilanArama } from '../arama/aktarim';
 
 const FILTRELER: { deger: DosyaFiltresi; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
@@ -42,7 +43,7 @@ type Silinecek = { dosya: Dosya; ortak: number };
 
 export function DosyalarEkrani({ projeId }: { projeId: string }) {
   const [dosyalar, setDosyalar] = useState<Dosya[] | null>(null);
-  const [arama, setArama] = useState('');
+  const [arama, setArama] = useState(aktarilanArama);
   const [filtre, setFiltre] = useState<DosyaFiltresi>('tumu');
   const [hata, setHata] = useState<string | null>(null);
   const [bilgi, setBilgi] = useState<string | null>(null);

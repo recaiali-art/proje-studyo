@@ -20,12 +20,12 @@ export function acilacakPano(etkin: Pano[], adres: string | null, son: string | 
 
 export const NOT_ALANI = 'paftaNot';
 
-type Oge = { id?: unknown; children?: unknown; [anahtar: string]: unknown };
+export type Oge = { id?: unknown; children?: unknown; [anahtar: string]: unknown };
 
 const ogeMi = (x: unknown): x is Oge => typeof x === 'object' && x !== null && !Array.isArray(x);
 
 /** Tahtadaki her öğeyi (zihin haritası alt düğümleri dahil) gezer. */
-function gez(ogeler: unknown, ziyaret: (o: Oge) => void) {
+export function gez(ogeler: unknown, ziyaret: (o: Oge) => void) {
   if (!Array.isArray(ogeler)) return;
   for (const o of ogeler) {
     if (!ogeMi(o)) continue;

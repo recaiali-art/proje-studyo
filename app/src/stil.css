@@ -1756,3 +1756,76 @@ a.rozet {
   color: var(--yumusak-sari-metin);
   box-shadow: none;
 }
+
+/* Tüm projelerde ortak arama (U02) */
+.arama-durumu {
+  margin: 0;
+  min-height: 1em;
+  color: var(--metin-ikincil);
+  font-size: 13px;
+}
+.arama-durumu:empty {
+  display: none;
+}
+.arama-sonuclari {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.arama-kart {
+  padding: 0;
+}
+.arama-baglanti {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 20px;
+  border-radius: var(--yaricap-buyuk);
+  color: var(--metin);
+  text-decoration: none;
+}
+.arama-baglanti:focus-visible {
+  outline: 3px solid var(--secili);
+  outline-offset: 2px;
+}
+.arama-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--metin-ikincil);
+  font-size: 13px;
+}
+.arama-proje {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.arama-baslik {
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.arama-parca {
+  color: var(--metin-ikincil);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.arama-sonuclari mark {
+  padding: 0 2px;
+  border-radius: 4px;
+  background: var(--yumusak-sari);
+  color: var(--metin);
+}
+.rozet.arama-tur {
+  min-height: 26px;
+  box-shadow: none;
+  background: var(--yumusak-mavi);
+  color: var(--yumusak-mavi-metin);
+}
+.arama-daha {
+  align-self: center;
+}

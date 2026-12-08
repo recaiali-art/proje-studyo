@@ -19,13 +19,14 @@ import { kopyala } from '../promptlar/PromptlarEkrani';
 import { Markdown } from '../notlar/Markdown';
 import { gunSaatYaz } from '../tarih';
 import { kopyaAlanlari, ortakYontemler, yontemMetni, yontemSuz, type OrtakYontem, type YontemFiltresi } from './liste';
+import { aktarilanArama } from '../arama/aktarim';
 
 type Form = { onceki: Yontem | null; baslik: string; adimlar: string; kaynak: string; notlar: string; etiketler: string };
 type Ortak = { arama: string; liste: OrtakYontem[] | null; projeler: Proje[]; hepsi: Yontem[] };
 
 export function YontemlerEkrani({ projeId }: { projeId: string }) {
   const [hepsi, setHepsi] = useState<Yontem[] | null>(null);
-  const [arama, setArama] = useState('');
+  const [arama, setArama] = useState(aktarilanArama);
   const [filtre, setFiltre] = useState<YontemFiltresi>('etkin');
   const [hata, setHata] = useState<string | null>(null);
   const [bilgi, setBilgi] = useState<string | null>(null);
