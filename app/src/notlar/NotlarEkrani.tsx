@@ -11,6 +11,7 @@ import { notSayilari, notSuz, type NotFiltresi } from './liste';
 import { notBaglari, type NotBagi } from '../tahta/liste';
 import { Markdown } from './Markdown';
 import { gunSaatYaz } from '../tarih';
+import { aktarilanArama } from '../arama/aktarim';
 
 const FILTRELER: { deger: NotFiltresi; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
@@ -30,7 +31,7 @@ export function NotlarEkrani({ projeId, notId }: { projeId: string; notId?: stri
   const [baglar, setBaglar] = useState<Map<string, NotBagi[]>>(new Map());
   const [vurgulu, setVurgulu] = useState<string | null>(null);
   const acilan = useRef<string | null>(null);
-  const [arama, setArama] = useState('');
+  const [arama, setArama] = useState(aktarilanArama);
   const [filtre, setFiltre] = useState<NotFiltresi>('tumu');
   const [hata, setHata] = useState<string | null>(null);
   const [form, setForm] = useState<Form | null>(null);

@@ -6,6 +6,7 @@ import { hataCevir } from '../cekirdek/hatalar';
 import type { Karar, KararDurumu } from '../cekirdek/sema';
 import { DURUM_ADI, kararSayilari, kararSuz, type KararFiltresi } from './liste';
 import { gunYaz } from '../tarih';
+import { aktarilanArama } from '../arama/aktarim';
 
 const FILTRELER: { deger: KararFiltresi; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
@@ -34,7 +35,7 @@ function Bolum({ ad, metin }: { ad: string; metin: string }) {
 
 export function KararlarEkrani({ projeId }: { projeId: string }) {
   const [kararlar, setKararlar] = useState<Karar[] | null>(null);
-  const [arama, setArama] = useState('');
+  const [arama, setArama] = useState(aktarilanArama);
   const [filtre, setFiltre] = useState<KararFiltresi>('tumu');
   const [hata, setHata] = useState<string | null>(null);
   const [form, setForm] = useState<Form | null>(null);

@@ -270,7 +270,7 @@ with sync_playwright() as p:
         yeni.wait_for_timeout(400)
         if not yeni.get_by_role("button", name=re.compile(r"^\+ Yeni|Dosya ekle")).count() and bolum != "dosyalar":
             acilmayan.append(bolum)
-    for ekran in ["projeler", "yedek", "ayarlar"]:
+    for ekran in ["projeler", "ara", "yedek", "ayarlar"]:
         yeni.goto(ADRES + f"#/{ekran}")
         yeni.wait_for_timeout(400)
         if not yeni.locator("main h1").count():
