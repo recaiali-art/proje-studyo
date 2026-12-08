@@ -7,6 +7,7 @@ import { hataCevir } from '../cekirdek/hatalar';
 import type { Prompt } from '../cekirdek/sema';
 import { degerAnahtari, degiskenler, doldur, eksikDegiskenler, kayitliDegerler, promptSuz, type PromptFiltresi } from './liste';
 import { gunSaatYaz } from '../tarih';
+import { aktarilanArama } from '../arama/aktarim';
 
 const zamanYaz = gunSaatYaz;
 
@@ -34,7 +35,7 @@ type Doldurma = { prompt: Prompt; degerler: Record<string, string>; eksikOnay: b
 
 export function PromptlarEkrani({ projeId }: { projeId: string }) {
   const [hepsi, setHepsi] = useState<Prompt[] | null>(null);
-  const [arama, setArama] = useState('');
+  const [arama, setArama] = useState(aktarilanArama);
   const [filtre, setFiltre] = useState<PromptFiltresi>('etkin');
   const [hata, setHata] = useState<string | null>(null);
   const [bilgi, setBilgi] = useState<string | null>(null);

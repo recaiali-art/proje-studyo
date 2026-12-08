@@ -15,12 +15,13 @@ import { SurumlerEkrani } from './surumler/SurumlerEkrani';
 import { DosyalarEkrani } from './dosyalar/DosyalarEkrani';
 import { YedekEkrani } from './yedek/YedekEkrani';
 import { AyarlarEkrani } from './ayarlar/AyarlarEkrani';
+import { AramaEkrani } from './arama/AramaEkrani';
 import { AYAR, AYAR_OLAYI, acilisTercihi, gecikmeMetni, hatirlatmaGunu, yedekGecikmesi } from './ayarlar/liste';
 import { baslikBol } from './projeler/liste';
 import * as I from './ikonlar';
 import { HataSiniri } from './HataSiniri';
 
-// Kabuk ve gezinme. Adres: #/projeler (liste), #/yedek (yedek al / geri yükle), #/ayarlar, #/p/<projeId> (projenin son açılan tahtası),
+// Kabuk ve gezinme. Adres: #/projeler (liste), #/ara ya da #/ara/<sorgu> (tüm projelerde arama), #/yedek (yedek al / geri yükle), #/ayarlar, #/p/<projeId> (projenin son açılan tahtası),
 // #/p/<projeId>/t/<panoId> (belirli tahta), #/p/<projeId>/t/<panoId>/o/<öğe> (tahtada öğeyi seçer),
 // #/p/<projeId>/notlar (fikir ve notlar), #/p/<projeId>/notlar/<notId> (notu açar), #/p/<projeId>/kararlar, #/p/<projeId>/gorevler, #/p/<projeId>/promptlar,
 // #/p/<projeId>/yontemler, #/p/<projeId>/surumler, #/p/<projeId>/dosyalar.
@@ -28,13 +29,23 @@ import { HataSiniri } from './HataSiniri';
 // Görsel dil K-008 (D · Referanstan).
 
 type ProjeEkrani = 'tahta' | 'notlar' | 'kararlar' | 'gorevler' | 'promptlar' | 'yontemler' | 'surumler' | 'dosyalar';
-type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'yedek' } | { ekran: 'ayarlar' } | { ekran: ProjeEkrani; projeId: string; panoId?: string; ogeId?: string; notId?: string };
+type Rota = { ekran: 'baslangic' } | { ekran: 'projeler' } | { ekran: 'ara'; sorgu: string } | { ekran: 'yedek' } | { ekran: 'ayarlar' } | { ekran: ProjeEkrani; projeId: string; panoId?: string; ogeId?: string; notId?: string };
 
 function rotaOku(): Rota {
   const h = window.location.hash;
   if (h === '#/projeler') return { ekran: 'projeler' };
   if (h === '#/yedek') return { ekran: 'yedek' };
   if (h === '#/ayarlar') return { ekran: 'ayarlar' };
+  const a = /^#\/ara(?:\/(.*))?$/.exec(h);
+  if (a) {
+    let sorgu = '';
+    try {
+      sorgu = decodeURIComponent(a[1] ?? '');
+    } catch {
+      sorgu = a[1] ?? '';
+    }
+    return { ekran: 'ara', sorgu };
+  }
   const t = /^#\/p\/([0-9a-f-]{36})\/t\/([0-9a-f-]{36})(?:\/o\/([\w-]{1,64}))?$/i.exec(h);
   if (t) return { ekran: 'tahta', projeId: t[1], panoId: t[2], ogeId: t[3] };
   const n = /^#\/p\/([0-9a-f-]{36})\/notlar\/([0-9a-f-]{36})$/i.exec(h);
@@ -211,6 +222,7 @@ export function App() {
   const etkinProje = projeId ?? sonProjeId;
   const menu: MenuOgesi[] = [
     { ad: 'Projeler', ikon: <I.Projeler />, adres: '#/projeler', secili: rota.ekran === 'projeler' },
+    { ad: 'Ara', ikon: <I.Ara />, adres: '#/ara', secili: rota.ekran === 'ara' },
     {
       ad: 'Tahta',
       ikon: <I.Tahta />,
@@ -277,6 +289,8 @@ export function App() {
       ? ['Yedek', 've geri yükleme']
       : rota.ekran === 'ayarlar'
         ? ['Ayarlar', '']
+        : rota.ekran === 'ara'
+          ? ['Ara', 'tüm projelerde']
         : projeAcik && proje ? baslikBol(proje.ad) : ['Proje', 'Listesi'];
 
   return (
@@ -368,6 +382,7 @@ export function App() {
             {rota.ekran === 'projeler' && <ProjelerEkrani onAc={projeAc} />}
             {rota.ekran === 'yedek' && <YedekEkrani />}
             {rota.ekran === 'ayarlar' && <AyarlarEkrani />}
+            {rota.ekran === 'ara' && <AramaEkrani ilkSorgu={rota.sorgu} />}
             {tahtaAcik && proje && (
               <TahtaSayfasi
                 key={proje.id}

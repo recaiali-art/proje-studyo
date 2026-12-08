@@ -15,6 +15,7 @@ import {
   type SurumFiltresi,
 } from './liste';
 import { gunYaz } from '../tarih';
+import { aktarilanArama } from '../arama/aktarim';
 
 const FILTRELER: { deger: SurumFiltresi; ad: string }[] = [
   { deger: 'tumu', ad: 'Tümü' },
@@ -51,7 +52,7 @@ function Referans({ repo, ref }: { repo: string | undefined; ref: string }) {
 export function SurumlerEkrani({ projeId }: { projeId: string }) {
   const [proje, setProje] = useState<Proje | null>(null);
   const [surumler, setSurumler] = useState<Surum[] | null>(null);
-  const [arama, setArama] = useState('');
+  const [arama, setArama] = useState(aktarilanArama);
   const [filtre, setFiltre] = useState<SurumFiltresi>('tumu');
   const [hata, setHata] = useState<string | null>(null);
   const [form, setForm] = useState<Form | null>(null);

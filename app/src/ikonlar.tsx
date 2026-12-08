@@ -32,6 +32,12 @@ export const Projeler = () => (
     <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
   </Ikon>
 );
+export const Ara = () => (
+  <Ikon>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M16 16l4.5 4.5" />
+  </Ikon>
+);
 export const Tahta = () => (
   <Ikon>
     <rect x="3" y="4" width="18" height="14" rx="2" />

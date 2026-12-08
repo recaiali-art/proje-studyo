@@ -8,6 +8,7 @@ import type { Dosya, Gorev, GorevDurumu, Surum } from '../cekirdek/sema';
 import { Markdown } from '../notlar/Markdown';
 import { ASAMASIZ, DURUMLAR, DURUM_ADI, asamaOzeti, durumAlanlari, gorevSuz, type AsamaSecimi } from './liste';
 import { gunYaz } from '../tarih';
+import { aktarilanArama } from '../arama/aktarim';
 
 const tarihYaz = gunYaz;
 
@@ -27,7 +28,7 @@ export function GorevlerEkrani({ projeId }: { projeId: string }) {
   const [gorevler, setGorevler] = useState<Gorev[] | null>(null);
   const [surumler, setSurumler] = useState<Surum[]>([]);
   const [dosyalar, setDosyalar] = useState<Dosya[]>([]);
-  const [arama, setArama] = useState('');
+  const [arama, setArama] = useState(aktarilanArama);
   const [asama, setAsama] = useState<AsamaSecimi>(null);
   const [cop, setCop] = useState(false);
   const [hata, setHata] = useState<string | null>(null);

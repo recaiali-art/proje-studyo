@@ -339,6 +339,22 @@ export function promptSurumuEkle(onceki: Kayitlar['promptlar'], alanlar: PromptA
   return surumEkle('promptlar', onceki, alanlar);
 }
 
+/**
+ * Ortak arama (U02) için verilen türlerin bütün kayıtları, tek okuma işleminde.
+ * Yalnız okunur; çöp ve arşiv süzgeci aramanın kendisinde.
+ */
+export function tumKayitlar<T extends Exclude<KayitTuru, 'projeler'>>(turler: T[]): Promise<{ [K in T]: Kayitlar[K][] }> {
+  return islem(turler, 'readonly', async (tx) => {
+    const sonuc = {} as { [K in T]: Kayitlar[K][] };
+    await Promise.all(
+      turler.map(async (t) => {
+        sonuc[t] = (await istek(tx.objectStore(t).getAll())) as Kayitlar[typeof t][];
+      }),
+    );
+    return sonuc;
+  });
+}
+
 /** Tüm projelerin yöntem kartları (ortak liste; F7-T04). Yalnız okunur. */
 export function tumYontemler(): Promise<Kayitlar['yontemler'][]> {
   return islem(['yontemler'], 'readonly', (tx) => istek(tx.objectStore('yontemler').getAll() as IDBRequest<Kayitlar['yontemler'][]>));

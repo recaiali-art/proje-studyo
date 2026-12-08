@@ -136,6 +136,9 @@ jobs:
       - name: Erişilebilirlik testi (F12-T04, axe + klavye)
         run: python -I scripts/erisilebilirlik_test.py app/dist cevrimdisi-sonuc/erisilebilirlik
 
+      - name: Tüm projelerde ortak arama testi (U02)
+        run: python -I scripts/arama_test.py app/dist cevrimdisi-sonuc/arama
+
       - name: Tasarım ve Türkçe testi (F1)
         run: python -I scripts/tasarim_test.py app/dist cevrimdisi-sonuc/tasarim
 
