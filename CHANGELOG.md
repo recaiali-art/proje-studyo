@@ -1,6 +1,8 @@
 # Değişiklik geçmişi
 
-## Yayımlanmamış — 2026-12-07
+## 1.0.0 — 2026-12-08
+
+- **Sürüm 1.0.0**: ürün sahibi V1 yayınını onayladı; `1.0.0-rc.1` yerine `1.0.0` (Ayarlar → Pafta hakkında'da görünür). Uygulama kodu, veritabanı şeması ve yedek biçimi değişmedi.
 
 - **Açılışta beyaz ekran düzeltmesi:** art arda yayın olunca kurulu uygulama bazen beyaz ekranda kalıyordu. Neden: servis çalışanı yeni sürümü önbelleğe alırken tarayıcının HTTP önbelleğindeki (Pages 10 dk tutar) eski `index.html`'i alıyordu; bu sayfa yeni sürümde olmayan JS dosyasını istiyordu. Artık önbelleğe alma HTTP önbelleğini atlar (`cache: 'reload'`) ve `index.html`'in istediği dosyalar listede yoksa kurulum durur, eski sürüm çalışmaya devam eder. Ayrıca **hata sınırı**: bir ekran çizilirken hata çıkarsa tüm uygulama beyaz kalmaz, "Bu ekran açılamadı" kartı ve "Yeniden yükle / Proje listesine dön" çıkar; uygulama hiç yüklenemezse 6 sn sonra yardım metni görünür. Veriler (IndexedDB) etkilenmez. Yeni tarayıcı testi `scripts/guncelleme_test.py` CI'da; eski servis çalışanında başarısız.
 
