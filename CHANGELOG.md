@@ -1,6 +1,8 @@
 # Değişiklik geçmişi
 
-## Yayımlanmamış — 2026-12-07
+## 1.0.0 — 2026-12-08
+
+- **Sürüm 1.0.0**: ürün sahibi V1 yayınını onayladı; `1.0.0-rc.1` yerine `1.0.0` (Ayarlar → Pafta hakkında'da görünür). Uygulama kodu, veritabanı şeması ve yedek biçimi değişmedi.
 
 - **Tüm projelerde ortak arama** (dış geliştirici raporu U02): menüde yeni **Ara** bölümü. Tek kutudan bütün projelerin proje adlarında, tahta adlarında ve tahta yazılarında (zihin haritası düğümleri dahil), notlarda, kararlarda (K-3 gibi numara tam eşleşir), görevlerde, promptlarda ve yöntemlerde (yalnız son sürüm), sürümlerde ve dosya adlarında aranır. Türkçe büyük/küçük harf ve ı/i farkı yok sayılır; eşleşen yerler vurgulanır, sonuçlar türe göre süzülür, başlığında geçenler önce gelir. Çöptekiler ve arşivdeki projeler aranmaz. Sonuca dokununca ilgili yer açılır: not açılır, tahta düğümü seçili gelir, diğer bölümler sorgu arama kutusuna yazılı açılır; geri dönünce arama yerinde durur (adres `#/ara/<sorgu>`). İnternetsiz, ek paket yok. Yeni tarayıcı testi `scripts/arama_test.py` CI'da, birim testi `app/test/arama.test.ts`; erişilebilirlik ve internetsiz testleri arama ekranını da kapsar.
 

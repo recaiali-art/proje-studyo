@@ -4,7 +4,7 @@
 
 Local-first project management and visual thinking studio powered by Drawnix.
 
-Türkçe, yerel öncelikli kişisel proje yönetimi ve görsel düşünme uygulaması. **V1 kapsamı (F0–F12) tamamlandı ve kullanıcı cihazlarında (Windows Chrome, Android tablet) kabul edildi; sürüm 1.0.0-rc.1.** Uygulama [app/](app/README.md) altındadır ve https://recaiali-art.github.io/proje-studyo/ adresinden kurulabilir PWA olarak açılır.
+Türkçe, yerel öncelikli kişisel proje yönetimi ve görsel düşünme uygulaması. **V1 kapsamı (F0–F12) tamamlandı ve kullanıcı cihazlarında (Windows Chrome, Android tablet) kabul edildi; sürüm 1.0.0.** Uygulama [app/](app/README.md) altındadır ve https://recaiali-art.github.io/proje-studyo/ adresinden kurulabilir PWA olarak açılır.
 
 Bölümler: projeler, çoklu görsel tahta (Drawnix; zihin haritası, dal biçimi, + ile hızlı ekleme, nota bağlı düğüm ve yan Not paneli), fikir ve notlar (Markdown), kararlar, görevler ve aşamalar, promptlar (sürüm geçmişi, değişken doldurma), yöntem kartları, sürümler, dosyalar, şablondan proje, devir paketi, yedek al / geri yükle ve ayarlar. Veriler yalnız bu tarayıcıda (IndexedDB) durur, internete kendiliğinden çıkılmaz; cihaz değiştirirken ya da tarayıcı verisini silmeden önce yedek al. Güncel durum ve sıradaki iş: [proje kaydı](PROJE_KAYDI.md), aşamalar: [yol haritası](docs/yol-haritasi.md).
 

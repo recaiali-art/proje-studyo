@@ -1,8 +1,8 @@
 # Proje kaydı
 
-Güncelleme: 2026-12-07. Kalıcı durum kaynağı bu depodur.
+Güncelleme: 2026-12-08. Kalıcı durum kaynağı bu depodur.
 
-**Özet (2026-12-07):** V1 kapsamı F0–F12 tamamlandı ve kullanıcı cihazlarında kabul edildi; sürüm `1.0.0-rc.1`. Aşağıdaki maddeler tarih sırasıyla tutulan geçmiştir; eski maddelerdeki "başarısız" ya da "henüz" ifadeleri o günün durumudur.
+**Özet (2026-12-08):** V1 kapsamı F0–F12 tamamlandı ve kullanıcı cihazlarında kabul edildi; sürüm `1.0.0` (2026-12-08, kullanıcı onayladı). Aşağıdaki maddeler tarih sırasıyla tutulan geçmiştir; eski maddelerdeki "başarısız" ya da "henüz" ifadeleri o günün durumudur.
 
 ## Mevcut durum
 
@@ -88,6 +88,7 @@ Güncelleme: 2026-12-07. Kalıcı durum kaynağı bu depodur.
 - **MindMup benzeri iş kapandı** (2026-12-07; kullanıcı seçti): dal biçimi + düzen (PR #51), + ile hızlı ekleme (PR #52), yan Not paneli (PR #53) birleşti. Sunum modu ve balık kılçığı düzeni yapılmayacak, ertelendi; istenirse yeniden açılır.
 - **Dış geliştirici raporu V1.0** (2026-12-07): kullanıcı rapordaki önerileri değerlendirtti; kararlarla çelişen öneri yok. Kullanıcı ilk iş olarak "belgeler + sürüm + T01/T02"yi seçti (PR): sekmeler arası güncelleme uyarısı, devir paketinde hassas içerik taraması, sürüm `1.0.0-rc.1` ve kuralı, React 19 tip paketleri, eski belge ifadeleri. Önerilen sonraki sıra: genel arama (U02), proje kartında kontrol merkezi özeti (U01); portföy, kütüphane ve zaman çizelgesi gerçek kullanımdan sonra.
 - **Tüm projelerde ortak arama (U02)** (2026-12-08, PR; kullanıcı istedi): `app/src/arama/` (`liste.ts` dizin + arama + parça/vurgu, `AramaEkrani.tsx`, `aktarim.ts` sorguyu tıklanan bölümün arama kutusuna taşır), `#/ara/<sorgu>`, menüde "Ara". Her türün aranan alanları o bölümün kendi aramasıyla aynı (`kucult`); prompt/yöntemde son sürüm; tahta öğe metni `ogeMetni` ile, sonuç `/o/<öğe>` adresine gider. Okuma `komutlar.tumKayitlar` (tek salt okunur işlem). Kapsam dışı: dosya içi, çöp, arşiv. `scripts/arama_test.py` (port 4351) bulutta geçti. Sonraki boş port 4352.
+- **Sürüm 1.0.0** (2026-12-08, PR; kullanıcı istedi): `app/package.json` ve kilit dosyası `1.0.0-rc.1` yerine `1.0.0`; CHANGELOG'daki "Yayımlanmamış" başlığı `1.0.0 — 2026-12-08` olarak kapandı. Uygulama kodu, IndexedDB şeması ve yedek biçimi değişmedi. İstenirse birleştirmeden sonra main'e `v1.0.0` etiketi konur. 1.0.0, ortak aramayı (U02) da kapsar.
 
 ## Sıradaki iş
 

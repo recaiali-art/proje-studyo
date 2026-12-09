@@ -12,7 +12,7 @@ Tek sürüm numarası vardır: `app/package.json` içindeki `version` (anlamsal 
 
 - Veri biçimini bozan ya da yedek uyumunu kesen değişiklik ana sayıyı artırır (eski yedekler yine açılabilmeli, K-005).
 - Yeni bölüm ya da özellik küçük sayıyı, yalnız düzeltme yama sayısını artırır.
-- Yayına hazır olmayan sürüm `-rc.N` eki taşır. V1 kapsamı tamamlandı ama ürün sahibi henüz "1.0.0" yayını demedi: şu an `1.0.0-rc.1`.
+- Yayına hazır olmayan sürüm `-rc.N` eki taşır. V1, `1.0.0-rc.1` adayından sonra ürün sahibinin onayıyla 2026-12-08'de `1.0.0` oldu.
 - Numara değişince `CHANGELOG.md` içindeki "Yayımlanmamış" başlığı o numarayla kapanır. Pages adresi her zaman main'deki son sürümü yayınlar; numara yalnız izleme içindir.
 - IndexedDB şema sürümü (`app/src/cekirdek/vt.ts` `SURUM`) ve yedek biçimi ayrı sayılardır; uygulama sürümüyle karıştırılmaz.
 
